@@ -50,6 +50,7 @@ Route::get('/contest/{id}', [HomeController::class, 'show'])->name('contest.deta
 Route::get('/contest/{contest}/leaderboard', [HomeController::class, 'leaderboard'])->name('contest.leaderboard');
 Route::get('/games', [HomeController::class, 'games'])->name('games');
 Route::get('/categories', [HomeController::class, 'categories'])->name('categories');
+Route::get('/appoinment', [HomeController::class, 'appoinment'])->name('appoinment');
 
 
 Route::get('/blog', [HomeController::class, 'blog'])->name('blog');

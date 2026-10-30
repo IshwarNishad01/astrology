@@ -4,7 +4,7 @@
 @section('title', 'Service Details')
 
 @section('content')
-    {{-- <div class="as_main_wrapper as_blogsingle_page"> --}}
+    <div class="as_main_wrapper as_blogsingle_page">
     
        <section class="as_breadcrum_wrapper as_reveal">
             <div class="container">
@@ -457,5 +457,5 @@
         </section>
 
      
-    {{-- </div> --}}
+    </div>
     @endsection

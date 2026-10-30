@@ -92,8 +92,8 @@
                                          <ul class="as_submenu">
                                              <li><a href="{{ route('service') }}">Consulting Services</a></li>
                                              <li><a href="{{ route('service.details') }}">Service Details</a></li>
-                                             <li><a href="appointments.html">Book Consultation</a></li>
-                                             <li><a href="pricing.html">Consultation Options</a></li>
+                                             <li><a href="{{ route('appoinment') }}">Book Consultation</a></li>
+                                             {{-- <li><a href="pricing.html">Consultation Options</a></li> --}}
                                              <li><a href="{{ route('error') }}">404</a></li>
                                          </ul>
                                      </li>

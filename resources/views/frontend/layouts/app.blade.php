@@ -33,20 +33,20 @@
 
 
     <!-- stylesheet -->
-    <link rel="stylesheet" href="assets/css/bootstrap.css">
-    <link href="assets/css/font.css" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="assets/js/plugin/slick/slick.css">
-    <link rel="stylesheet" type="text/css" href="assets/js/plugin/select2/select2.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/js/plugin/airdatepicker/datepicker.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/premium.css">
+    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}">
+    <link href="{{ asset('assets/css/font.css') }}" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/js/plugin/slick/slick.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/js/plugin/select2/select2.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/js/plugin/airdatepicker/datepicker.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/premium.css') }}">
     <!-- favicon -->
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.png') }}" type="image/x-icon">
 </head>
 
 <body>
     <div class="as_loader">
-        <img src="assets/images/loader.png" alt="" class="img-responsive">
+        <img src="{{ asset('assets/images/loader.png') }}" alt="" class="img-responsive">
     </div>
     <div class="as_main_wrapper">
 

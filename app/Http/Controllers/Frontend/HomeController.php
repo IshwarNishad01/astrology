@@ -137,6 +137,11 @@ class HomeController extends Controller
     }
 
 
+    public function appoinment(){
+        
+        return view('frontend.pages.appoinment');
+    }
+
     public function blog()
     {
         return view('frontend.pages.blog');
@@ -147,9 +152,9 @@ class HomeController extends Controller
         return view('frontend.pages.blog-details');
     }
 
-        public function service()
+    public function service()
     {
-        return view('frontend.pages.service');
+        return view('frontend.pages.services');
     }
 
     public function serviceDetails()

@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'About the Advisor')
+@section('title', 'Contact Us')
 
 @section('content')
 

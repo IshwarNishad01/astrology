@@ -1,0 +1,126 @@
+<?php
+
+use App\Http\Controllers\Admin\WithdrawalController;
+use App\Http\Controllers\Frontend\AuthController;
+use App\Http\Controllers\Frontend\ContactController;
+use App\Http\Controllers\Frontend\ContestRegistrationController;
+use App\Http\Controllers\Frontend\DashboardController;
+use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\PaymentController;
+use App\Http\Controllers\Frontend\QuizController;
+use App\Models\Withdrawal;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
+
+// Fix #2: clear-cache moved outside guest middleware so any user can access it
+Route::get('/clear-cache', function () {
+    Artisan::call('optimize:clear');
+    return nl2br(Artisan::output() . "\n\nCache cleared successfully!");
+});
+
+Route::middleware('guest')->group(function () {
+
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register.show');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+
+    Route::get('/verify-otp', [AuthController::class, 'showVerifyOtp'])->name('verification.notice');
+    Route::post('/verify-otp', [AuthController::class, 'verifyOtp'])->name('verification.verify');
+    Route::post('/resend-otp', [AuthController::class, 'resendOtp'])->name('verification.resend');
+
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendOtp'])->name('password.send-otp');
+    Route::get('/forgot-password/verify-otp', [AuthController::class, 'showForgotPasswordVerifyOtp'])->name('password.verify-otp.show');
+    Route::post('/forgot-password/verify-otp', [AuthController::class, 'verifyForgotPasswordOtp'])->name('password.verify-otp.submit');
+    Route::get('/reset-password', [AuthController::class, 'showResetPassword'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+});
+
+Route::get('/', [HomeController::class, 'home'])->name('home');
+Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
+Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/privacy', [HomeController::class, 'privacy'])->name('privacy');
+Route::get('/terms', [HomeController::class, 'terms'])->name('terms');
+Route::get('/contest/{id}', [HomeController::class, 'show'])->name('contest.details');
+Route::get('/contest/{contest}/leaderboard', [HomeController::class, 'leaderboard'])->name('contest.leaderboard');
+Route::get('/games', [HomeController::class, 'games'])->name('games');
+Route::get('/categories', [HomeController::class, 'categories'])->name('categories');
+
+
+Route::get('/blog', [HomeController::class, 'blog'])->name('blog');
+Route::get('/blog/details', [HomeController::class, 'blogDetails'])->name('blog.details');
+Route::get('/service', [HomeController::class, 'service'])->name('service');
+Route::get('/service/details', [HomeController::class, 'serviceDetails'])->name('service.details');
+Route::get('/shop', [HomeController::class, 'shop'])->name('shop');
+Route::get('/shop/details', [HomeController::class, 'shopDetails'])->name('shop.details');
+Route::get('/error-404', [HomeController::class, 'error404'])->name('error');
+
+
+Route::middleware('auth')->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profile', [DashboardController::class, 'profile'])->name('dashboard.profile');
+    // Fix #1: Removed duplicate dashboard.my-games route (was on lines 71 and 74)
+    Route::get('/dashboard/my-games', [DashboardController::class, 'myGames'])->name('dashboard.my-games');
+    Route::get('/dashboard/my-games/{contest}', [DashboardController::class, 'gameDetails'])->name('dashboard.my-games.show');
+    Route::post('/profile', [DashboardController::class, 'updateProfile'])->name('dashboard.profile.update');
+    Route::post('/profile/change-password', [DashboardController::class, 'changePassword'])->name('dashboard.profile.password');
+    Route::get('/leaderboard', [DashboardController::class, 'leaderboard'])->name('dashboard.leaderboard');
+    Route::get('/wallet', [DashboardController::class, 'wallet'])->name('dashboard.wallet');
+    Route::post('/wallet/add', [DashboardController::class, 'addMoney'])->name('dashboard.wallet.add');
+    Route::post('/wallet/withdraw', [DashboardController::class, 'withdrawMoney'])->name('dashboard.wallet.withdraw');
+    Route::post('/wallet/deposit/verify', [DashboardController::class, 'verifyDeposit'])->name('dashboard.wallet.deposit.verify');
+
+    // Contest
+    Route::post('/contest/{contest}/register', [ContestRegistrationController::class, 'store'])->name('contest.register');
+    Route::get('/contest/{contest}/payment', [PaymentController::class, 'checkout'])->name('contest.payment');
+    Route::post('/payment/verify', [PaymentController::class, 'verify'])->name('payment.verify');
+    Route::post('/contest/{contest}/pay-wallet', [PaymentController::class, 'payWallet'])->name('contest.pay-wallet');
+
+    // Quiz
+    Route::get('/quiz/{contest}/instructions', [QuizController::class, 'instructions'])->name('quiz.instructions');
+    Route::get('/quiz/{contest}/start', [QuizController::class, 'start'])->name('quiz.start');
+    Route::get('/quiz/{contest}/question/{index}', [QuizController::class, 'showQuestion'])->name('quiz.question');
+    Route::post('/quiz/{contest}/answer', [QuizController::class, 'saveAnswer'])->name('quiz.answer');
+    Route::post('/quiz/{contest}/submit', [QuizController::class, 'submitQuiz'])->name('quiz.submit');
+    Route::get('/quiz/{contest}/result', [QuizController::class, 'result'])->name('quiz.result');
+
+    Route::get('/wallet-history', function () {
+        $withdrawals = \App\Models\Withdrawal::with([
+            'actions' => function ($query) {
+                $query->latest();
+            }
+        ])
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->paginate(10);
+        return view('frontend/dashboard/withdrawal_history', compact('withdrawals'));
+    })->name('dashboard.withdrawals');
+
+    Route::get(
+        '/dashboard/withdrawals/ajax',
+        [WithdrawalController::class, 'ajax']
+    )->name('dashboard.withdrawals.ajax');
+
+    Route::post(
+        '/withdrawals/{id}/action',
+        [WithdrawalController::class, 'storeWithdrawalAction']
+    )->name('admin.withdrawal.action.store');
+
+    // exports
+    Route::get('admin/export/excel', [WithdrawalController::class, 'excel'])->name('admin.export.excel');
+    Route::get('admin/export/pdf', [WithdrawalController::class, 'pdf'])->name('admin.export.pdf');
+    // withdrawal status update route 
+    Route::put(
+        '/withdrawals/{withdrawal}/status',
+        [WithdrawalController::class, 'updateStatus']
+    )->name('admin.withdrawal.status.update');
+});

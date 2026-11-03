@@ -1,7 +1,4 @@
 @extends('frontend.layouts.app')
-<style>
-
-</style>
 @section('content')
     <div class="dashboard-section py-5">
         <div class="container-fluid">

@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -22,6 +24,52 @@ class AuthController extends Controller
     public function showRegister()
     {
         return view('frontend.auth.register');
+    }
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function handleGoogleCallback()
+    {
+        try {
+            $googleUser = Socialite::driver('google')->user();
+
+            $user = User::where('google_id', $googleUser->getId())
+                ->orWhere('email', $googleUser->getEmail())
+                ->first();
+
+            if ($user) {
+                $user->update([
+                    'google_id' => $googleUser->getId(),
+                    'is_verified' => true,
+                    'avatar' => $user->avatar ?: $googleUser->getAvatar(),
+                ]);
+            } else {
+                $user = User::create([
+                    'name' => $googleUser->getName() ?: 'User',
+                    'email' => $googleUser->getEmail(),
+                    'google_id' => $googleUser->getId(),
+                    'avatar' => $googleUser->getAvatar(),
+                    'password' => Hash::make(Str::random(24)),
+                    'role' => 'user',
+                    'is_verified' => true,
+                    'status' => true,
+                ]);
+            }
+
+            if (!$user->status) {
+                return redirect()->route('login')->with('error', 'Your account is disabled.');
+            }
+
+            Auth::login($user, true);
+            request()->session()->regenerate();
+
+            return redirect()->route('home')->with('success', 'Logged in successfully with Google!');
+        } catch (\Exception $e) {
+            return redirect()->route('login')->with('error', 'Google login failed: ' . $e->getMessage());
+        }
     }
 
     public function login(Request $request)

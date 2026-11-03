@@ -11,8 +11,7 @@
                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                     xmlns:xlink="http://www.w3.org/1999/xlink"
                                                     preserveaspectratio="xMidYMid" width="17" height="17"
-                                                    viewbox="0 0 17 17" style="
-">
+                                                    viewbox="0 0 17 17">
                                                     <image
                                                         xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAARCAMAAAAMs7fIAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAkFBMVEUAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAACWvj/iAAAALnRSTlMAs+Z9A8OHq1DyTbvnW1I94To8yZWCSMyETosK4MVR8Y0V3IYNlLpJ0QVasu2nQJZtCAAAAAFiS0dEAIgFHUgAAAAJcEhZcwAALiMAAC4jAXilP3YAAACASURBVBjTXc7ZEoIwDAXQsKiIooiKG3VBwZX7/59HIFPael+SnpkkJSLPD8hOOAIwtmUC/BEkkZGpSGxk1r3niTW16GTpHEtZVo5kLGtHaMO07btc798x7bkegKPIqWBS5+jC5Sp0KzHkLvRQhvT6SkM9XHy+elBv6xefr/9riFp+ORMcFJRCjQAAAABJRU5ErkJggg=="
                                                         width="17" height="17"></image>
@@ -69,25 +68,25 @@
                     </div>
                 </div> --}}
          </div>
-         <div class="container">
-             <div class="row">
-                 <div class="col-lg-3 col-md-3 col-sm-4 col-xs-6">
+         <div class="container-fluid px-xl-5 px-lg-4 px-3" style="max-width: 1440px;">
+             <div class="row align-items-center flex-nowrap">
+                 <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6">
                      <div class="as_logo">
-                         <a href="index.html">
-                             <img src="assets/images/strategic-astro-vastu-logo.svg" alt="">
+                         <a href="{{ route('home') }}">
+                             <img src="{{ asset('assets/images/strategic-astro-vastu-logo.svg') }}" alt="" style="max-height: 48px;">
                          </a>
                      </div>
                  </div>
-                 <div class="col-lg-9 col-md-9 col-sm-8 col-xs-6">
+                 <div class="col-lg-10 col-md-9 col-sm-8 col-xs-6">
                      <div class="as_right_info">
                          <div class="as_menu_wrapper">
                              <span class="as_toggle">
-                                 <img src="assets/images/svg/menu.svg" alt="">
+                                 <img src="{{ asset('assets/images/svg/menu.svg') }}" alt="">
                              </span>
                              <div class="as_menu">
                                  <ul>
-                                     <li><a href="{{ route('home') }}" class="active">Home</a></li>
-                                     <li><a href="{{ route('about') }}">About the Advisor</a></li>
+                                     <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a></li>
+                                     <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About the Advisor</a></li>
                                      <li><a href="javascript:;">pages</a>
                                          <ul class="as_submenu">
                                              <li><a href="{{ route('service') }}">Consulting Services</a></li>
@@ -109,54 +108,18 @@
                                              <li><a href="{{ route('blog.details') }}">blog single</a></li>
                                          </ul>
                                      </li>
-                                     <li><a href="{{ route('contact') }}">Contact</a></li>
+                                     <li><a href="{{ route('blogs') }}" class="{{ request()->routeIs('blogs*') || request()->routeIs('blog*') ? 'active' : '' }}">Blogs</a></li>
+                                     <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a></li>
+                                     <li class="as_auth_nav_btn">
+                                         @auth
+                                             <a href="{{ route('dashboard') }}" class="as_btn">Dashboard</a>
+                                         @else
+                                             <a href="{{ route('login') }}" class="as_btn">Login</a>
+                                         @endauth
+                                     </li>
                                  </ul>
                              </div>
                          </div>
-                         {{-- <a href="javascript:;" class="as_wishlist"><img src="assets/images/svg/wishlist.svg"
-                                 alt=""></a> --}}
-                         {{-- <div class="as_cart">
-                             <div class="as_cart_wrapper">
-                                 <span><img src="assets/images/svg/cart.svg" alt=""><span
-                                         class="as_cartnumber">02</span></span>
-                             </div>
-
-                             <div class="as_cart_box">
-                                 <div class="as_cart_list">
-                                     <ul>
-                                         <li>
-                                             <div class="as_cart_img">
-                                                 <img src="assets/images/p1.jpg" class="img-responsive">
-                                             </div>
-                                             <div class="as_cart_info">
-                                                 <a href="#">Yellow Sapphire</a>
-                                                 <p>1 X $20.00</p>
-                                                 <a href="javascript:;" class="as_cart_remove"><i
-                                                         class="fa fa-trash"></i></a>
-                                             </div>
-                                         </li>
-                                         <li>
-                                             <div class="as_cart_img">
-                                                 <img src="assets/images/p2.jpg" class="img-responsive">
-                                             </div>
-                                             <div class="as_cart_info">
-                                                 <a href="#">yantra</a>
-                                                 <p>1 X $10.00</p>
-                                                 <a href="javascript:;" class="as_cart_remove"><i
-                                                         class="fa fa-trash"></i></a>
-                                             </div>
-                                         </li>
-                                     </ul>
-                                 </div>
-                                 <div class="as_cart_total">
-                                     <p>total<span>$30.00</span></p>
-                                 </div>
-                                 <div class="as_cart_btn">
-                                     <button type="button" class="as_btn">view cart</button>
-                                     <button type="button" class="as_btn">checkout</button>
-                                 </div>
-                             </div>
-                         </div> --}}
                      </div>
                  </div>
              </div>

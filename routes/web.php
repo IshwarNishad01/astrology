@@ -37,6 +37,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/forgot-password/verify-otp', [AuthController::class, 'verifyForgotPasswordOtp'])->name('password.verify-otp.submit');
     Route::get('/reset-password', [AuthController::class, 'showResetPassword'])->name('password.reset');
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+
+    // Google OAuth
+    Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
+    Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 });
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
@@ -53,8 +57,11 @@ Route::get('/categories', [HomeController::class, 'categories'])->name('categori
 Route::get('/appoinment', [HomeController::class, 'appoinment'])->name('appoinment');
 
 
+Route::get('/blogs', [HomeController::class, 'blog'])->name('blogs');
+Route::get('/blogs/{slug}', [HomeController::class, 'blogDetails'])->name('blogs.show');
 Route::get('/blog', [HomeController::class, 'blog'])->name('blog');
 Route::get('/blog/details', [HomeController::class, 'blogDetails'])->name('blog.details');
+Route::get('/blog/{slug}', [HomeController::class, 'blogDetails'])->name('blog.show');
 Route::get('/service', [HomeController::class, 'service'])->name('service');
 Route::get('/service/details', [HomeController::class, 'serviceDetails'])->name('service.details');
 Route::get('/shop', [HomeController::class, 'shop'])->name('shop');

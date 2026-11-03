@@ -181,15 +181,28 @@ $(document).ready(function(){
         $(this).parent().toggleClass('menu_open');
         $(this).parent().find('.as_menu ul  li .as_submenu').parent().addClass('as_submenu_li')
     })
-    // responsive menu
-    $(document).on('click','.as_menu > ul > li >a',function(){
-      // console.log($(this).closest('li').find('ul.submenu'))
-      $('.as_menu >ul > li>.as_submenu').removeClass('active');
-      $(this).closest('li').find('>ul.as_submenu').addClass('active')
+    // responsive menu (mobile only)
+    $(document).on('click','.as_menu > ul > li >a',function(e){
+      if ($(window).width() <= 991) {
+        var $submenu = $(this).closest('li').find('>ul.as_submenu');
+        if ($submenu.length) {
+          e.preventDefault();
+          var isOpen = $submenu.hasClass('active');
+          $('.as_menu >ul > li>.as_submenu').removeClass('active');
+          if (!isOpen) {
+            $submenu.addClass('active');
+          }
+        }
+      }
     })
-    $(document).on('click','.as_menu > ul > li > ul > li >a',function(){
-      // console.log($(this).closest('li').find('ul.submenu'))
-      $(this).closest('li').find('>ul.as_submenu').toggleClass('active')
+    $(document).on('click','.as_menu > ul > li > ul > li >a',function(e){
+      if ($(window).width() <= 991) {
+        var $submenu = $(this).closest('li').find('>ul.as_submenu');
+        if ($submenu.length) {
+          e.preventDefault();
+          $submenu.toggleClass('active');
+        }
+      }
     })
 
     // cart box

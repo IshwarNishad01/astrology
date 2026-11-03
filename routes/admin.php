@@ -2,7 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BlogCategoryController;
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductCategoryController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContestController as AdminContestController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -58,6 +62,10 @@ Route::middleware('admin')->group(function () {
     Route::resource('leaderboard', LeaderboardController::class);
     Route::resource('withdrawal', WithdrawalController::class);
     Route::resource('contest-registrations', RegistrationController::class);
+    Route::resource('blog-categories', BlogCategoryController::class);
+    Route::resource('blogs', BlogController::class);
+    Route::resource('product-categories', ProductCategoryController::class);
+    Route::resource('products', ProductController::class);
 
     Route::get('/transcations', [AdminContestController::class, 'transcationHistory'])
         ->name('transcations');

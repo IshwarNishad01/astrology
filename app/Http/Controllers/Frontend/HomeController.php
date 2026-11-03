@@ -142,14 +142,44 @@ class HomeController extends Controller
         return view('frontend.pages.appoinment');
     }
 
-    public function blog()
+    public function blog(Request $request)
     {
-        return view('frontend.pages.blog');
+        $query = \App\Models\Blog::with('category')->where('status', true);
+
+        $selectedCategory = null;
+        if ($request->filled('category')) {
+            $selectedCategory = \App\Models\BlogCategory::where('slug', $request->category)->first();
+            if ($selectedCategory) {
+                $query->where('category_id', $selectedCategory->id);
+            }
+        }
+
+        $blogs = $query->latest()->paginate(6)->withQueryString();
+        $recentBlogs = \App\Models\Blog::where('status', true)->latest()->take(3)->get();
+        $categories = \App\Models\BlogCategory::where('status', true)
+            ->withCount(['blogs' => fn($q) => $q->where('status', true)])
+            ->get();
+
+        return view('frontend.pages.blog', compact('blogs', 'recentBlogs', 'categories', 'selectedCategory'));
     }
 
-    public function blogDetails()
+    public function blogDetails($slug = null)
     {
-        return view('frontend.pages.blog-details');
+        if ($slug) {
+            $blog = \App\Models\Blog::with('category')->where('slug', $slug)->where('status', true)->firstOrFail();
+        } else {
+            $blog = \App\Models\Blog::with('category')->where('status', true)->latest()->first();
+        }
+        $recentBlogs = \App\Models\Blog::where('status', true)
+            ->when($blog, fn($q) => $q->where('id', '!=', $blog->id))
+            ->latest()
+            ->take(3)
+            ->get();
+        $categories = \App\Models\BlogCategory::where('status', true)
+            ->withCount(['blogs' => fn($q) => $q->where('status', true)])
+            ->get();
+
+        return view('frontend.pages.blog-details', compact('blog', 'recentBlogs', 'categories'));
     }
 
     public function service()

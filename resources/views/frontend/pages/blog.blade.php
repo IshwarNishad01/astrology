@@ -3,17 +3,208 @@
 @section('title', 'Blog')
 
 @section('content')
+    <style>
+        .as_blog_page {
+            --bl-accent: var(--primary-color, #ff735c);
+            --bl-ink: #1d1a2f;
+            --bl-muted: #6b6880;
+            --bl-line: #e9e6f1;
+        }
+
+        /* ---------- Category + filter helpers (replace old inline styles) ---------- */
+        .as_blog_page .as_category_widget a.is-current {
+            color: var(--bl-accent);
+            font-weight: 600;
+        }
+
+        .as_blog_page .as_blog_filter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border-left: 4px solid var(--bl-accent);
+            background: color-mix(in srgb, var(--bl-accent) 8%, #fff);
+        }
+        .as_blog_page .as_blog_filter span { color: var(--bl-muted); }
+        .as_blog_page .as_blog_filter strong { margin-left: 6px; color: var(--bl-ink); }
+        .as_blog_page .as_blog_filter a {
+            padding: 6px 14px;
+            border: 1px solid var(--bl-line);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--bl-ink);
+            font-size: 13px;
+            text-decoration: none;
+        }
+        .as_blog_page .as_blog_filter a:hover { border-color: var(--bl-accent); color: var(--bl-accent); }
+
+        /* ---------- Recent posts thumbnails: one fixed size ---------- */
+        .as_blog_page .as_post_widget .as_productimg {
+            flex: 0 0 70px;
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .as_blog_page .as_post_widget .as_productimg img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ---------- Blog card grid ---------- */
+        .as_blog_page .as_blog_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 28px;
+        }
+
+        .as_blog_page .as_blog_card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #fff;
+            border: 1px solid var(--bl-line);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+        }
+        .as_blog_page .as_blog_card:hover {
+            transform: translateY(-4px);
+            border-color: transparent;
+            box-shadow: 0 14px 34px rgba(27, 23, 64, .12);
+        }
+
+        /* Every image gets the same 16:10 frame, whatever its original size */
+        .as_blog_page .as_blog_card_img {
+            position: relative;
+            display: block;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #f1eff7;
+        }
+        .as_blog_page .as_blog_card_img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+        .as_blog_page .as_blog_card:hover .as_blog_card_img img { transform: scale(1.05); }
+
+        .as_blog_page .as_blog_card_date {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--bl-accent);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+        }
+
+        .as_blog_page .as_blog_card_body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 20px 22px 22px;
+        }
+
+        .as_blog_page .as_blog_meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            margin: 0 0 12px;
+            padding: 0;
+            list-style: none;
+            font-size: 13px;
+        }
+        .as_blog_page .as_blog_meta li { margin: 0; padding: 0; }
+        .as_blog_page .as_blog_meta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--bl-muted);
+            text-decoration: none;
+        }
+        .as_blog_page .as_blog_meta a img { width: 14px; height: 14px; }
+        .as_blog_page .as_blog_cat {
+            padding: 3px 11px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--bl-accent) 12%, #fff);
+            color: var(--bl-accent);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Title: always 2 lines tall; excerpt: always 3 lines max */
+        .as_blog_page .as_blog_card_title {
+            margin: 0 0 10px;
+            font-size: 20px;
+            line-height: 1.35;
+            min-height: calc(1.35em * 2);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .as_blog_page .as_blog_card_title a { color: var(--bl-ink); text-decoration: none; }
+        .as_blog_page .as_blog_card_title a:hover { color: var(--bl-accent); }
+
+        .as_blog_page .as_blog_card_text {
+            margin: 0 0 20px;
+            color: var(--bl-muted);
+            font-size: 14px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Button always sits at the bottom of the card */
+        .as_blog_page .as_blog_card_foot { margin-top: auto; }
+
+        /* ---------- Empty state ---------- */
+        .as_blog_page .as_blog_empty {
+            padding: 70px 20px;
+            border: 1px dashed var(--bl-line);
+            border-radius: 14px;
+            text-align: center;
+        }
+        .as_blog_page .as_blog_empty h3 { margin: 0 0 10px; color: var(--bl-ink); }
+        .as_blog_page .as_blog_empty p { margin: 0; color: var(--bl-muted); }
+
+        @media (max-width: 575px) {
+            .as_blog_page .as_blog_grid { grid-template-columns: 1fr; gap: 22px; }
+            .as_blog_page .as_blog_card_title { font-size: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .as_blog_page .as_blog_card,
+            .as_blog_page .as_blog_card_img img { transition: none; }
+        }
+    </style>
+
     <div class="as_main_wrapper as_blog_page">
-    
+
         <section class="as_breadcrum_wrapper as_reveal">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12 text-center">
-                        <h1>Insights</h1>
+                        <h1>Blogs & Insights</h1>
 
                         <ul class="breadcrumb">
-                            <li><a href="#">Home</a></li>
-                            <li>Insights</li>
+                            <li><a href="{{ route('home') }}">Home</a></li>
+                            <li>Blogs</li>
                         </ul>
                     </div>
                 </div>
@@ -23,29 +214,65 @@
         <section class="as_blog_wrapper as_padderBottom90 as_padderTop80 as_reveal">
             <div class="container">
                 <div class="row">
+
+                    {{-- ===================== Sidebar ===================== --}}
                     <div class="col-lg-3 col-md-4 col-sm-12 col-xs-12">
                         <div class="as_shop_sidebar">
                             <div class="as_widget as_search_widget">
                                 <input type="text" name="" class="form-control" id=""
                                     placeholder="Search">
-                                <span><img src="assets/images/svg/search.svg" alt=""></span>
+                                <span><img src="{{ asset('assets/images/svg/search.svg') }}" alt=""></span>
                             </div>
+
                             <div class="as_widget as_category_widget">
                                 <h3 class="as_widget_title">Categories</h3>
 
                                 <ul>
-                                    <li><a href="javascript:;">Kundali Dosha</a></li>
-                                    <li><a href="javascript:;">Face Reading</a></li>
-                                    <li><a href="javascript:;">Daily Horoscope</a></li>
-                                    <li><a href="javascript:;">Personal Consultation</a></li>
-                                    <li><a href="javascript:;">gem & Stone</a></li>
-                                    <li><a href="javascript:;">Manglik Dosha</a></li>
-                                    <li><a href="javascript:;">Vastu Shastra</a></li>
-                                    <li><a href="javascript:;">planets</a></li>
-                                    <li><a href="javascript:;">Numerology</a></li>
-                                    <li><a href="javascript:;">tarot cards</a></li>
+                                    <li>
+                                        <a href="{{ route('blogs') }}" class="{{ !request('category') ? 'is-current' : '' }}">
+                                            All Categories
+                                        </a>
+                                    </li>
+                                    @forelse ($categories as $cat)
+                                        <li>
+                                            <a href="{{ route('blogs', ['category' => $cat->slug]) }}"
+                                                class="{{ request('category') == $cat->slug ? 'is-current' : '' }}">
+                                                {{ $cat->name }} <span>({{ $cat->blogs_count }})</span>
+                                            </a>
+                                        </li>
+                                    @empty
+                                        <li><span class="text-muted">No categories</span></li>
+                                    @endforelse
                                 </ul>
                             </div>
+
+                            <div class="as_widget as_product_widget as_post_widget">
+                                <h3 class="as_widget_title">Recent Posts</h3>
+
+                                <ul>
+                                    @forelse($recentBlogs as $recent)
+                                        <li class="as_product">
+                                            <a href="{{ route('blogs.show', $recent->slug) }}">
+                                                <span class="as_productimg">
+                                                    <img src="{{ $recent->image ? asset('storage/' . $recent->image) : asset('assets/images/post1.jpg') }}"
+                                                        alt="{{ $recent->title }}" loading="lazy"
+                                                        onerror="this.onerror=null;this.src='{{ asset('assets/images/post1.jpg') }}';">
+                                                </span>
+                                                <span class="as_product_detail">
+                                                    <span><img src="{{ asset('assets/images/svg/calendar.svg') }}" alt="">
+                                                        {{ $recent->created_at->format('M d, Y') }}</span>
+                                                    <span>{{ \Illuminate\Support\Str::limit($recent->title, 45) }}</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    @empty
+                                        <li class="as_product">
+                                            <span class="as_product_detail"><span>No recent posts yet</span></span>
+                                        </li>
+                                    @endforelse
+                                </ul>
+                            </div>
+
                             <div class="as_widget as_category_widget">
                                 <h3 class="as_widget_title">Archives</h3>
 
@@ -58,6 +285,7 @@
                                     <li><a href="javascript:;">June 2022 (7)</a></li>
                                 </ul>
                             </div>
+
                             <div class="as_widget as_workinghours_widget">
                                 <h3 class="as_widget_title">Working Hours</h3>
 
@@ -69,49 +297,6 @@
                                     <li><a href="javascript:;"><span>Friday</span> <span>09:00 - 12:00</span></a></li>
                                     <li><a href="javascript:;"><span>Saturday</span> <span>09:00 - 12:00</span></a></li>
                                     <li><a href="javascript:;"><span>Sunday</span> <span>09:00 - 12:00</span></a></li>
-                                </ul>
-                            </div>
-
-                            <div class="as_widget as_product_widget as_post_widget">
-                                <h3 class="as_widget_title">Recent Posts</h3>
-
-                                <ul>
-                                    <li class="as_product">
-                                        <a href="shop_single.html">
-                                            <span class="as_productimg">
-                                                <img src="assets/images/post1.jpg" alt="">
-                                            </span>
-                                            <span class="as_product_detail">
-                                                <span><img src="assets/images/svg/calendar.svg" alt="">
-                                                    14/01/2022</span>
-                                                <span>Lorem ipsum dolor sit amet, consectetur.</span>
-                                            </span>
-                                        </a>
-                                    </li>
-                                    <li class="as_product">
-                                        <a href="shop_single.html">
-                                            <span class="as_productimg">
-                                                <img src="assets/images/post1.jpg" alt="">
-                                            </span>
-                                            <span class="as_product_detail">
-                                                <span><img src="assets/images/svg/calendar.svg" alt="">
-                                                    14/01/2022</span>
-                                                <span>Lorem ipsum dolor sit amet, consectetur.</span>
-                                            </span>
-                                        </a>
-                                    </li>
-                                    <li class="as_product">
-                                        <a href="shop_single.html">
-                                            <span class="as_productimg">
-                                                <img src="assets/images/post1.jpg" alt="">
-                                            </span>
-                                            <span class="as_product_detail">
-                                                <span><img src="assets/images/svg/calendar.svg" alt="">
-                                                    14/01/2022</span>
-                                                <span>Lorem ipsum dolor sit amet, consectetur.</span>
-                                            </span>
-                                        </a>
-                                    </li>
                                 </ul>
                             </div>
 
@@ -129,7 +314,6 @@
                                                 </button>
                                             </h2>
                                         </div>
-
                                         <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show"
                                             aria-labelledby="panelsStayOpen-headingOne">
                                             <div class="accordion-body">
@@ -227,141 +411,81 @@
                                                 <path fill-rule="evenodd"
                                                     d="M20.107,1.349 C19.538,0.366 18.920,0.186 17.661,0.117 C16.404,0.034 13.242,-0.000 10.503,-0.000 C7.758,-0.000 4.595,0.034 3.339,0.116 C2.083,0.186 1.463,0.365 0.889,1.349 C0.302,2.330 -0.000,4.020 -0.000,6.996 C-0.000,6.999 -0.000,7.000 -0.000,7.000 C-0.000,7.003 -0.000,7.004 -0.000,7.004 L-0.000,7.006 C-0.000,9.969 0.302,11.672 0.889,12.643 C1.463,13.626 2.082,13.804 3.338,13.887 C4.595,13.958 7.758,14.000 10.503,14.000 C13.242,14.000 16.404,13.958 17.662,13.888 C18.921,13.805 19.539,13.627 20.109,12.645 C20.701,11.673 21.000,9.970 21.000,7.007 C21.000,7.007 21.000,7.004 21.000,7.001 C21.000,7.001 21.000,6.999 21.000,6.997 C21.000,4.020 20.701,2.330 20.107,1.349 ZM7.875,10.818 L7.875,3.182 L14.437,7.000 L7.875,10.818 Z">
                                                 </path>
-                                                <path fill="url(#PSgrad_0)"
-                                                    d="M20.107,1.349 C19.538,0.366 18.920,0.186 17.661,0.117 C16.404,0.034 13.242,-0.000 10.503,-0.000 C7.758,-0.000 4.595,0.034 3.339,0.116 C2.083,0.186 1.463,0.365 0.889,1.349 C0.302,2.330 -0.000,4.020 -0.000,6.996 C-0.000,6.999 -0.000,7.000 -0.000,7.000 C-0.000,7.003 -0.000,7.004 -0.000,7.004 L-0.000,7.006 C-0.000,9.969 0.302,11.672 0.889,12.643 C1.463,13.626 2.082,13.804 3.338,13.887 C4.595,13.958 7.758,14.000 10.503,14.000 C13.242,14.000 16.404,13.958 17.662,13.888 C18.921,13.805 19.539,13.627 20.109,12.645 C20.701,11.673 21.000,9.970 21.000,7.007 C21.000,7.007 21.000,7.004 21.000,7.001 C21.000,7.001 21.000,6.999 21.000,6.997 C21.000,4.020 20.701,2.330 20.107,1.349 ZM7.875,10.818 L7.875,3.182 L14.437,7.000 L7.875,10.818 Z">
-                                                </path>
                                             </svg>
                                         </a></li>
                                 </ul>
                             </div>
                         </div>
                     </div>
+
+                    {{-- ===================== Blog list ===================== --}}
                     <div class="col-lg-9 col-md-8 col-sm-12 col-xs-12">
-                        <div class="as_blog_box">
-                            <div class="as_blog_img">
-                                <a href="blog_detail.html"><img src="assets/images/blog_single1.jpg" alt=""
-                                        class="img-responsive"></a>
-                                <span class="as_btn">July 29, 2022</span>
-                            </div>
-                            <div class="as_blog_detail">
-                                <ul>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/user2.svg" alt="">By -
-                                            Admin</a></li>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/comment1.svg" alt="">0
-                                            comments</a></li>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/view1.svg" alt="">0
-                                            views</a></li>
-                                </ul>
-                                <h4 class="as_subheading"><a href="javascript:;"> Consectetur adipiscing elit sedeius mod
-                                        tempor incididunt ut labore.</a></h4>
-                                <p class="as_font14 as_margin0">It is a long established fact that a reader will be
-                                    distracted by the readable content of a page when looking at its layout. The point of
-                                    using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as
-                                    opposed to using 'Content here, content here', making it look like readable English.
-                                    Many desktop publishing packages and web page editors now use Lorem Ipsum as their
-                                    default model text, and a search for 'lorem ipsum' will uncover many web sites still in
-                                    their infancy that walks through our doors.</p>
-                                <div class="as_padderTop30">
-                                    <a href="blog_single.html" class="as_btn">Read More</a>
+                        @if ($selectedCategory)
+                            <div class="as_blog_filter">
+                                <div>
+                                    <span>Filtered by category:</span>
+                                    <strong>{{ $selectedCategory->name }}</strong>
                                 </div>
+                                <a href="{{ route('blogs') }}">&#10005; Clear Filter</a>
                             </div>
-                        </div>
-                        <div class="as_blog_box">
-                            <div class="as_blog_img">
-                                <a href="blog_detail.html"><img src="assets/images/blog_single4.jpg" alt=""
-                                        class="img-responsive"></a>
-                                <span class="as_btn">July 29, 2022</span>
+                        @endif
+
+                        @if ($blogs->count())
+                            <div class="as_blog_grid">
+                                @foreach ($blogs as $blog)
+                                    <article class="as_blog_card">
+                                        <a href="{{ route('blogs.show', $blog->slug) }}" class="as_blog_card_img"
+                                            aria-label="{{ $blog->title }}">
+                                            <img src="{{ $blog->image ? asset('storage/' . $blog->image) : asset('assets/images/blog_single1.jpg') }}"
+                                                alt="{{ $blog->title }}" loading="lazy"
+                                                onerror="this.onerror=null;this.src='{{ asset('assets/images/blog_single1.jpg') }}';">
+                                            <span class="as_blog_card_date">{{ $blog->created_at->format('M d, Y') }}</span>
+                                        </a>
+
+                                        <div class="as_blog_card_body">
+                                            <ul class="as_blog_meta">
+                                                <li>
+                                                    <a href="javascript:;">
+                                                        <img src="{{ asset('assets/images/svg/user2.svg') }}" alt="">
+                                                        By - {{ $blog->author ?? 'Admin' }}
+                                                    </a>
+                                                </li>
+                                                @if ($blog->category)
+                                                    <li>
+                                                        <a href="{{ route('blogs', ['category' => $blog->category->slug]) }}">
+                                                            <span class="as_blog_cat">{{ $blog->category->name }}</span>
+                                                        </a>
+                                                    </li>
+                                                @endif
+                                            </ul>
+
+                                            <h4 class="as_blog_card_title">
+                                                <a href="{{ route('blogs.show', $blog->slug) }}">{{ $blog->title }}</a>
+                                            </h4>
+
+                                            <p class="as_blog_card_text">
+                                                {{ $blog->short_description ?? \Illuminate\Support\Str::limit(strip_tags($blog->content), 240) }}
+                                            </p>
+
+                                            <div class="as_blog_card_foot">
+                                                <a href="{{ route('blogs.show', $blog->slug) }}" class="as_btn">Read More</a>
+                                            </div>
+                                        </div>
+                                    </article>
+                                @endforeach
                             </div>
-                            <div class="as_blog_detail">
-                                <ul>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/user2.svg" alt="">By -
-                                            Admin</a></li>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/comment1.svg" alt="">0
-                                            comments</a></li>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/view1.svg" alt="">0
-                                            views</a></li>
-                                </ul>
-                                <h4 class="as_subheading"><a href="javascript:;"> Consectetur adipiscing elit sedeius mod
-                                        tempor incididunt ut labore.</a></h4>
-                                <p class="as_font14 as_margin0">It is a long established fact that a reader will be
-                                    distracted by the readable content of a page when looking at its layout. The point of
-                                    using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as
-                                    opposed to using 'Content here, content here', making it look like readable English.
-                                    Many desktop publishing packages and web page editors now use Lorem Ipsum as their
-                                    default model text, and a search for 'lorem ipsum' will uncover many web sites still in
-                                    their infancy that walks through our doors.</p>
-                                <div class="as_padderTop30">
-                                    <a href="blog_single.html" class="as_btn">Read More</a>
-                                </div>
+                        @else
+                            <div class="as_blog_empty">
+                                <h3>No Blogs Published Yet</h3>
+                                <p>Stay tuned! Our experts are preparing valuable astrology insights for you.</p>
                             </div>
-                        </div>
-                        <div class="as_blog_box">
-                            <div class="as_blog_img">
-                                <a href="blog_detail.html"><img src="assets/images/blog_single2.jpg" alt=""
-                                        class="img-responsive"></a>
-                                <span class="as_btn">July 29, 2022</span>
+                        @endif
+
+                        @if ($blogs->hasPages())
+                            <div class="as_pagination as_padderTop50">
+                                {{ $blogs->links('pagination::bootstrap-5') }}
                             </div>
-                            <div class="as_blog_detail">
-                                <ul>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/user2.svg" alt="">By -
-                                            Admin</a></li>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/comment1.svg" alt="">0
-                                            comments</a></li>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/view1.svg" alt="">0
-                                            views</a></li>
-                                </ul>
-                                <h4 class="as_subheading"><a href="javascript:;"> Consectetur adipiscing elit sedeius mod
-                                        tempor incididunt ut labore.</a></h4>
-                                <p class="as_font14 as_margin0">It is a long established fact that a reader will be
-                                    distracted by the readable content of a page when looking at its layout. The point of
-                                    using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as
-                                    opposed to using 'Content here, content here', making it look like readable English.
-                                    Many desktop publishing packages and web page editors now use Lorem Ipsum as their
-                                    default model text, and a search for 'lorem ipsum' will uncover many web sites still in
-                                    their infancy that walks through our doors.</p>
-                                <div class="as_padderTop30">
-                                    <a href="blog_single.html" class="as_btn">Read More</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="as_blog_box as_margin0">
-                            <div class="as_blog_img">
-                                <a href="blog_detail.html"><img src="assets/images/blog_single3.jpg" alt=""
-                                        class="img-responsive"></a>
-                                <span class="as_btn">July 29, 2022</span>
-                            </div>
-                            <div class="as_blog_detail">
-                                <ul>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/user2.svg" alt="">By -
-                                            Admin</a></li>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/comment1.svg" alt="">0
-                                            comments</a></li>
-                                    <li><a href="javascript:;"><img src="assets/images/svg/view1.svg" alt="">0
-                                            views</a></li>
-                                </ul>
-                                <h4 class="as_subheading"><a href="javascript:;"> Consectetur adipiscing elit sedeius mod
-                                        tempor incididunt ut labore.</a></h4>
-                                <p class="as_font14 as_margin0">It is a long established fact that a reader will be
-                                    distracted by the readable content of a page when looking at its layout. The point of
-                                    using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as
-                                    opposed to using 'Content here, content here', making it look like readable English.
-                                    Many desktop publishing packages and web page editors now use Lorem Ipsum as their
-                                    default model text, and a search for 'lorem ipsum' will uncover many web sites still in
-                                    their infancy that walks through our doors.</p>
-                                <div class="as_padderTop30">
-                                    <a href="blog_single.html" class="as_btn">Read More</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="as_pagination as_padderTop50">
-                            <ul class="text-right">
-                                <li class="as_prev"><span>prev</span></li>
-                                <li class="as_active"><a href="javascript:;">1</a></li>
-                                <li><a href="javascript:;">2</a></li>
-                                <li><a href="javascript:;">3</a></li>
-                                <li class="as_next"><a href="javascript:;">next</a></li>
-                            </ul>
-                        </div>
+                        @endif
                     </div>
                 </div>
             </div>

@@ -87,7 +87,7 @@
                            <span class="nav-icon">
                                <iconify-icon icon="solar:cup-star-bold-duotone"></iconify-icon>
                            </span>
-                           <span>Contest</span>
+                           <span>Services</span>
                        </a>
                    </li>
                    <li>
@@ -96,17 +96,36 @@
                            <span class="nav-icon">
                                <iconify-icon icon="solar:clipboard-check-bold-duotone"></iconify-icon>
                            </span>
-                           <span> Contest Registrations </span>
+                           <span> Bookings</span>
                        </a>
                    </li>
                    <li>
+                       <a href="#sidebarProducts" data-bs-toggle="collapse" class="{{ request()->routeIs('admin.products.*') || request()->routeIs('admin.product-categories.*') ? '' : 'collapsed' }}" aria-expanded="{{ request()->routeIs('admin.products.*') || request()->routeIs('admin.product-categories.*') ? 'true' : 'false' }}">
+                           <span class="nav-icon">
+                               <iconify-icon icon="solar:box-bold-duotone"></iconify-icon>
+                           </span>
+                           <span> Products </span>
+                           <span class="menu-arrow"></span>
+                       </a>
+                       <div class="collapse {{ request()->routeIs('admin.products.*') || request()->routeIs('admin.product-categories.*') ? 'show' : '' }}" id="sidebarProducts">
+                           <ul class="nav-second-level">
+                               <li>
+                                   <a class="tp-link {{ request()->routeIs('admin.product-categories.*') ? 'active' : '' }}" href="{{ route('admin.product-categories.index') }}">Categories</a>
+                               </li>
+                               <li>
+                                   <a class="tp-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}">All Products</a>
+                               </li>
+                           </ul>
+                       </div>
+                   </li>
+                   {{-- <li>
                        <a href="{{ route('admin.questions.index') }}">
                            <span class="nav-icon">
                                <iconify-icon icon="solar:question-circle-bold-duotone"></iconify-icon>
                            </span>
                            <span>Questions</span>
                        </a>
-                   </li>
+                   </li> --}}
                    <li>
                        <a class="tp-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
                            href="{{ route('admin.users.index') }}">
@@ -116,12 +135,39 @@
                            <span> Users </span>
                        </a>
                    </li>
-                   <li>
+                   {{-- <li>
                        <a href="{{ route('admin.results.index') }}">
                            <span class="nav-icon">
                                <iconify-icon icon="solar:chart-square-bold-duotone"></iconify-icon>
                            </span>
                            <span>Results</span>
+                       </a>
+                   </li> --}}
+                   <li>
+                       <a href="#sidebarBlogs" data-bs-toggle="collapse" class="{{ request()->routeIs('admin.blogs.*') || request()->routeIs('admin.blog-categories.*') ? '' : 'collapsed' }}" aria-expanded="{{ request()->routeIs('admin.blogs.*') || request()->routeIs('admin.blog-categories.*') ? 'true' : 'false' }}">
+                           <span class="nav-icon">
+                               <iconify-icon icon="solar:document-text-bold-duotone"></iconify-icon>
+                           </span>
+                           <span> Blogs </span>
+                           <span class="menu-arrow"></span>
+                       </a>
+                       <div class="collapse {{ request()->routeIs('admin.blogs.*') || request()->routeIs('admin.blog-categories.*') ? 'show' : '' }}" id="sidebarBlogs">
+                           <ul class="nav-second-level">
+                               <li>
+                                   <a class="tp-link {{ request()->routeIs('admin.blog-categories.*') ? 'active' : '' }}" href="{{ route('admin.blog-categories.index') }}">Categories</a>
+                               </li>
+                               <li>
+                                   <a class="tp-link {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}" href="{{ route('admin.blogs.index') }}">All Blogs</a>
+                               </li>
+                           </ul>
+                       </div>
+                   </li>
+                   <li>
+                       <a href="">
+                           <span class="nav-icon">
+                               <iconify-icon icon="solar:star-bold-duotone"></iconify-icon>
+                           </span>
+                           <span>Reviews & Testimonials</span>
                        </a>
                    </li>
 
@@ -133,16 +179,16 @@
                            <span> Leaderboard </span>
                        </a>
                    </li> --}}
-                   <li>
+                   {{-- <li>
                        <a class="tp-link" href="{{ route('admin.withdrawal.index') }}">
                            <span class="nav-icon">
                                <iconify-icon icon="solar:card-send-bold-duotone"></iconify-icon>
                            </span>
                            <span> Withdrawals </span>
                        </a>
-                   </li>
+                   </li> --}}
 
-                    <li>
+                   <li>
                        <a class="tp-link" href="{{ route('admin.transcations') }}">
                            <span class="nav-icon">
                                <iconify-icon icon="solar:card-send-bold-duotone"></iconify-icon>

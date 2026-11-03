@@ -30,7 +30,7 @@
             <a href="{{ route('dashboard.my-games') }}"
                 class="{{ request()->routeIs('dashboard.my-games') ? 'active' : '' }}">
                 <i class="fa-solid fa-gamepad"></i>
-                <span>My Games</span>
+                <span>My Bookings</span>
             </a>
         </li>
 
@@ -38,7 +38,7 @@
             <a href="{{ route('dashboard.leaderboard') }}"
             class="{{ request()->routeIs('dashboard.leaderboard') ? 'active' : '' }}">
                 <i class="fa-solid fa-trophy"></i>
-                <span>Leaderboard</span>
+                <span>Orders</span>
             </a>
         </li>
 

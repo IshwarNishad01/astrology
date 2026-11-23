@@ -4,9 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\SupportTicketController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContestController as AdminContestController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -59,13 +62,21 @@ Route::middleware('admin')->group(function () {
     Route::resource('contest', AdminContestController::class);
     Route::resource('users', UserController::class);
     Route::resource('contacts', ContactController::class)->only(['index', 'show', 'destroy']);
+    Route::resource('support-tickets', SupportTicketController::class)->only(['index', 'show', 'destroy']);
+    Route::post('support-tickets/{support_ticket}/reply', [SupportTicketController::class, 'reply'])->name('support-tickets.reply');
+    Route::put('support-tickets/{support_ticket}/status', [SupportTicketController::class, 'updateStatus'])->name('support-tickets.status');
     Route::resource('leaderboard', LeaderboardController::class);
     Route::resource('withdrawal', WithdrawalController::class);
+    Route::resource('bookings', BookingController::class);
     Route::resource('contest-registrations', RegistrationController::class);
     Route::resource('blog-categories', BlogCategoryController::class);
     Route::resource('blogs', BlogController::class);
     Route::resource('product-categories', ProductCategoryController::class);
     Route::resource('products', ProductController::class);
+    Route::get('services/slots/settings', [ServiceController::class, 'slotSettings'])->name('services.slots');
+    Route::post('services/slots/settings', [ServiceController::class, 'updateSlotSettings'])->name('services.slots.update');
+    Route::resource('services', ServiceController::class);
+    Route::post('services/{service}/toggle-status', [ServiceController::class, 'toggleStatus'])->name('services.toggle-status');
 
     Route::get('/transcations', [AdminContestController::class, 'transcationHistory'])
         ->name('transcations');

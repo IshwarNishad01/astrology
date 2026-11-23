@@ -12,7 +12,8 @@
     <ul class="sidebar-menu list-unstyled">
 
         <li>
-            <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('dashboard') }}"
+                class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </a>
@@ -29,20 +30,20 @@
         <li>
             <a href="{{ route('dashboard.my-games') }}"
                 class="{{ request()->routeIs('dashboard.my-games') ? 'active' : '' }}">
-                <i class="fa-solid fa-gamepad"></i>
+                <i class="fa-solid fa-calendar-check"></i>
                 <span>My Bookings</span>
             </a>
         </li>
 
         <li>
             <a href="{{ route('dashboard.leaderboard') }}"
-            class="{{ request()->routeIs('dashboard.leaderboard') ? 'active' : '' }}">
-                <i class="fa-solid fa-trophy"></i>
+                class="{{ request()->routeIs('dashboard.leaderboard') ? 'active' : '' }}">
+                <i class="fa-solid fa-bag-shopping"></i>
                 <span>Orders</span>
             </a>
         </li>
 
-        <li>
+        {{-- <li>
             <a href="{{ route('dashboard.wallet') }}"
             class="{{ request()->routeIs('dashboard.wallet') ? 'active' : '' }}">
                 <i class="fa-solid fa-wallet"></i>
@@ -54,6 +55,35 @@
             class="{{ request()->routeIs('dashboard.withdrawals') ? 'active' : '' }}">
                 <i class="fa-solid fa-wallet"></i>
                 <span>Withdrawal History</span>
+            </a>
+        </li> --}}
+
+        <li>
+            <a href="{{ route('blogs') }}"
+                class="{{ request()->routeIs('blogs*') || request()->routeIs('blog*') ? 'active' : '' }}">
+                <i class="fa-solid fa-newspaper"></i>
+                <span>Blogs</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ route('shop') }}" class="{{ request()->routeIs('shop*') ? 'active' : '' }}">
+                <i class="fa-solid fa-gem"></i>
+                <span>Products</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="">
+                <i class="fa-solid fa-gem"></i>
+                <span>Review and Feedback</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ route('dashboard.support') }}"
+                class="{{ request()->routeIs('dashboard.support*') ? 'active' : '' }}">
+                <i class="fa-solid fa-headset"></i>
+                <span>Support</span>
             </a>
         </li>
 

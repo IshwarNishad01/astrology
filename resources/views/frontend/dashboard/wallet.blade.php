@@ -86,14 +86,14 @@
                             <div class="card border-0 shadow-sm rounded-4 h-100">
                                 <div class="card-body p-4">
                                     <div class="d-flex justify-content-between align-items-center mb-3">
-                                        <span class="text-muted fw-semibold">Total Winnings</span>
-                                        <i class="fa-solid fa-trophy text-warning fs-4"></i>
+                                        <span class="text-muted fw-semibold">Total Consultations</span>
+                                        <i class="fa-solid fa-star-and-crescent text-warning fs-4"></i>
                                     </div>
                                     <h2 class="fw-bold text-dark mb-1">
                                         ₹{{ number_format($total_winnings ?? 4500.0, 2) }}
                                     </h2>
                                     <p class="text-success small mb-0 fw-semibold">
-                                        <i class="fa-solid fa-arrow-trend-up me-1"></i> Ready to withdraw
+                                        <i class="fa-solid fa-check-circle me-1"></i> Completed sessions
                                     </p>
                                 </div>
                             </div>
@@ -111,7 +111,7 @@
                                         Transaction History
                                     </h4>
                                     <p class="text-muted small mb-0">
-                                        Monitor your deposits, entries, and winnings.
+                                        Monitor your wallet recharges and consultation payments.
                                     </p>
                                 </div>
                             </div>
@@ -169,19 +169,19 @@
                                                 $demo_txs = [
                                                     [
                                                         'id' => 'TXN10984723',
-                                                        'desc' => 'Contest Entry Fee - Cricket Mania',
+                                                        'desc' => 'Consultation Fee - Vedic Horoscope',
                                                         'type' => 'debit',
                                                         'status' => 'success',
                                                         'date' => '03 Jul, 2026',
-                                                        'amount' => '₹50.00',
+                                                        'amount' => '₹2,499.00',
                                                     ],
                                                     [
                                                         'id' => 'TXN10982194',
-                                                        'desc' => 'Winnings - Mega Quiz Rank #2',
+                                                        'desc' => 'Wallet Recharge Cashback',
                                                         'type' => 'credit',
                                                         'status' => 'success',
                                                         'date' => '02 Jul, 2026',
-                                                        'amount' => '₹500.00',
+                                                        'amount' => '₹250.00',
                                                     ],
                                                     [
                                                         'id' => 'TXN10976512',
@@ -193,19 +193,19 @@
                                                     ],
                                                     [
                                                         'id' => 'TXN10961204',
-                                                        'desc' => 'Bank Account Withdrawal',
+                                                        'desc' => 'Kundli Milan PDF Report',
                                                         'type' => 'debit',
-                                                        'status' => 'pending',
+                                                        'status' => 'success',
                                                         'date' => '28 Jun, 2026',
-                                                        'amount' => '₹2,000.00',
+                                                        'amount' => '₹999.00',
                                                     ],
                                                     [
                                                         'id' => 'TXN10950011',
-                                                        'desc' => 'Contest Entry Fee - Tech Trivia',
+                                                        'desc' => 'Store Order - Rudraksha Mala',
                                                         'type' => 'debit',
-                                                        'status' => 'failed',
+                                                        'status' => 'success',
                                                         'date' => '25 Jun, 2026',
-                                                        'amount' => '₹100.00',
+                                                        'amount' => '₹1,250.00',
                                                     ],
                                                 ];
                                             @endphp

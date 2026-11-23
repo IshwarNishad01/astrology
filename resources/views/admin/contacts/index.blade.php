@@ -34,7 +34,13 @@
                                     <td>{{ $contacts->firstItem() + $loop->index }}</td>
                                     <td>{{ $contact->name }}</td>
                                     <td>{{ $contact->email }}</td>
-                                    <td>{{ $contact->subject ?? '-' }}</td>
+                                    <td>
+                                        @if ($contact->subject)
+                                            <span class="badge bg-primary-subtle text-primary">{{ $contact->subject }}</span>
+                                        @else
+                                            <span class="text-muted">-</span>
+                                        @endif
+                                    </td>
                                     <td>
                                         @if ($contact->is_read)
                                             <span class="badge bg-success">Read</span>

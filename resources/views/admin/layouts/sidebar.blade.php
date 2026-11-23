@@ -73,26 +73,37 @@
                        </a>
                    </li>
 
-                   <li>
+                   {{-- <li>
                        <a class='tp-link' href='{{ route('admin.category.index') }}'>
                            <span class="nav-icon">
                                <iconify-icon icon="solar:widget-4-bold-duotone"></iconify-icon>
                            </span>
                            <span>Category</span>
                        </a>
-                   </li>
+                   </li> --}}
 
                    <li>
-                       <a href="{{ route('admin.contest.index') }}">
+                       <a href="#sidebarServices" data-bs-toggle="collapse" class="{{ request()->routeIs('admin.services.*') ? '' : 'collapsed' }}" aria-expanded="{{ request()->routeIs('admin.services.*') ? 'true' : 'false' }}">
                            <span class="nav-icon">
-                               <iconify-icon icon="solar:cup-star-bold-duotone"></iconify-icon>
+                               <iconify-icon icon="solar:star-fall-bold-duotone"></iconify-icon>
                            </span>
-                           <span>Services</span>
+                           <span> Services </span>
+                           <span class="menu-arrow"></span>
                        </a>
+                       <div class="collapse {{ request()->routeIs('admin.services.*') ? 'show' : '' }}" id="sidebarServices">
+                           <ul class="nav-second-level">
+                               <li>
+                                   <a class="tp-link {{ request()->routeIs('admin.services.index') || request()->routeIs('admin.services.create') || request()->routeIs('admin.services.edit') ? 'active' : '' }}" href="{{ route('admin.services.index') }}">All Services</a>
+                               </li>
+                               <li>
+                                   <a class="tp-link {{ request()->routeIs('admin.services.slots') ? 'active' : '' }}" href="{{ route('admin.services.slots') }}">Timing &amp; Slot Settings</a>
+                               </li>
+                           </ul>
+                       </div>
                    </li>
                    <li>
-                       <a class="tp-link {{ request()->routeIs('admin.contest-registrations.*') ? 'active' : '' }}"
-                           href="{{ route('admin.contest-registrations.index') }}">
+                       <a class="tp-link {{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}"
+                           href="{{ route('admin.bookings.index') }}">
                            <span class="nav-icon">
                                <iconify-icon icon="solar:clipboard-check-bold-duotone"></iconify-icon>
                            </span>
@@ -203,6 +214,21 @@
                            <span class="nav-icon"><iconify-icon
                                    icon="solar:shield-user-bold-duotone"></iconify-icon></span>
                            <span> Contact Inquiries </span>
+                       </a>
+                   </li>
+
+                   <li>
+                       <a class="tp-link {{ request()->routeIs('admin.support-tickets.*') ? 'active' : '' }}"
+                           href="{{ route('admin.support-tickets.index') }}">
+                           <span class="nav-icon"><iconify-icon
+                                   icon="solar:chat-round-dots-bold-duotone"></iconify-icon></span>
+                           <span> Support Tickets </span>
+                           @php
+                               $openTicketsCount = \App\Models\SupportTicket::where('status', 'open')->count();
+                           @endphp
+                           @if ($openTicketsCount > 0)
+                               <span class="badge bg-warning ms-auto">{{ $openTicketsCount }}</span>
+                           @endif
                        </a>
                    </li>
 

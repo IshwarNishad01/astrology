@@ -10,12 +10,15 @@
 
                 <div class="col-lg-3 col-xl-2 mb-4">
 
-                    <button class="dashboard-menu-btn d-lg-none btn btn-primary w-100" type="button"
-                        data-bs-toggle="offcanvas" data-bs-target="#dashboardSidebar">
-
-                        <i class="fa-solid fa-bars me-2"></i>
+                    <!-- Mobile 3-Dots Button -->
+                    <button class="dashboard-menu-btn d-inline-flex d-lg-none" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#dashboardSidebar" aria-controls="dashboardSidebar" aria-label="Dashboard Menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="5" cy="12" r="2.2" fill="#d6b46d" />
+                            <circle cx="12" cy="12" r="2.2" fill="#d6b46d" />
+                            <circle cx="19" cy="12" r="2.2" fill="#d6b46d" />
+                        </svg>
                         <span>Menu</span>
-
                     </button>
 
                     <div class="d-none d-lg-block">
@@ -560,7 +563,7 @@
         <div class="offcanvas-header">
 
             <h5 class="offcanvas-title">
-                Dashboard Menu
+                Menu
             </h5>
 
             <button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close">

@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'ERROR 404')
+@section('title', 'Shop')
 
 @section('content')
 
@@ -13,7 +13,7 @@
                         <h1>shop</h1> 
 
                         <ul class="breadcrumb"> 
-                            <li><a href="#">Home</a></li>
+                            <li><a href="{{ route('home') }}">Home</a></li>
                             <li>shop</li>
                         </ul>
                     </div>
@@ -28,22 +28,22 @@
                         <div class="as_shop_sidebar">
                             <div class="as_widget as_search_widget">
                                 <input type="text" name="" class="form-control" id="" placeholder="Product Search">
-                                <span><img src="assets/images/svg/search.svg" alt=""></span>
+                                <span><img src="{{ asset('assets/images/svg/search.svg') }}" alt=""></span>
                             </div>
                             <div class="as_widget as_category_widget">
                                 <h3 class="as_widget_title">Top Categories</h3>
 
                                 <ul>
-                                    <li><a href="javascript:;">Kundali Dosha</a></li>
-                                    <li><a href="javascript:;">Face Reading</a></li>
-                                    <li><a href="javascript:;">Daily Horoscope</a></li>
-                                    <li><a href="javascript:;">Personal Consultation</a></li>
-                                    <li><a href="javascript:;">gem & Stone</a></li>
-                                    <li><a href="javascript:;">Manglik Dosha</a></li>
-                                    <li><a href="javascript:;">Vastu Shastra</a></li>
-                                    <li><a href="javascript:;">planets</a></li>
-                                    <li><a href="javascript:;">Numerology</a></li>
-                                    <li><a href="javascript:;">tarot cards</a></li>
+                                    <li><a href="{{ route('shop') }}" style="{{ !request('category') ? 'color: #ff7a00; font-weight: bold;' : '' }}">All Categories</a></li>
+                                    @forelse ($categories as $cat)
+                                        <li>
+                                            <a href="{{ route('shop', ['category' => $cat->slug]) }}" style="{{ request('category') == $cat->slug ? 'color: #ff7a00; font-weight: bold;' : '' }}">
+                                                {{ $cat->name }} ({{ $cat->products_count }})
+                                            </a>
+                                        </li>
+                                    @empty
+                                        <li><a href="javascript:;">No Categories</a></li>
+                                    @endforelse
                                 </ul>
                             </div>
 
@@ -52,38 +52,38 @@
 
                                 <ul>
                                     <li class="as_product">
-                                        <a href="shop_single.html">
+                                        <a href="javascript:;">
                                             <span class="as_productimg">
-                                                <img src="assets/images/p1.png" alt="">
+                                                <img src="{{ asset('assets/images/p1.png') }}" alt="">
                                             </span>
                                             <span class="as_product_detail">
-                                                <img src="assets/images/rating.png" alt="">
+                                                <img src="{{ asset('assets/images/rating.png') }}" alt="">
                                                 <span class="as_title">Rudrasha yantra</span>
-                                                <span>$50.00 <del>$80.00</del></span>
+                                                <span>₹500.00 <del>₹800.00</del></span>
                                             </span>
                                         </a>
                                     </li>
                                     <li class="as_product"> 
-                                        <a href="shop_single.html">
+                                        <a href="javascript:;">
                                             <span class="as_productimg">
-                                                <img src="assets/images/p2.png" alt="">
+                                                <img src="{{ asset('assets/images/p2.png') }}" alt="">
                                             </span>
                                             <span class="as_product_detail">
-                                                <img src="assets/images/rating.png" alt="">
+                                                <img src="{{ asset('assets/images/rating.png') }}" alt="">
                                                 <span class="as_title">Rudrasha yantra</span>
-                                                <span>$50.00 <del>$80.00</del></span>
+                                                <span>₹500.00 <del>₹800.00</del></span>
                                             </span>
                                         </a>
                                     </li>
                                     <li class="as_product">
-                                        <a href="shop_single.html">
+                                        <a href="javascript:;">
                                             <span class="as_productimg">
-                                                <img src="assets/images/p3.png" alt="">
+                                                <img src="{{ asset('assets/images/p3.png') }}" alt="">
                                             </span>
                                             <span class="as_product_detail">
-                                                <img src="assets/images/rating.png" alt="">
+                                                <img src="{{ asset('assets/images/rating.png') }}" alt="">
                                                 <span class="as_title">Rudrasha yantra</span>
-                                                <span>$50.00 <del>$80.00</del></span>
+                                                <span>₹500.00 <del>₹800.00</del></span>
                                             </span>
                                         </a>
                                     </li>
@@ -112,7 +112,7 @@
                     </div>
                     <div class="col-lg-9 col-md-8 col-sm-12 col-xs-12">
                         <div class="as_shop_topbar">
-                            <span class="as_result_text">Showing 1–9 of 15 results</span>
+                            <span class="as_result_text">Showing {{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }} of {{ $products->total() }} results</span>
                             <div class="as_select_box">
                                 <select class="form-control" data-placeholder="Default Shorting">
                                     <option value="male">By Name</option>
@@ -121,202 +121,46 @@
                             </div> 
                         </div>
                         <div class="row">
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod1.jpg" alt="" class="img-responsive">
-                                        
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
+                            @forelse($products as $product)
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <div class="as_product_box">
+                                        <div class="as_product_img">
+                                            <a href="{{ route('shop.show', $product->slug) }}">
+                                                <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('assets/images/prod' . (($loop->index % 4) + 1) . '.jpg') }}" alt="" class="img-responsive" style="height: 240px; width: 100%; object-fit: cover;">
+                                            </a>
+                                            @if($product->mrp && $product->mrp > $product->price)
+                                                <span class="as_new_tag">Sale</span>
+                                            @endif
+        
+                                            <ul>
+                                                <li><a href="{{ route('shop.show', $product->slug) }}"><img src="{{ asset('assets/images/svg/view.svg') }}" alt=""><span>View</span></a></li>
+                                            </ul>
+                                        </div> 
+                                        <div class="as_product_detail">
+                                            <span><img src="{{ asset('assets/images/rating.png') }}" alt=""></span>
+                                            <h4 class="as_subheading">
+                                                <a href="{{ route('shop.show', $product->slug) }}">{{ $product->name }}</a>
+                                            </h4>
+                                            <span class="as_price">₹{{ number_format($product->price, 2) }} @if($product->mrp && $product->mrp > $product->price) <del>₹{{ number_format($product->mrp, 2) }}</del> @endif</span>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod2.jpg" alt="" class="img-responsive">
-                                        <span class="as_new_tag">new</span>
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
-                                    </div>
+                            @empty
+                                <div class="col-12 text-center py-5">
+                                    <p class="text-muted">No products found.</p>
                                 </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod3.jpg" alt="" class="img-responsive">
-                                       
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod4.jpg" alt="" class="img-responsive">
-                                        <span class="as_new_tag">new</span>
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod1.jpg" alt="" class="img-responsive">
-                                        
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod2.jpg" alt="" class="img-responsive">
-                                        <span class="as_new_tag">new</span>
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod3.jpg" alt="" class="img-responsive">
-                                        
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod4.jpg" alt="" class="img-responsive">
-                                        <span class="as_new_tag">new</span>
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-12">
-                                <div class="as_product_box">
-                                    <div class="as_product_img">
-                                        <img src="assets/images/prod1.jpg" alt="" class="img-responsive">
-                                        <span class="as_new_tag">new</span>
-    
-                                        <ul>
-                                            <li><a href="shop.html"><img src="assets/images/svg/cart.svg" alt=""><span>Add To Card</span></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/view.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/wishlist.svg" alt=""></a></li>
-                                            <li><a href="shop.html"><img src="assets/images/svg/compare.svg" alt=""></a></li>
-                                        </ul>
-                                    </div> 
-                                    <div class="as_product_detail">
-                                        <span><img src="assets/images/rating.png" alt=""></span>
-                                        <h4 class="as_subheading">Gold Crown Treasure</h4>
-                                        <span class="as_price">$20.00 <del>$80.00</del> <span class="as_orange"></span></span>
-                                    </div>
-                                </div>
-                            </div>
+                            @endforelse
                         </div>
-                        <div class="as_pagination as_padderTop50">
-                            <ul class="text-right">
-                                <li class="as_prev"><span>prev</span></li>
-                                <li class="as_active"><a href="javascript:;">1</a></li>
-                                <li><a href="javascript:;">2</a></li>
-                                <li><a href="javascript:;">3</a></li>
-                                <li class="as_next"><a href="javascript:;">next</a></li>
-                            </ul>
-                        </div>
+                        @if($products->hasPages())
+                            <div class="as_pagination as_padderTop50">
+                                {{ $products->links('pagination::bootstrap-5') }}
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
         </section>
         
     </div>
-    
 
 @endsection

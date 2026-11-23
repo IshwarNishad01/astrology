@@ -63,9 +63,11 @@ Route::get('/blog', [HomeController::class, 'blog'])->name('blog');
 Route::get('/blog/details', [HomeController::class, 'blogDetails'])->name('blog.details');
 Route::get('/blog/{slug}', [HomeController::class, 'blogDetails'])->name('blog.show');
 Route::get('/service', [HomeController::class, 'service'])->name('service');
-Route::get('/service/details', [HomeController::class, 'serviceDetails'])->name('service.details');
+Route::get('/service/details/{slug?}', [HomeController::class, 'serviceDetails'])->name('service.details');
+Route::get('/service/{slug}', [HomeController::class, 'serviceDetails'])->name('service.show');
 Route::get('/shop', [HomeController::class, 'shop'])->name('shop');
 Route::get('/shop/details', [HomeController::class, 'shopDetails'])->name('shop.details');
+Route::get('/shop/{slug}', [HomeController::class, 'shopDetails'])->name('shop.show');
 Route::get('/error-404', [HomeController::class, 'error404'])->name('error');
 
 
@@ -86,6 +88,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/wallet/add', [DashboardController::class, 'addMoney'])->name('dashboard.wallet.add');
     Route::post('/wallet/withdraw', [DashboardController::class, 'withdrawMoney'])->name('dashboard.wallet.withdraw');
     Route::post('/wallet/deposit/verify', [DashboardController::class, 'verifyDeposit'])->name('dashboard.wallet.deposit.verify');
+    Route::get('/dashboard/support', [DashboardController::class, 'support'])->name('dashboard.support');
+    Route::get('/dashboard/support/create', [DashboardController::class, 'createTicket'])->name('dashboard.support.create');
+    Route::post('/dashboard/support/ticket', [DashboardController::class, 'storeTicket'])->name('dashboard.support.ticket.store');
+    Route::get('/dashboard/support/ticket/{id}', [DashboardController::class, 'showTicket'])->name('dashboard.support.show');
 
     // Contest
     Route::post('/contest/{contest}/register', [ContestRegistrationController::class, 'store'])->name('contest.register');

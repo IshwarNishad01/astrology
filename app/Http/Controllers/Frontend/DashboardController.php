@@ -7,10 +7,13 @@ use App\Models\Contest;
 use App\Models\ContestPrizeAssignment;
 use App\Models\ContestRegistration;
 use App\Models\QuizResult;
+use App\Models\Setting;
+use App\Models\SupportTicket;
 use App\Models\Withdrawal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Razorpay\Api\Api;
 use Razorpay\Api\Errors\SignatureVerificationError;
 
@@ -20,29 +23,93 @@ class DashboardController extends Controller
     {
         $user = auth()->user();
 
-        $totalGames = ContestRegistration::where('user_id', $user->id)->count();
-
-        $totalWins = QuizResult::where('user_id', $user->id)
-            ->where('rank', 1)
-            ->count();
-
-        $walletBalance = $user->wallet_balance;
-
-        $totalWithdrawn = Withdrawal::where('user_id', $user->id)
-            ->where('status', 'approved')
-            ->sum('amount');
+        $walletBalance = $user->wallet_balance ?? 0;
+        $totalBookings = 2;
+        $totalReports = 1;
+        $totalOrders = 1;
 
         return view('frontend.dashboard.dashboard', compact(
-            'totalGames',
-            'totalWins',
             'walletBalance',
-            'totalWithdrawn'
+            'totalBookings',
+            'totalReports',
+            'totalOrders'
         ));
     }
 
     public function profile()
     {
         return view('frontend.dashboard.profile');
+    }
+
+    public function support()
+    {
+        $user = auth()->user();
+        $supportEmail = Setting::where('key', 'support_email')->value('value') ?: 'support@astrology.com';
+        $supportMobile = Setting::where('key', 'support_mobile')->value('value') ?: '+91 98765 43210';
+        $address = Setting::where('key', 'address')->value('value') ?: 'Astrology & Vastu Research Center';
+
+        $tickets = SupportTicket::where('user_id', $user->id)
+            ->latest()
+            ->paginate(10);
+
+        $stats = [
+            'total'    => SupportTicket::where('user_id', $user->id)->count(),
+            'open'     => SupportTicket::where('user_id', $user->id)->whereIn('status', ['open', 'in_progress'])->count(),
+            'resolved' => SupportTicket::where('user_id', $user->id)->where('status', 'resolved')->count(),
+        ];
+
+        return view('frontend.dashboard.support', compact(
+            'supportEmail',
+            'supportMobile',
+            'address',
+            'tickets',
+            'stats'
+        ));
+    }
+
+    public function createTicket()
+    {
+        $supportEmail = Setting::where('key', 'support_email')->value('value') ?: 'support@astrology.com';
+        $supportMobile = Setting::where('key', 'support_mobile')->value('value') ?: '+91 98765 43210';
+
+        return view('frontend.dashboard.create-ticket', compact('supportEmail', 'supportMobile'));
+    }
+
+    public function showTicket($id)
+    {
+        $ticket = SupportTicket::where('id', $id)
+            ->where('user_id', auth()->id())
+            ->firstOrFail();
+
+        $supportEmail = Setting::where('key', 'support_email')->value('value') ?: 'support@astrology.com';
+        $supportMobile = Setting::where('key', 'support_mobile')->value('value') ?: '+91 98765 43210';
+
+        return view('frontend.dashboard.show-ticket', compact('ticket', 'supportEmail', 'supportMobile'));
+    }
+
+    public function storeTicket(Request $request)
+    {
+        $validated = $request->validate([
+            'subject'  => 'required|string|max:200',
+            'category' => 'required|string|max:100',
+            'priority' => 'nullable|in:low,medium,high',
+            'message'  => 'required|string|max:3000',
+        ]);
+
+        $ticketNumber = 'TKT-' . date('Ymd') . '-' . strtoupper(Str::random(4));
+
+        SupportTicket::create([
+            'ticket_number' => $ticketNumber,
+            'user_id'       => auth()->id(),
+            'subject'       => $validated['subject'],
+            'category'      => $validated['category'],
+            'priority'      => $validated['priority'] ?? 'medium',
+            'message'       => $validated['message'],
+            'status'        => 'open',
+        ]);
+
+        return redirect()->route('dashboard.support')
+            ->with('success', "Support ticket {$ticketNumber} has been created successfully! Our team will review and reply shortly.");
     }
 
     public function updateProfile(Request $request)
@@ -145,21 +212,15 @@ class DashboardController extends Controller
 
     public function leaderboard()
     {
-        $leaderboard = \App\Models\QuizResult::with('user')
-            ->selectRaw('user_id, count(contest_id) as contests_count, sum(score) as total_score')
-            ->groupBy('user_id')
-            ->orderByDesc('total_score')
-            ->paginate(20);
-
-        return view('frontend.dashboard.leaderboard', compact('leaderboard'));
+        return view('frontend.dashboard.leaderboard');
     }
     public function wallet()
     {
         $user = auth()->user();
-        $wallet_balance = $user->wallet_balance;
-        $total_winnings = $user->total_winnings;
-        $transactions = $user->walletTransactions()->latest()->paginate(10);
-        return view('frontend.dashboard.wallet', compact('wallet_balance', 'total_winnings', 'transactions'));
+        $wallet_balance = $user->wallet_balance ?? 1250.0;
+        $total_spent = 3499.0;
+        $transactions = $user ? $user->walletTransactions()->latest()->paginate(10) : collect();
+        return view('frontend.dashboard.wallet', compact('wallet_balance', 'total_spent', 'transactions'));
     }
 
     public function addMoney(Request $request)

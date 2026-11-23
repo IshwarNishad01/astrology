@@ -9,12 +9,15 @@
                 {{-- Sidebar --}}
                 <div class="col-lg-3 col-xl-2 mb-4">
 
-                    <button class="dashboard-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas"
-                        data-bs-target="#dashboardSidebar">
-
-                        <i class="fa-solid fa-bars"></i>
+                    <!-- Mobile 3-Dots Button -->
+                    <button class="dashboard-menu-btn d-inline-flex d-lg-none" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#dashboardSidebar" aria-controls="dashboardSidebar" aria-label="Dashboard Menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="5" cy="12" r="2.2" fill="#d6b46d" />
+                            <circle cx="12" cy="12" r="2.2" fill="#d6b46d" />
+                            <circle cx="19" cy="12" r="2.2" fill="#d6b46d" />
+                        </svg>
                         <span>Menu</span>
-
                     </button>
 
                     <div class="d-none d-lg-block">
@@ -31,11 +34,11 @@
                         <div class="card-body p-4">
 
                             <h3 class="fw-bold mb-2">
-                                My Games
+                                My Bookings
                             </h3>
 
                             <p class="text-muted mb-4">
-                                View all contests you have joined.
+                                View all your consultation bookings and appointments.
                             </p>
 
                             @forelse($games as $game)
@@ -168,16 +171,16 @@
                                         class="mb-3">
 
                                     <h5 class="fw-bold">
-                                        No Games Found
+                                        No Bookings Found
                                     </h5>
 
                                     <p class="text-muted mb-4">
-                                        You haven't joined any contests yet.
+                                        You haven't booked any consultations yet.
                                     </p>
 
-                                    <a href="{{ route('home') }}" class="btn btn-primary">
+                                    <a href="" class="btn btn-primary">
 
-                                        Browse Contests
+                                        Explore Services
 
                                     </a>
 
@@ -208,7 +211,7 @@
 
         <div class="offcanvas-header">
 
-            <h5>Dashboard Menu</h5>
+            <h5>Menu</h5>
 
             <button class="btn-close" data-bs-dismiss="offcanvas">
             </button>

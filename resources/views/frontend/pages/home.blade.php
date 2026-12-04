@@ -756,7 +756,7 @@
 
                              <div class="contest-image">
 
-                                 <img src="{{ asset('storage/' . $contest->banner) }}" alt="{{ $contest->title }}">
+                                 <img src="{{ custom_asset('storage/' . $contest->banner) }}" alt="{{ $contest->title }}">
 
                                  @if ($contest->quiz_status == 1)
                                      <span class="status-badge live">
@@ -896,12 +896,12 @@
                  <!-- Left Image -->
                  <div class="col-xl-6 col-12 wow fadeIn">
                      <div class="about-image">
-                         <img src="{{ asset('frontend/assets/img/about/about.png') }}" class="about-img"
+                         <img src="{{ custom_asset('frontend/assets/img/about/about.png') }}" class="about-img"
                              alt="How It Works">
 
                          <div class="ab_badge">
                              <div class="abb_inner p-3">
-                                 <img src="{{ asset('frontend/assets/img/icons/about/medel.svg') }}" class="me-2 mb-0"
+                                 <img src="{{ custom_asset('frontend/assets/img/icons/about/medel.svg') }}" class="me-2 mb-0"
                                      alt="icon">
 
                                  <div class="atext">
@@ -1015,7 +1015,7 @@
                                                                                                              Live Contests Section
                                                                                                         ========================= -->
      {{-- <section class="courses-area section-padding position-relative"
-         style="background-image: url('{{ asset('frontend/assets/img/bg/course-bg.jpg') }}');">
+         style="background-image: url('{{ custom_asset('frontend/assets/img/bg/course-bg.jpg') }}');">
 
          <div class="container">
 
@@ -1033,7 +1033,7 @@
                          <div class="course-inner">
 
                              <div class="course-img">
-                                 <img src="{{ asset('frontend/assets/img/course/1.jpg') }}" alt="contest">
+                                 <img src="{{ custom_asset('frontend/assets/img/course/1.jpg') }}" alt="contest">
 
                                  <div class="course-price bg-success">
                                      LIVE
@@ -1138,7 +1138,7 @@
 
                              <div class="course-img">
 
-                                 <img src="{{ asset('frontend/assets/img/course/2.jpg') }}" alt="contest">
+                                 <img src="{{ custom_asset('frontend/assets/img/course/2.jpg') }}" alt="contest">
 
                                  <div class="course-price bg-success">
                                      LIVE
@@ -1247,7 +1247,7 @@
 
                              <div class="course-img">
 
-                                 <img src="{{ asset('frontend/assets/img/course/3.jpg') }}" alt="contest">
+                                 <img src="{{ custom_asset('frontend/assets/img/course/3.jpg') }}" alt="contest">
 
                                  <div class="course-price bg-success">
                                      LIVE
@@ -1356,7 +1356,7 @@
 
                              <div class="course-img">
 
-                                 <img src="{{ asset('frontend/assets/img/course/4.jpg') }}" alt="contest">
+                                 <img src="{{ custom_asset('frontend/assets/img/course/4.jpg') }}" alt="contest">
 
                                  <div class="course-price bg-success">
                                      LIVE
@@ -1461,7 +1461,7 @@
 
                  <p class="cbtn-wrap">
 
-                     <img src="{{ asset('frontend/assets/img/icons/course/bigarrow.svg') }}" alt="img">
+                     <img src="{{ custom_asset('frontend/assets/img/icons/course/bigarrow.svg') }}" alt="img">
 
                      More exciting contests are waiting for you.
 
@@ -1476,9 +1476,9 @@
 
          </div>
 
-         <img src="{{ asset('frontend/assets/img/shapes/course/book.svg') }}" class="cbook-shape" alt="img">
+         <img src="{{ custom_asset('frontend/assets/img/shapes/course/book.svg') }}" class="cbook-shape" alt="img">
 
-         <img src="{{ asset('frontend/assets/img/shapes/course/star.svg') }}" class="cstar-shape" alt="img">
+         <img src="{{ custom_asset('frontend/assets/img/shapes/course/star.svg') }}" class="cstar-shape" alt="img">
 
      </section> --}}
      {{--
@@ -1488,7 +1488,7 @@
              <div class="video-inner position-relative overflow-hidden rounded-4">
 
                  <!-- Background Image -->
-                 <img src="{{ asset('frontend/assets/img/video/bg.jpg') }}" alt="Tournament Banner" class="w-100">
+                 <img src="{{ custom_asset('frontend/assets/img/video/bg.jpg') }}" alt="Tournament Banner" class="w-100">
 
                  <!-- Dark Overlay -->
                  <div class="position-absolute top-0 start-0 w-100 h-100"
@@ -1627,7 +1627,7 @@
 
                      <div class="why-img position-relative text-center">
 
-                         <img src="{{ asset('frontend/assets/img/why/why.jpg') }}" class="img-fluid" alt="Gaming">
+                         <img src="{{ custom_asset('frontend/assets/img/why/why.jpg') }}" class="img-fluid" alt="Gaming">
 
                          <div class="phone-number d-flex position-absolute p-3 align-items-center"
                              style="bottom:20px;left:20px;background:#fff;border-radius:10px;">
@@ -1653,15 +1653,15 @@
 
      {{--
      <section class="partners wow fadeIn"
-         style="background-image: url('{{ asset('frontend/assets/img/bg/course-bg.jpg') }}');">
+         style="background-image: url('{{ custom_asset('frontend/assets/img/bg/course-bg.jpg') }}');">
          <div class="container">
              <div class="part-title text-center">
                  <h2>
                      Trusted by 12k+ Esports Teams & Gaming Orgs
-                     <img src="{{ asset('frontend/assets/img/shapes/partners/circle.svg') }}" class="pleft-shape"
+                     <img src="{{ custom_asset('frontend/assets/img/shapes/partners/circle.svg') }}" class="pleft-shape"
                          alt="image">
 
-                     <img src="{{ asset('frontend/assets/img/shapes/partners/highlight.svg') }}" class="pright-shape"
+                     <img src="{{ custom_asset('frontend/assets/img/shapes/partners/highlight.svg') }}" class="pright-shape"
                          alt="image">
                  </h2>
              </div>
@@ -1669,42 +1669,42 @@
              <div class="partner-slider owl-carousel">
                  <div class="part-item">
                      <a href="#">
-                         <img src="{{ asset('frontend/assets/img/partners/1.svg') }}" alt="img">
+                         <img src="{{ custom_asset('frontend/assets/img/partners/1.svg') }}" alt="img">
                      </a>
                  </div>
 
                  <div class="part-item">
                      <a href="#">
-                         <img src="{{ asset('frontend/assets/img/partners/2.svg') }}" alt="img">
+                         <img src="{{ custom_asset('frontend/assets/img/partners/2.svg') }}" alt="img">
                      </a>
                  </div>
 
                  <div class="part-item">
                      <a href="#">
-                         <img src="{{ asset('frontend/assets/img/partners/3.svg') }}" alt="img">
+                         <img src="{{ custom_asset('frontend/assets/img/partners/3.svg') }}" alt="img">
                      </a>
                  </div>
                  <div class="part-item">
                      <a href="#">
-                         <img src="{{ asset('frontend/assets/img/partners/4.svg') }}" alt="img">
-                     </a>
-                 </div>
-
-                 <div class="part-item">
-                     <a href="#">
-                         <img src="{{ asset('frontend/assets/img/partners/5.svg') }}" alt="img">
+                         <img src="{{ custom_asset('frontend/assets/img/partners/4.svg') }}" alt="img">
                      </a>
                  </div>
 
                  <div class="part-item">
                      <a href="#">
-                         <img src="{{ asset('frontend/assets/img/partners/6.svg') }}" alt="img">
+                         <img src="{{ custom_asset('frontend/assets/img/partners/5.svg') }}" alt="img">
                      </a>
                  </div>
 
                  <div class="part-item">
                      <a href="#">
-                         <img src="{{ asset('frontend/assets/img/partners/1.svg') }}" alt="img">
+                         <img src="{{ custom_asset('frontend/assets/img/partners/6.svg') }}" alt="img">
+                     </a>
+                 </div>
+
+                 <div class="part-item">
+                     <a href="#">
+                         <img src="{{ custom_asset('frontend/assets/img/partners/1.svg') }}" alt="img">
                      </a>
                  </div>
              </div>
@@ -1744,7 +1744,7 @@
                                  <div class="review-item">
                                      <div class="rev-image">
                                          <div class="rim-inner">
-                                             <img src="{{ asset('frontend/assets/img/review/1.jpg') }}" alt="image">
+                                             <img src="{{ custom_asset('frontend/assets/img/review/1.jpg') }}" alt="image">
                                              <span>
                                                  <svg fill="none" viewbox="0 0 22 23">
                                                      <path fill="#FFA722"
@@ -1778,7 +1778,7 @@
                                  <div class="review-item">
                                      <div class="rev-image">
                                          <div class="rim-inner">
-                                             <img src="{{ asset('frontend/assets/img/review/2.png') }}" alt="image">
+                                             <img src="{{ custom_asset('frontend/assets/img/review/2.png') }}" alt="image">
                                              <span>
                                                  <svg fill="none" viewbox="0 0 22 23">
                                                      <path fill="#FFA722"
@@ -1811,7 +1811,7 @@
                                  <div class="review-item">
                                      <div class="rev-image">
                                          <div class="rim-inner">
-                                             <img src="{{ asset('frontend/assets/img/review/3.png') }}" alt="image">
+                                             <img src="{{ custom_asset('frontend/assets/img/review/3.png') }}" alt="image">
                                              <span>
                                                  <svg fill="none" viewbox="0 0 22 23">
                                                      <path fill="#FFA722"
@@ -1868,7 +1868,7 @@
                      <div class="instructor">
 
                          <div class="ins-img">
-                             <img src="{{ asset('frontend/assets/img/instructors/1.png') }}" alt="Player">
+                             <img src="{{ custom_asset('frontend/assets/img/instructors/1.png') }}" alt="Player">
 
                              <div class="social_wraper">
                                  <span class="social-share-icon">
@@ -1907,7 +1907,7 @@
                      <div class="instructor">
 
                          <div class="ins-img">
-                             <img src="{{ asset('frontend/assets/img/instructors/2.png') }}" alt="Player">
+                             <img src="{{ custom_asset('frontend/assets/img/instructors/2.png') }}" alt="Player">
 
                              <div class="social_wraper">
                                  <span class="social-share-icon">
@@ -1949,7 +1949,7 @@
                      <div class="instructor">
 
                          <div class="ins-img">
-                             <img src="{{ asset('frontend/assets/img/instructors/3.png') }}" alt="Player">
+                             <img src="{{ custom_asset('frontend/assets/img/instructors/3.png') }}" alt="Player">
 
                              <div class="social_wraper">
                                  <span class="social-share-icon">
@@ -1992,7 +1992,7 @@
                      <div class="instructor">
 
                          <div class="ins-img">
-                             <img src="{{ asset('frontend/assets/img/instructors/4.png') }}" alt="Player">
+                             <img src="{{ custom_asset('frontend/assets/img/instructors/4.png') }}" alt="Player">
 
                              <div class="social_wraper">
                                  <span class="social-share-icon">
@@ -2101,7 +2101,7 @@
 
                                          </div>
 
-                                         <img src="{{ asset('frontend/assets/img/events/1.png') }}" alt="feature">
+                                         <img src="{{ custom_asset('frontend/assets/img/events/1.png') }}" alt="feature">
 
                                      </div>
 
@@ -2169,7 +2169,7 @@
 
                                          </div>
 
-                                         <img src="{{ asset('frontend/assets/img/events/2.png') }}" alt="feature">
+                                         <img src="{{ custom_asset('frontend/assets/img/events/2.png') }}" alt="feature">
 
                                      </div>
 
@@ -2239,7 +2239,7 @@
 
                                          </div>
 
-                                         <img src="{{ asset('frontend/assets/img/events/3.png') }}" alt="feature">
+                                         <img src="{{ custom_asset('frontend/assets/img/events/3.png') }}" alt="feature">
 
                                      </div>
 
@@ -2272,7 +2272,7 @@
 
                      <div class="ev-video">
 
-                         <img src="{{ asset('frontend/assets/img/events/video-bg.jpg') }}" alt="Quiz">
+                         <img src="{{ custom_asset('frontend/assets/img/events/video-bg.jpg') }}" alt="Quiz">
 
                          <div class="position-absolute top-50 start-50 translate-middle text-center text-white">
 

@@ -135,7 +135,7 @@
 
                         {{-- Service Hero Banner Image --}}
                         <div class="as_service_img mb-4" style="border-radius: 8px; overflow: hidden; height: 360px; border: 1px solid #e7e7e7;">
-                            <img src="{{ asset($service['image']) }}" alt="{{ $service['title'] }}" class="img-responsive" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="{{ custom_asset($service['image']) }}" alt="{{ $service['title'] }}" class="img-responsive" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
 
                         {{-- Badge, Title, Tagline --}}

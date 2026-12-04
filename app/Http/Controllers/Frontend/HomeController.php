@@ -17,6 +17,41 @@ class HomeController extends Controller
         $products = \App\Models\Product::where('status', true)->latest()->take(8)->get();
         return view('frontend.pages.index', compact('products'));
     }
+
+    public function vastuShastra()
+    {
+        return view('frontend.pages.vastu-shastra');
+    }
+
+    public function vedicAstrology()
+    {
+        return view('frontend.pages.vedic-astrology');
+    }
+
+    public function interiorDesign()
+    {
+        return view('frontend.pages.interior-design');
+    }
+
+    public function ourApproach()
+    {
+        return view('frontend.pages.our-approach');
+    }
+
+    public function ourPhilosophy()
+    {
+        return view('frontend.pages.our-philosophy');
+    }
+
+    public function portfolio()
+    {
+        return view('frontend.pages.portfolio');
+    }
+
+    public function insights()
+    {
+        return view('frontend.pages.insights');
+    }
     // public function home()
     // {
     //     $contests = Contest::with('category', 'prizes')

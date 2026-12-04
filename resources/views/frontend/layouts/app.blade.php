@@ -22,10 +22,32 @@
     <meta name="description" content="@yield('meta_description', $seoDescription)">
     <meta name="keywords" content="@yield('meta_keywords', $seoKeywords)">
     <meta name="robots" content="index,follow">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="{{ $appName }}">
+    <meta property="og:title" content="{{ $pageTitle ? $pageTitle . ' | ' . $appName : $seoTitle }}">
+    <meta property="og:description" content="@yield('meta_description', $seoDescription)">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle ? $pageTitle . ' | ' . $appName : $seoTitle }}">
+    <meta name="twitter:description" content="@yield('meta_description', $seoDescription)">
+
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "ProfessionalService",
+        "name": "Veda Vastu Design Studio",
+        "url": "{{ url('/') }}",
+        "description": "Personalised spaces through the integration of Vedic Astrology, Vastu Shastra and contemporary Interior Design.",
+        "areaServed": "Worldwide"
+    }
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon"
-        href="{{ $favicon ? asset('storage/' . $favicon) : asset('frontend/assets/img/favicon.ico') }}">
+        href="{{ $favicon ? custom_asset('storage/' . $favicon) : custom_asset('frontend/assets/img/favicon.ico') }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,21 +57,22 @@
 
     <!-- stylesheet -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}">
-    <link href="{{ asset('assets/css/font.css') }}" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/js/plugin/slick/slick.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/js/plugin/select2/select2.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/js/plugin/airdatepicker/datepicker.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/premium.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/custom-app.css') }}?v={{ file_exists(public_path('assets/css/custom-app.css')) ? filemtime(public_path('assets/css/custom-app.css')) : time() }}">
+    <link rel="stylesheet" href="{{ custom_asset('assets/css/bootstrap.css') }}">
+    {{-- <link href="{{ custom_asset('assets/css/font.css') }}" rel="stylesheet"> --}}
+    <link rel="stylesheet" type="text/css" href="{{ custom_asset('assets/js/plugin/slick/slick.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ custom_asset('assets/js/plugin/select2/select2.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ custom_asset('assets/js/plugin/airdatepicker/datepicker.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ custom_asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ custom_asset('assets/css/premium.css') }}">
+    <link rel="stylesheet" href="{{ custom_asset('assets/css/custom-app.css') }}?v={{ file_exists(public_path('assets/css/custom-app.css')) ? filemtime(public_path('assets/css/custom-app.css')) : time() }}">
+    <link rel="stylesheet" href="{{ custom_asset('assets/css/veda-studio.css') }}?v={{ file_exists(public_path('assets/css/veda-studio.css')) ? filemtime(public_path('assets/css/veda-studio.css')) : time() }}">
     <!-- favicon -->
-    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ custom_asset('assets/images/favicon.png') }}" type="image/x-icon">
 </head>
 
 <body>
     <div class="as_loader">
-        <img src="{{ asset('assets/images/loader.png') }}" alt="" class="img-responsive">
+        <img src="{{ custom_asset('assets/images/loader.png') }}" alt="" class="img-responsive">
     </div>
     <div class="as_main_wrapper">
 

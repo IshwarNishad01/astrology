@@ -13,7 +13,7 @@
 
 
     <!-- Breadcrumb -->
-    <section class="main-banner" style="background-image:url('{{ asset('frontend/assets/img/bg/course-bg.jpg') }}');">
+    <section class="main-banner" style="background-image:url('{{ custom_asset('frontend/assets/img/bg/course-bg.jpg') }}');">
         <div class="container">
             <div class="text-center text-white position-relative z-1">
                 <h2>{{ $contest->title }}</h2>
@@ -30,7 +30,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-7">
-                    <img src="{{ asset('storage/' . $contest->banner) }}" class="img-fluid rounded shadow-sm mb-4"
+                    <img src="{{ custom_asset('storage/' . $contest->banner) }}" class="img-fluid rounded shadow-sm mb-4"
                         alt="{{ $contest->title }}">
                 </div>
 

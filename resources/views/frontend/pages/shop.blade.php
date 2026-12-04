@@ -28,7 +28,7 @@
                         <div class="as_shop_sidebar">
                             <div class="as_widget as_search_widget">
                                 <input type="text" name="" class="form-control" id="" placeholder="Product Search">
-                                <span><img src="{{ asset('assets/images/svg/search.svg') }}" alt=""></span>
+                                <span><img src="{{ custom_asset('assets/images/svg/search.svg') }}" alt=""></span>
                             </div>
                             <div class="as_widget as_category_widget">
                                 <h3 class="as_widget_title">Top Categories</h3>
@@ -54,10 +54,10 @@
                                     <li class="as_product">
                                         <a href="javascript:;">
                                             <span class="as_productimg">
-                                                <img src="{{ asset('assets/images/p1.png') }}" alt="">
+                                                <img src="{{ custom_asset('assets/images/p1.png') }}" alt="">
                                             </span>
                                             <span class="as_product_detail">
-                                                <img src="{{ asset('assets/images/rating.png') }}" alt="">
+                                                <img src="{{ custom_asset('assets/images/rating.png') }}" alt="">
                                                 <span class="as_title">Rudrasha yantra</span>
                                                 <span>₹500.00 <del>₹800.00</del></span>
                                             </span>
@@ -66,10 +66,10 @@
                                     <li class="as_product"> 
                                         <a href="javascript:;">
                                             <span class="as_productimg">
-                                                <img src="{{ asset('assets/images/p2.png') }}" alt="">
+                                                <img src="{{ custom_asset('assets/images/p2.png') }}" alt="">
                                             </span>
                                             <span class="as_product_detail">
-                                                <img src="{{ asset('assets/images/rating.png') }}" alt="">
+                                                <img src="{{ custom_asset('assets/images/rating.png') }}" alt="">
                                                 <span class="as_title">Rudrasha yantra</span>
                                                 <span>₹500.00 <del>₹800.00</del></span>
                                             </span>
@@ -78,10 +78,10 @@
                                     <li class="as_product">
                                         <a href="javascript:;">
                                             <span class="as_productimg">
-                                                <img src="{{ asset('assets/images/p3.png') }}" alt="">
+                                                <img src="{{ custom_asset('assets/images/p3.png') }}" alt="">
                                             </span>
                                             <span class="as_product_detail">
-                                                <img src="{{ asset('assets/images/rating.png') }}" alt="">
+                                                <img src="{{ custom_asset('assets/images/rating.png') }}" alt="">
                                                 <span class="as_title">Rudrasha yantra</span>
                                                 <span>₹500.00 <del>₹800.00</del></span>
                                             </span>
@@ -126,18 +126,18 @@
                                     <div class="as_product_box">
                                         <div class="as_product_img">
                                             <a href="{{ route('shop.show', $product->slug) }}">
-                                                <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('assets/images/prod' . (($loop->index % 4) + 1) . '.jpg') }}" alt="" class="img-responsive" style="height: 240px; width: 100%; object-fit: cover;">
+                                                <img src="{{ $product->image ? custom_asset('storage/' . $product->image) : custom_asset('assets/images/prod' . (($loop->index % 4) + 1) . '.jpg') }}" alt="" class="img-responsive" style="height: 240px; width: 100%; object-fit: cover;">
                                             </a>
                                             @if($product->mrp && $product->mrp > $product->price)
                                                 <span class="as_new_tag">Sale</span>
                                             @endif
         
                                             <ul>
-                                                <li><a href="{{ route('shop.show', $product->slug) }}"><img src="{{ asset('assets/images/svg/view.svg') }}" alt=""><span>View</span></a></li>
+                                                <li><a href="{{ route('shop.show', $product->slug) }}"><img src="{{ custom_asset('assets/images/svg/view.svg') }}" alt=""><span>View</span></a></li>
                                             </ul>
                                         </div> 
                                         <div class="as_product_detail">
-                                            <span><img src="{{ asset('assets/images/rating.png') }}" alt=""></span>
+                                            <span><img src="{{ custom_asset('assets/images/rating.png') }}" alt=""></span>
                                             <h4 class="as_subheading">
                                                 <a href="{{ route('shop.show', $product->slug) }}">{{ $product->name }}</a>
                                             </h4>

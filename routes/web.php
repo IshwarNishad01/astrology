@@ -45,6 +45,13 @@ Route::middleware('guest')->group(function () {
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/vastu-shastra', [HomeController::class, 'vastuShastra'])->name('vastu.shastra');
+Route::get('/vedic-astrology', [HomeController::class, 'vedicAstrology'])->name('vedic.astrology');
+Route::get('/interior-design', [HomeController::class, 'interiorDesign'])->name('interior.design');
+Route::get('/our-approach', [HomeController::class, 'ourApproach'])->name('our.approach');
+Route::get('/our-philosophy', [HomeController::class, 'ourPhilosophy'])->name('our.philosophy');
+Route::get('/portfolio', [HomeController::class, 'portfolio'])->name('portfolio');
+Route::get('/insights', [HomeController::class, 'insights'])->name('insights');
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');

@@ -16,20 +16,20 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon"
-        href="{{ $favicon ? asset('storage/' . $favicon) : asset('assets/images/favicon.png') }}">
+        href="{{ $favicon ? custom_asset('storage/' . $favicon) : custom_asset('assets/images/favicon.png') }}">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}">
-    <link href="{{ asset('assets/css/font.css') }}" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/js/plugin/slick/slick.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/premium.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/custom-app.css') }}">
+    <link rel="stylesheet" href="{{ custom_asset('assets/css/bootstrap.css') }}">
+    <link href="{{ custom_asset('assets/css/font.css') }}" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{{ custom_asset('assets/js/plugin/slick/slick.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ custom_asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ custom_asset('assets/css/premium.css') }}">
+    <link rel="stylesheet" href="{{ custom_asset('assets/css/custom-app.css') }}">
 </head>
 
 <body>
     <div class="as_loader">
-        <img src="{{ asset('assets/images/loader.png') }}" alt="" class="img-responsive">
+        <img src="{{ custom_asset('assets/images/loader.png') }}" alt="" class="img-responsive">
     </div>
 
     <div class="as_auth_wrapper">
@@ -45,10 +45,10 @@
     </div>
 
     <!-- javascript -->
-    <script src="{{ asset('assets/js/jquery.js') }}"></script>
-    <script src="{{ asset('assets/js/bootstrap.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('assets/js/plugin/slick/slick.min.js') }}"></script>
-    <script src="{{ asset('assets/js/custom.js') }}"></script>
+    <script src="{{ custom_asset('assets/js/jquery.js') }}"></script>
+    <script src="{{ custom_asset('assets/js/bootstrap.js') }}"></script>
+    <script type="text/javascript" src="{{ custom_asset('assets/js/plugin/slick/slick.min.js') }}"></script>
+    <script src="{{ custom_asset('assets/js/custom.js') }}"></script>
 
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

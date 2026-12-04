@@ -58,7 +58,7 @@
 
                                             <div class="col-lg-2">
 
-                                                <img src="{{ asset('storage/' . $contest->banner) }}"
+                                                <img src="{{ custom_asset('storage/' . $contest->banner) }}"
                                                     class="img-fluid rounded" alt="{{ $contest->title }}">
 
                                             </div>
@@ -167,7 +167,7 @@
 
                                 <div class="text-center py-5">
 
-                                    <img src="{{ asset('frontend/assets/img/empty.svg') }}" alt="" width="150"
+                                    <img src="{{ custom_asset('frontend/assets/img/empty.svg') }}" alt="" width="150"
                                         class="mb-3">
 
                                     <h5 class="fw-bold">

@@ -111,7 +111,7 @@
                         </div>
 
                         <div class="as_pricing_img_box">
-                            <img src="{{ asset($pkg1['image'] ?? 'assets/images/package_vastu_review.jpg') }}" alt="{{ $pkg1['title'] }}">
+                            <img src="{{ custom_asset($pkg1['image'] ?? 'assets/images/package_vastu_review.jpg') }}" alt="{{ $pkg1['title'] }}">
                         </div>
 
                         <ul class="as_pricing_checklist">
@@ -152,7 +152,7 @@
                         </div>
 
                         <div class="as_pricing_img_box">
-                            <img src="{{ asset($pkg2['image'] ?? 'assets/images/package_vastu_interior.jpg') }}" alt="{{ $pkg2['title'] }}">
+                            <img src="{{ custom_asset($pkg2['image'] ?? 'assets/images/package_vastu_interior.jpg') }}" alt="{{ $pkg2['title'] }}">
                         </div>
 
                         <ul class="as_pricing_checklist">
@@ -193,7 +193,7 @@
                         </div>
 
                         <div class="as_pricing_img_box">
-                            <img src="{{ asset($pkg3['image'] ?? 'assets/images/package_astro_vastu.jpg') }}" alt="{{ $pkg3['title'] }}">
+                            <img src="{{ custom_asset($pkg3['image'] ?? 'assets/images/package_astro_vastu.jpg') }}" alt="{{ $pkg3['title'] }}">
                         </div>
 
                         <ul class="as_pricing_checklist">
@@ -239,7 +239,7 @@
                 <div class="col-lg-4 col-md-6 as_service_item" data-category="astrology">
                     <div class="as_spec_card">
                         <div class="as_spec_img_wrap">
-                            <img src="{{ asset($s4['image'] ?? 'assets/images/blog3.jpg') }}" alt="{{ $s4['title'] }}">
+                            <img src="{{ custom_asset($s4['image'] ?? 'assets/images/blog3.jpg') }}" alt="{{ $s4['title'] }}">
                         </div>
                         <div class="as_spec_body">
                             <span class="as_spec_badge">{{ $s4['badge'] }}</span>
@@ -262,7 +262,7 @@
                 <div class="col-lg-4 col-md-6 as_service_item" data-category="astrology">
                     <div class="as_spec_card">
                         <div class="as_spec_img_wrap">
-                            <img src="{{ asset($s5['image'] ?? 'assets/images/blog_single2.jpg') }}" alt="{{ $s5['title'] }}">
+                            <img src="{{ custom_asset($s5['image'] ?? 'assets/images/blog_single2.jpg') }}" alt="{{ $s5['title'] }}">
                         </div>
                         <div class="as_spec_body">
                             <span class="as_spec_badge">{{ $s5['badge'] }}</span>
@@ -285,7 +285,7 @@
                 <div class="col-lg-4 col-md-6 as_service_item" data-category="astrology">
                     <div class="as_spec_card">
                         <div class="as_spec_img_wrap">
-                            <img src="{{ asset($s6['image'] ?? 'assets/images/blog_single3.jpg') }}" alt="{{ $s6['title'] }}">
+                            <img src="{{ custom_asset($s6['image'] ?? 'assets/images/blog_single3.jpg') }}" alt="{{ $s6['title'] }}">
                         </div>
                         <div class="as_spec_body">
                             <span class="as_spec_badge">{{ $s6['badge'] }}</span>
@@ -308,7 +308,7 @@
                 <div class="col-lg-6 col-md-6 as_service_item" data-category="vastu">
                     <div class="as_spec_card">
                         <div class="as_spec_img_wrap">
-                            <img src="{{ asset($s7['image'] ?? 'assets/images/prod1.jpg') }}" alt="{{ $s7['title'] }}">
+                            <img src="{{ custom_asset($s7['image'] ?? 'assets/images/prod1.jpg') }}" alt="{{ $s7['title'] }}">
                         </div>
                         <div class="as_spec_body">
                             <span class="as_spec_badge">{{ $s7['badge'] }}</span>
@@ -331,7 +331,7 @@
                 <div class="col-lg-6 col-md-12 as_service_item" data-category="corporate">
                     <div class="as_spec_card">
                         <div class="as_spec_img_wrap">
-                            <img src="{{ asset($s8['image'] ?? 'assets/images/prod2.jpg') }}" alt="{{ $s8['title'] }}">
+                            <img src="{{ custom_asset($s8['image'] ?? 'assets/images/prod2.jpg') }}" alt="{{ $s8['title'] }}">
                         </div>
                         <div class="as_spec_body">
                             <span class="as_spec_badge">{{ $s8['badge'] }}</span>

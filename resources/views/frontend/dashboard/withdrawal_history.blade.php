@@ -267,7 +267,7 @@
 
 
                                                         @if (!empty($details['upi_qr']))
-                                                            <a href="{{ asset('storage/' . $details['upi_qr']) }}"
+                                                            <a href="{{ custom_asset('storage/' . $details['upi_qr']) }}"
                                                                 target="_blank"
                                                                 class="btn btn-sm btn-outline-primary rounded-pill mt-2">
 
@@ -341,7 +341,7 @@
 
 
                                                             @if (!empty($details['passbook_image']))
-                                                                <a href="{{ asset('storage/' . $details['passbook_image']) }}"
+                                                                <a href="{{ custom_asset('storage/' . $details['passbook_image']) }}"
                                                                     target="_blank"
                                                                     class="btn btn-sm btn-outline-secondary rounded-pill">
 
@@ -468,7 +468,7 @@
 
 
                                                             @if ($action->document)
-                                                                <a href="{{ asset('storage/' . $action->document) }}"
+                                                                <a href="{{ custom_asset('storage/' . $action->document) }}"
                                                                     target="_blank"
                                                                     class="btn btn-sm btn-outline-primary rounded-pill">
 

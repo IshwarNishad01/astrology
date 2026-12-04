@@ -26,7 +26,7 @@
                 <div class="row">
                     <div class="col-lg-6 col-md-12 col-sm-12">
                         @php
-                            $img = $product->image ? asset('storage/' . $product->image) : asset('assets/images/prod1.jpg');
+                            $img = $product->image ? custom_asset('storage/' . $product->image) : custom_asset('assets/images/prod1.jpg');
                         @endphp
                         <div class="as_shopsingle_slider">
                             <div class="as_shopsingle_nav">
@@ -65,7 +65,7 @@
                             </h2>
                             <div class="product_rating as_padderBottom10">
                                 <span class="rating_star">
-                                    <img src="{{ asset('assets/images/rating.png') }}" alt="">
+                                    <img src="{{ custom_asset('assets/images/rating.png') }}" alt="">
                                 </span>
                                 <span class="ref_number as_font14">Category: {{ $product->category->name ?? 'Astrology' }}</span>
                                 <span class="ref_number as_font14 ms-3">
@@ -135,14 +135,14 @@
                                         <div class="as_product_box">
                                             <div class="as_product_img">
                                                 <a href="{{ route('shop.show', $rel->slug) }}">
-                                                    <img src="{{ $rel->image ? asset('storage/' . $rel->image) : asset('assets/images/prod' . (($loop->index % 4) + 1) . '.jpg') }}" alt="" class="img-responsive" style="height: 200px; width: 100%; object-fit: cover;">
+                                                    <img src="{{ $rel->image ? custom_asset('storage/' . $rel->image) : custom_asset('assets/images/prod' . (($loop->index % 4) + 1) . '.jpg') }}" alt="" class="img-responsive" style="height: 200px; width: 100%; object-fit: cover;">
                                                 </a>
                                                 <ul>
-                                                    <li><a href="{{ route('shop.show', $rel->slug) }}"><img src="{{ asset('assets/images/svg/view.svg') }}" alt=""><span>View</span></a></li>
+                                                    <li><a href="{{ route('shop.show', $rel->slug) }}"><img src="{{ custom_asset('assets/images/svg/view.svg') }}" alt=""><span>View</span></a></li>
                                                 </ul>
                                             </div>
                                             <div class="as_product_detail">
-                                                <span><img src="{{ asset('assets/images/rating.png') }}" alt=""></span>
+                                                <span><img src="{{ custom_asset('assets/images/rating.png') }}" alt=""></span>
                                                 <h4 class="as_subheading">
                                                     <a href="{{ route('shop.show', $rel->slug) }}">{{ $rel->name }}</a>
                                                 </h4>

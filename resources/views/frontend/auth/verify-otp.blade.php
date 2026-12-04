@@ -17,7 +17,7 @@
 
         @foreach ($slides as $i => $slide)
             <div class="as_auth_slide {{ $i === 0 ? 'is-active' : '' }}" data-slide>
-                <img src="{{ asset('assets/images/login_slide1.png') }}" alt="Strategic Astrology">
+                <img src="{{ custom_asset('assets/images/login_slide1.png') }}" alt="Strategic Astrology">
             </div>
         @endforeach
 
@@ -36,7 +36,7 @@
     <main class="as_auth_panel">
         <div class="as_auth_card">
             <a href="{{ route('home') }}" class="as_auth_logo">
-                <img src="{{ asset('assets/images/strategic-astro-vastu-logo.svg') }}" alt="Strategic Astro Vastu">
+                <img src="{{ custom_asset('assets/images/strategic-astro-vastu-logo.svg') }}" alt="Strategic Astro Vastu">
             </a>
 
             <div class="as_auth_icon" aria-hidden="true">

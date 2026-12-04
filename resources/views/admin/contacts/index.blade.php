@@ -40,6 +40,9 @@
                                         @else
                                             <span class="text-muted">-</span>
                                         @endif
+                                        @if ($contact->floorplan_file)
+                                            <span class="badge bg-warning-subtle text-warning ms-1" title="Architectural Floorplan Attached"><i class="mdi mdi-attachment"></i> Plan</span>
+                                        @endif
                                     </td>
                                     <td>
                                         @if ($contact->is_read)

@@ -64,8 +64,8 @@
                                     <div class="col-lg-4 text-center">
 
                                         <img src="{{ auth()->user()->avatar
-                                            ? asset('storage/' . auth()->user()->avatar)
-                                            : asset('frontend/assets/img/instructors/avatar.png') }}"
+                                            ? custom_asset('storage/' . auth()->user()->avatar)
+                                            : custom_asset('frontend/assets/img/instructors/avatar.png') }}"
                                             class="rounded-circle border shadow" width="150" height="150"
                                             style="object-fit:cover;">
 

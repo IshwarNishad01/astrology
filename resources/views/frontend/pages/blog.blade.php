@@ -221,7 +221,7 @@
                             <div class="as_widget as_search_widget">
                                 <input type="text" name="" class="form-control" id=""
                                     placeholder="Search">
-                                <span><img src="{{ asset('assets/images/svg/search.svg') }}" alt=""></span>
+                                <span><img src="{{ custom_asset('assets/images/svg/search.svg') }}" alt=""></span>
                             </div>
 
                             <div class="as_widget as_category_widget">
@@ -254,12 +254,12 @@
                                         <li class="as_product">
                                             <a href="{{ route('blogs.show', $recent->slug) }}">
                                                 <span class="as_productimg">
-                                                    <img src="{{ $recent->image ? asset('storage/' . $recent->image) : asset('assets/images/post1.jpg') }}"
+                                                    <img src="{{ $recent->image ? custom_asset('storage/' . $recent->image) : custom_asset('assets/images/post1.jpg') }}"
                                                         alt="{{ $recent->title }}" loading="lazy"
-                                                        onerror="this.onerror=null;this.src='{{ asset('assets/images/post1.jpg') }}';">
+                                                        onerror="this.onerror=null;this.src='{{ custom_asset('assets/images/post1.jpg') }}';">
                                                 </span>
                                                 <span class="as_product_detail">
-                                                    <span><img src="{{ asset('assets/images/svg/calendar.svg') }}" alt="">
+                                                    <span><img src="{{ custom_asset('assets/images/svg/calendar.svg') }}" alt="">
                                                         {{ $recent->created_at->format('M d, Y') }}</span>
                                                     <span>{{ \Illuminate\Support\Str::limit($recent->title, 45) }}</span>
                                                 </span>
@@ -436,9 +436,9 @@
                                     <article class="as_blog_card">
                                         <a href="{{ route('blogs.show', $blog->slug) }}" class="as_blog_card_img"
                                             aria-label="{{ $blog->title }}">
-                                            <img src="{{ $blog->image ? asset('storage/' . $blog->image) : asset('assets/images/blog_single1.jpg') }}"
+                                            <img src="{{ $blog->image ? custom_asset('storage/' . $blog->image) : custom_asset('assets/images/blog_single1.jpg') }}"
                                                 alt="{{ $blog->title }}" loading="lazy"
-                                                onerror="this.onerror=null;this.src='{{ asset('assets/images/blog_single1.jpg') }}';">
+                                                onerror="this.onerror=null;this.src='{{ custom_asset('assets/images/blog_single1.jpg') }}';">
                                             <span class="as_blog_card_date">{{ $blog->created_at->format('M d, Y') }}</span>
                                         </a>
 
@@ -446,7 +446,7 @@
                                             <ul class="as_blog_meta">
                                                 <li>
                                                     <a href="javascript:;">
-                                                        <img src="{{ asset('assets/images/svg/user2.svg') }}" alt="">
+                                                        <img src="{{ custom_asset('assets/images/svg/user2.svg') }}" alt="">
                                                         By - {{ $blog->author ?? 'Admin' }}
                                                     </a>
                                                 </li>

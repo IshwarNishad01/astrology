@@ -2,7 +2,7 @@
 
 @section('content')
     <!-- Start Main Banner -->
-    <section class="main-banner" style="background-image: url('{{ asset('frontend/assets/img/bg/course-bg.jpg') }}');">
+    <section class="main-banner" style="background-image: url('{{ custom_asset('frontend/assets/img/bg/course-bg.jpg') }}');">
         <div class="container">
             <div class="row">
                 <div class="col-xl-12 text-center z-1 position-relative wow fadeInUp">
@@ -14,8 +14,8 @@
             </div>
         </div>
 
-        <img src="{{ asset('frontend/assets/img/shapes/hsmile.svg') }}" alt="img" class="blshape">
-        <img src="{{ asset('frontend/assets/img/shapes/hstart.svg') }}" alt="img" class="brshape">
+        <img src="{{ custom_asset('frontend/assets/img/shapes/hsmile.svg') }}" alt="img" class="blshape">
+        <img src="{{ custom_asset('frontend/assets/img/shapes/hstart.svg') }}" alt="img" class="brshape">
         <div class="bbig_shape"></div>
     </section>
     <!-- End Main Banner -->
@@ -27,7 +27,7 @@
             <div class="row align-items-center">
                 <div class="col-xl-6 wow fadeIn">
                     <div class="faq-image">
-                        <img src="{{ asset('frontend/assets/img/faq.jpg') }}" alt="faq">
+                        <img src="{{ custom_asset('frontend/assets/img/faq.jpg') }}" alt="faq">
                     </div>
                 </div>
 

@@ -12,6 +12,13 @@ class ContactInquiry extends Model
         'phone',
         'subject',
         'message',
+        'floorplan_file',
+        'birth_date',
+        'birth_time',
+        'birth_place',
+        'booking_date',
+        'booking_time',
+        'service',
         'is_read',
     ];
 

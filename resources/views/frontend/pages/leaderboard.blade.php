@@ -3,7 +3,7 @@
 @section('content')
 
     <!-- Breadcrumb Banner -->
-    <section class="main-banner" style="background-image:url('{{ asset('frontend/assets/img/bg/course-bg.jpg') }}');">
+    <section class="main-banner" style="background-image:url('{{ custom_asset('frontend/assets/img/bg/course-bg.jpg') }}');">
         <div class="container">
             <div class="text-center text-white position-relative z-1">
                 <h2>{{ $contest->title }} - Leaderboard</h2>
@@ -126,7 +126,7 @@
                     <!-- Banner Cover Image -->
                     <div class="card border-0 shadow-sm mb-4">
                         <div class="bg-light d-flex justify-content-center align-items-center" style="height:300px;">
-                            <img src="{{ asset('storage/' . $contest->banner) }}" class="img-fluid"
+                            <img src="{{ custom_asset('storage/' . $contest->banner) }}" class="img-fluid"
                                 style="max-height:280px; object-fit:contain;" alt="{{ $contest->title }}">
                         </div>
                     </div>

@@ -23,7 +23,7 @@
 
                 <div class="col-lg-9 col-xl-10">
                     <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-                        <img src="{{ asset('storage/' . $contest->banner) }}" class="w-100"
+                        <img src="{{ custom_asset('storage/' . $contest->banner) }}" class="w-100"
                             style="max-height:350px;object-fit:contain;background:#f8f9fa;" alt="{{ $contest->title }}">
 
                         <div class="card-body">

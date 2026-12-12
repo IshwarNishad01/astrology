@@ -66,17 +66,17 @@
                                     <td>
 
                                         {{-- @if ($user->avatar)
-                                            <img src="{{ asset('storage/' . $user->avatar) }}" width="60" height="60"
+                                            <img src="{{ custom_asset('storage/' . $user->avatar) }}" width="60" height="60"
                                                 class="rounded-circle border" style="object-fit: cover;">
                                         @else
-                                            <img src="{{ asset('admin/assets/images/users/user-22.jpg') }}" width="60"
+                                            <img src="{{ custom_asset('admin/assets/images/users/user-22.jpg') }}" width="60"
                                                 height="60" class="rounded-circle border" style="object-fit: cover;">
                                         @endif --}}
                                          @if ($user->avatar && Storage::disk('public')->exists($user->avatar))
                                             <img src="{{ Storage::url($user->avatar) }}" width="60" height="60"
                                                 class="rounded-circle border" style="object-fit: cover;">
                                         @else
-                                            <img src="{{ asset('admin/assets/images/users/user-22.jpg') }}" width="60"
+                                            <img src="{{ custom_asset('admin/assets/images/users/user-22.jpg') }}" width="60"
                                                 height="60" class="rounded-circle border" style="object-fit: cover;">
                                         @endif
 

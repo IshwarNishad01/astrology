@@ -2,6 +2,7 @@
     $footerPhone = \App\Models\Setting::where('key', 'support_mobile')->value('value');
     $footerEmail = \App\Models\Setting::where('key', 'support_email')->value('value');
     $footerAddress = \App\Models\Setting::where('key', 'address')->value('value');
+    $footerCopyright = \App\Models\Setting::where('key', 'copyright')->value('value');
     $footerDigits = preg_replace('/\D/', '', $footerPhone ?? '');
 @endphp
 
@@ -22,7 +23,7 @@
                 <ul>
                     <li><a href="{{ url('/vedic-astrology') }}">Vedic Astrology</a></li>
                     <li><a href="{{ url('/vastu-shastra') }}">Vastu Shastra</a></li>
-                    <li><a href="{{ url('/our-approach') }}">Astro-Vastu</a></li>
+                    <li><a href="{{ route('astro.vastu') }}">Astro-Vastu</a></li>
                     <li><a href="{{ url('/interior-design') }}">Interior Design Concepts</a></li>
                 </ul>
             </div>
@@ -51,7 +52,7 @@
                         <a href="https://wa.me/{{ $footerDigits }}" target="_blank" rel="noopener">Chat on WhatsApp</a><br>
                     @endif
                     @if($footerEmail)
-                        Email: <a href="mailto:{{ $footerEmail }}">{{ $footerEmail }}</a><br>
+                        <span style="white-space:nowrap;">Email: <a href="mailto:{{ $footerEmail }}">{{ $footerEmail }}</a></span><br>
                     @endif
                     @if($footerAddress)
                         Address: {{ $footerAddress }}
@@ -60,9 +61,17 @@
             </div>
         </div>
 
-        {{-- Social, Privacy Policy and Terms links: add here once the real URLs are ready --}}
+        <p class="vf-links" style="margin:24px 0 12px;font-size:13.5px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;">
+            <a href="{{ route('terms') }}">Terms &amp; Conditions</a>
+            <span aria-hidden="true" style="opacity:.45;">|</span>
+            <a href="{{ route('privacy') }}">Privacy Policy</a>
+            <span aria-hidden="true" style="opacity:.45;">|</span>
+            <a href="{{ route('refund.policy') }}">Refund &amp; Cancellation</a>
+            <span aria-hidden="true" style="opacity:.45;">|</span>
+            <a href="{{ route('support.policy') }}">Support Policy</a>
+        </p>
 
         <p class="vf-note">Disclaimer: Vastu and astrology guidance is a traditional, interpretive design approach. No health, financial, relationship or career outcome is guaranteed. It does not replace qualified professional advice.</p>
-        <p class="vf-copy">&copy; {{ date('Y') }} Veda Vastu Design Studio. All Rights Reserved.</p>
+        <p class="vf-copy">&copy; {{ date('Y') }} {!! $footerCopyright ?: 'Veda Vastu Design Studio' !!}. All Rights Reserved. &nbsp;|&nbsp; Designed and Developed by <a href="https://www.raysitworld.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Rays IT &amp; Design World</a></p>
     </div>
 </footer>

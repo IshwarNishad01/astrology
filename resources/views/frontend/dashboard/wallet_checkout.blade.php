@@ -7,7 +7,7 @@
         <div class="container-fluid">
             <div class="row">
                 {{-- Sidebar --}}
-                <div class="col-lg-3 col-xl-2 mb-4">
+                <div class="col-lg-3 mb-4">
                     <!-- Mobile 3-Dots Button -->
                     <button class="dashboard-menu-btn d-inline-flex d-lg-none" type="button" data-bs-toggle="offcanvas"
                         data-bs-target="#dashboardSidebar" aria-controls="dashboardSidebar" aria-label="Dashboard Menu">

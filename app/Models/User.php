@@ -30,6 +30,7 @@ class User extends Authenticatable
         'gender',
         'dob',
         'state',
+        'country',
         'city',
         'pincode',
         'address',

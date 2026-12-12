@@ -18,7 +18,7 @@
 
     <!-- App favicon -->
     <link rel="shortcut icon"
-        href="{{ $adminFavicon ? asset('storage/' . $adminFavicon) : asset('admin/assets/images/favicon.ico') }}">
+        href="{{ $adminFavicon ? custom_asset('storage/' . $adminFavicon) : custom_asset('admin/assets/images/favicon.ico') }}">
 
     <!-- App css -->
     <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" id="app-style">
@@ -49,13 +49,13 @@
                                                 <div class="auth-brand">
                                                     <a class='logo logo-light' href='{{ route('admin.login') }}'>
                                                         <span class="logo-lg">
-                                                            <img src="{{ $adminLogo ? asset('storage/' . $adminLogo) : asset('admin/assets/images/logo-light.png') }}"
+                                                            <img src="{{ $adminLogo ? custom_asset('storage/' . $adminLogo) : custom_asset('admin/assets/images/logo-light.png') }}"
                                                                 alt="{{ $appName }}" height="24">
                                                         </span>
                                                     </a>
                                                     <a class='logo logo-dark' href='{{ route('admin.login') }}'>
                                                         <span class="logo-lg">
-                                                            <img src="{{ $adminDarkLogo ? asset('storage/' . $adminDarkLogo) : asset('admin/assets/images/logo-dark.png') }}"
+                                                            <img src="{{ $adminDarkLogo ? custom_asset('storage/' . $adminDarkLogo) : custom_asset('admin/assets/images/logo-dark.png') }}"
                                                                 alt="{{ $appName }}" height="24">
                                                         </span>
                                                     </a>
@@ -93,7 +93,7 @@
 
                                             <div class="text-center my-4">
                                                 <div class="maintenance-img">
-                                                    <img src="{{ asset('admin/assets/images/svg/confirmation-email.svg') }}"
+                                                    <img src="{{ custom_asset('admin/assets/images/svg/confirmation-email.svg') }}"
                                                         height="180" alt="otp-image">
                                                 </div>
                                             </div>
@@ -131,7 +131,7 @@
                     <div class="account-page-bg rounded-4">
                         <div class="text-center">
                             <div class="auth-image">
-                                <img src="{{ asset('admin/assets/images/auth-images.svg') }}"
+                                <img src="{{ custom_asset('admin/assets/images/auth-images.svg') }}"
                                     class="mx-auto img-fluid" alt="images">
                             </div>
                         </div>

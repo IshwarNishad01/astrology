@@ -19,31 +19,31 @@
       </footer>
       <!-- end Footer -->
       <!-- Vendor -->
-      <script src="{{ asset('admin/assets/libs/jquery/jquery.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/jquery/jquery.min.js') }}"></script>
 
-      <script src="{{ asset('admin/assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/iconify-icon/iconify-icon.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/simplebar/simplebar.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/node-waves/waves.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/waypoints/lib/jquery.waypoints.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/jquery.counterup/jquery.counterup.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/feather-icons/feather.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/iconify-icon/iconify-icon.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/simplebar/simplebar.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/node-waves/waves.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/waypoints/lib/jquery.waypoints.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/jquery.counterup/jquery.counterup.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/feather-icons/feather.min.js') }}"></script>
 
       <!-- Datatables js -->
-      <script src="{{ asset('admin/assets/libs/datatables.net/js/jquery.dataTables.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/datatables.net/js/jquery.dataTables.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js') }}"></script>
 
       <!-- Apexcharts JS -->
-      <script src="{{ asset('admin/assets/libs/apexcharts/apexcharts.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/apexcharts/apexcharts.min.js') }}"></script>
 
       <!-- Vector map -->
-      <script src="{{ asset('admin/assets/libs/jsvectormap/js/jsvectormap.min.js') }}"></script>
-      <script src="{{ asset('admin/assets/libs/jsvectormap/maps/world-merc.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/jsvectormap/js/jsvectormap.min.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/libs/jsvectormap/maps/world-merc.js') }}"></script>
 
       <!-- Widgets Init Js -->
-      <script src="{{ asset('admin/assets/js/pages/crm-dashboard.init.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/js/pages/crm-dashboard.init.js') }}"></script>
 
       <!-- App js -->
-      <script src="{{ asset('admin/assets/js/app.js') }}"></script>
+      <script src="{{ custom_asset('admin/assets/js/app.js') }}"></script>

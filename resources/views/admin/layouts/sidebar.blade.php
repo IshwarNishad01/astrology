@@ -13,29 +13,23 @@
                <div class="logo-box">
                    <a class="logo logo-light" href="{{ url('/') }}">
                        <span class="logo-sm">
-                           <img src="{{ $logo ? asset('storage/' . $logo) : asset('admin/assets/images/logo-sm.png') }}"
+                           <img src="{{ $logo ? custom_asset('storage/' . $logo) : custom_asset('admin/assets/images/logo-sm.png') }}"
                                alt="Logo" height="32">
                        </span>
                        <span class="logo-lg">
-                           <img src="{{ $logo ? asset('storage/' . $logo) : asset('admin/assets/images/logo-light.png') }}"
-                               alt="Logo" height="40">
-                           <span class="ms-2 fw-bold fs-5 text-white">
-                               {{ $appName ?? config('app.name') }}
-                           </span>
+                           <img src="{{ $logo ? custom_asset('storage/' . $logo) : custom_asset('admin/assets/images/logo-light.png') }}"
+                               alt="Logo" style="max-height: 44px; width: auto; max-width: 180px; object-fit: contain;">
                        </span>
                    </a>
 
                    <a class="logo logo-dark" href="{{ url('/') }}">
                        <span class="logo-sm">
-                           <img src="{{ $logo ? asset('storage/' . $logo) : asset('admin/assets/images/logo-sm.png') }}"
+                           <img src="{{ $logo ? custom_asset('storage/' . $logo) : custom_asset('admin/assets/images/logo-sm.png') }}"
                                alt="Logo" height="32">
                        </span>
                        <span class="logo-lg">
-                           <img src="{{ $darkLogo ? asset('storage/' . $darkLogo) : asset('storage/' . $logo) }}"
-                               alt="Dark Logo" height="40">
-                           <span class="ms-2 fw-bold fs-5 text-white">
-                               {{ $appName ?? config('app.name') }}
-                           </span>
+                           <img src="{{ $darkLogo ? custom_asset('storage/' . $darkLogo) : custom_asset('storage/' . $logo) }}"
+                               alt="Dark Logo" style="max-height: 44px; width: auto; max-width: 180px; object-fit: contain;">
                        </span>
                    </a>
                </div>
@@ -72,6 +66,14 @@
                            <span>Dashboard</span>
                        </a>
                    </li>
+                   <li>
+                       <a class="tp-link" href="{{ route('admin.consultations.index') }}">
+                           <span class="nav-icon">
+                               <iconify-icon icon="solar:calendar-mark-bold-duotone"></iconify-icon>
+                           </span>
+                           <span>Consultation Bookings</span>
+                       </a>
+                   </li>
 
                    {{-- <li>
                        <a class='tp-link' href='{{ route('admin.category.index') }}'>
@@ -95,13 +97,13 @@
                                <li>
                                    <a class="tp-link {{ request()->routeIs('admin.services.index') || request()->routeIs('admin.services.create') || request()->routeIs('admin.services.edit') ? 'active' : '' }}" href="{{ route('admin.services.index') }}">All Services</a>
                                </li>
-                               <li>
+                               {{-- <li>
                                    <a class="tp-link {{ request()->routeIs('admin.services.slots') ? 'active' : '' }}" href="{{ route('admin.services.slots') }}">Timing &amp; Slot Settings</a>
-                               </li>
+                               </li> --}}
                            </ul>
                        </div>
                    </li>
-                   <li>
+                   {{-- <li>
                        <a class="tp-link {{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}"
                            href="{{ route('admin.bookings.index') }}">
                            <span class="nav-icon">
@@ -109,8 +111,8 @@
                            </span>
                            <span> Bookings</span>
                        </a>
-                   </li>
-                   <li>
+                   </li> --}}
+                   {{-- <li>
                        <a href="#sidebarProducts" data-bs-toggle="collapse" class="{{ request()->routeIs('admin.products.*') || request()->routeIs('admin.product-categories.*') ? '' : 'collapsed' }}" aria-expanded="{{ request()->routeIs('admin.products.*') || request()->routeIs('admin.product-categories.*') ? 'true' : 'false' }}">
                            <span class="nav-icon">
                                <iconify-icon icon="solar:box-bold-duotone"></iconify-icon>
@@ -128,7 +130,7 @@
                                </li>
                            </ul>
                        </div>
-                   </li>
+                   </li> --}}
                    {{-- <li>
                        <a href="{{ route('admin.questions.index') }}">
                            <span class="nav-icon">
@@ -232,13 +234,13 @@
                        </a>
                    </li>
 
-                   <li>
+                   {{-- <li>
                        <a class='tp-link' href='apps-calendar.html'>
                            <span class="nav-icon"><iconify-icon
                                    icon="solar:calendar-minimalistic-bold-duotone"></iconify-icon></span>
                            <span> Calendar </span>
                        </a>
-                   </li>
+                   </li> --}}
                    <li>
                        <a href="#sidebarSystemSettings" data-bs-toggle="collapse">
                            <span class="nav-icon">
@@ -253,19 +255,19 @@
                                <li>
                                    <a class="tp-link" href="{{ route('admin.settings.general') }}">General Settings</a>
                                </li>
-                               <li>
+                               {{-- <li>
                                    <a class="tp-link" href="{{ route('admin.settings.quiz') }}">Quiz Settings</a>
                                </li>
                                <li>
                                    <a class="tp-link" href="{{ route('admin.settings.payment') }}">Payment Settings</a>
-                               </li>
+                               </li> --}}
                                {{-- <li>
                                    <a class="tp-link" href="{{ route('admin.settings.referral') }}">Referral
                                        Settings</a>
                                </li> --}}
-                               <li>
+                               {{-- <li>
                                    <a class="tp-link" href="{{ route('admin.settings.wallet') }}">Wallet Settings</a>
-                               </li>
+                               </li> --}}
                                {{-- <li>
                                    <a class="tp-link" href="{{ route('admin.settings.notification') }}">Notification
                                        Settings</a>
@@ -273,12 +275,12 @@
                                <li>
                                    <a class="tp-link" href="{{ route('admin.settings.social') }}">Social Links</a>
                                </li>
-                               <li>
+                               {{-- <li>
                                    <a class="tp-link" href="{{ route('admin.settings.seo') }}">Seo Settings</a>
                                </li>
                                <li>
                                    <a class="tp-link" href="{{ route('admin.settings.smtp') }}">SMTP Settings</a>
-                               </li>
+                               </li> --}}
                            </ul>
                        </div>
                    </li>

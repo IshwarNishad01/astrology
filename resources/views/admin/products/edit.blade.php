@@ -113,7 +113,7 @@
                             <label class="form-label">Product Image</label>
                             @if ($product->image)
                                 <div class="mb-2">
-                                    <img src="{{ asset('storage/' . $product->image) }}" alt="Preview" class="img-fluid rounded border" style="max-height: 120px;">
+                                    <img src="{{ custom_asset('storage/' . $product->image) }}" alt="Preview" class="img-fluid rounded border" style="max-height: 120px;">
                                 </div>
                             @endif
                             <input type="file" name="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">

@@ -55,7 +55,7 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td>
                                     @if ($category->image)
-                                        <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" width="45" height="45" class="rounded object-fit-cover">
+                                        <img src="{{ custom_asset('storage/' . $category->image) }}" alt="{{ $category->name }}" width="45" height="45" class="rounded object-fit-cover">
                                     @else
                                         <span class="badge bg-light text-muted p-2">-</span>
                                     @endif

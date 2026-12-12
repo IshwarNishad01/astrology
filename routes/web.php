@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\Admin\WithdrawalController;
+use App\Http\Controllers\Admin\ConsultationBookingController;
 use App\Http\Controllers\Frontend\AuthController;
 use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\ContestRegistrationController;
 use App\Http\Controllers\Frontend\DashboardController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\ConsultationController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\QuizController;
 use App\Models\Withdrawal;
@@ -46,6 +48,8 @@ Route::middleware('guest')->group(function () {
 Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/vastu-shastra', [HomeController::class, 'vastuShastra'])->name('vastu.shastra');
+Route::get('/astro-vastu', [HomeController::class, 'astroVastu'])->name('astro.vastu');
+Route::post('/book-consultation', [ConsultationController::class, 'store'])->name('book.consultation');
 Route::get('/vedic-astrology', [HomeController::class, 'vedicAstrology'])->name('vedic.astrology');
 Route::get('/interior-design', [HomeController::class, 'interiorDesign'])->name('interior.design');
 Route::get('/our-approach', [HomeController::class, 'ourApproach'])->name('our.approach');
@@ -54,9 +58,19 @@ Route::get('/portfolio', [HomeController::class, 'portfolio'])->name('portfolio'
 Route::get('/insights', [HomeController::class, 'insights'])->name('insights');
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::get('/veda-score', [HomeController::class, 'vedaScore'])->name('veda.score');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/privacy', [HomeController::class, 'privacy'])->name('privacy');
 Route::get('/terms', [HomeController::class, 'terms'])->name('terms');
+Route::get('/refund-policy', [HomeController::class, 'refund'])->name('refund.policy');
+Route::get('/support-policy', [HomeController::class, 'supportPolicy'])->name('support.policy');
+Route::get('/consultation-chat-file/{filename}', function ($filename) {
+    $path = storage_path('app/public/consultation-chats/' . basename($filename));
+    if (!file_exists($path)) {
+        abort(404);
+    }
+    return response()->file($path);
+})->name('consultation.chat.file');
 Route::get('/contest/{id}', [HomeController::class, 'show'])->name('contest.details');
 Route::get('/contest/{contest}/leaderboard', [HomeController::class, 'leaderboard'])->name('contest.leaderboard');
 Route::get('/games', [HomeController::class, 'games'])->name('games');
@@ -86,8 +100,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [DashboardController::class, 'profile'])->name('dashboard.profile');
     // Fix #1: Removed duplicate dashboard.my-games route (was on lines 71 and 74)
-    Route::get('/dashboard/my-games', [DashboardController::class, 'myGames'])->name('dashboard.my-games');
-    Route::get('/dashboard/my-games/{contest}', [DashboardController::class, 'gameDetails'])->name('dashboard.my-games.show');
+    Route::get('/dashboard/my-consultations', [DashboardController::class, 'myGames'])->name('dashboard.my-games');
+    Route::get('/dashboard/my-consultations/{contest}', [DashboardController::class, 'gameDetails'])->name('dashboard.my-games.show');
     Route::post('/profile', [DashboardController::class, 'updateProfile'])->name('dashboard.profile.update');
     Route::post('/profile/change-password', [DashboardController::class, 'changePassword'])->name('dashboard.profile.password');
     Route::get('/leaderboard', [DashboardController::class, 'leaderboard'])->name('dashboard.leaderboard');
@@ -99,6 +113,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/support/create', [DashboardController::class, 'createTicket'])->name('dashboard.support.create');
     Route::post('/dashboard/support/ticket', [DashboardController::class, 'storeTicket'])->name('dashboard.support.ticket.store');
     Route::get('/dashboard/support/ticket/{id}', [DashboardController::class, 'showTicket'])->name('dashboard.support.show');
+    Route::get('/dashboard/consultations/{consultation}/messages', [DashboardController::class, 'consultationMessages'])->name('dashboard.consultations.messages');
+    Route::post('/dashboard/consultations/{consultation}/messages', [DashboardController::class, 'storeConsultationMessage'])->name('dashboard.consultations.messages.store');
+    Route::patch('/dashboard/consultations/{consultation}/messages/{message}', [DashboardController::class, 'updateConsultationMessage'])->name('dashboard.consultations.messages.update');
+    Route::delete('/dashboard/consultations/{consultation}/messages/{message}', [DashboardController::class, 'destroyConsultationMessage'])->name('dashboard.consultations.messages.destroy');
 
     // Contest
     Route::post('/contest/{contest}/register', [ContestRegistrationController::class, 'store'])->name('contest.register');
@@ -139,6 +157,13 @@ Route::middleware('auth')->group(function () {
     // exports
     Route::get('admin/export/excel', [WithdrawalController::class, 'excel'])->name('admin.export.excel');
     Route::get('admin/export/pdf', [WithdrawalController::class, 'pdf'])->name('admin.export.pdf');
+    Route::get('admin/consultations', [ConsultationBookingController::class, 'index'])->name('admin.consultations.index');
+    Route::get('admin/consultations/{consultation}', [ConsultationBookingController::class, 'show'])->name('admin.consultations.show');
+    Route::patch('admin/consultations/{consultation}', [ConsultationBookingController::class, 'update'])->name('admin.consultations.update');
+    Route::get('admin/consultations/{consultation}/messages', [ConsultationBookingController::class, 'messages'])->name('admin.consultations.messages');
+    Route::post('admin/consultations/{consultation}/messages', [ConsultationBookingController::class, 'storeMessage'])->name('admin.consultations.messages.store');
+    Route::patch('admin/consultations/{consultation}/messages/{message}', [ConsultationBookingController::class, 'updateMessage'])->name('admin.consultations.messages.update');
+    Route::delete('admin/consultations/{consultation}/messages/{message}', [ConsultationBookingController::class, 'destroyMessage'])->name('admin.consultations.messages.destroy');
     // withdrawal status update route 
     Route::put(
         '/withdrawals/{withdrawal}/status',

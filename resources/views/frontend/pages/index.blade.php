@@ -73,7 +73,7 @@
         <!-- PHILOSOPHY -->
         <section class="block" id="philosophy">
             <div class="wrap split">
-                <img src="{{ custom_asset('assets/images/home/home-img-1.jpg') }}"
+                <img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-1.webp') }}"
                     alt="Courtyard with Ganesha statue and lily pond">
                 <div>
                     <p class="eyebrow">More Than Interior Design</p>
@@ -156,20 +156,17 @@
                         world.</p>
                 </div>
                 <div class="cards">
-                    <article class="card"><img
-                            src="{{ custom_asset('assets/images/home/home-img-2.jpg') }}"
+                    <article class="card"><img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-2.webp') }}"
                             alt="Residential Design">
                         <h3>Residential Design</h3>
                         <p>Homes that balance individual preferences, family functionality and considered design.</p>
                     </article>
-                    <article class="card"><img
-                            src="{{ custom_asset('assets/images/home/home-img-3.jpg') }}"
+                    <article class="card"><img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-3.webp') }}"
                             alt="Commercial Design">
                         <h3>Commercial Design</h3>
                         <p>Workspaces that support productivity, functionality and harmonious energy flow.</p>
                     </article>
-                    <article class="card"><img
-                            src="{{ custom_asset('assets/images/home/home-img-4.jpg') }}"
+                    <article class="card"><img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-4.webp') }}"
                             alt="Specialised Spaces">
                         <h3>Specialised Spaces</h3>
                         <p>Meditation, study and wellness spaces designed for balance, focus and clarity.</p>
@@ -188,28 +185,23 @@
                     <p>Concept visualisations for illustration. These are not completed projects.</p>
                 </div>
                 <div class="gallery">
-                    <figure><img
-                            src="{{ custom_asset('assets/images/home/home-img-5.jpg') }}"
+                    <figure><img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-5.webp') }}"
                             alt="Living concept">
                         <figcaption>Living<small>Concept visual</small></figcaption>
                     </figure>
-                    <figure><img
-                            src="{{ custom_asset('assets/images/home/home-img-6.jpg') }}"
+                    <figure><img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-6.webp') }}"
                             alt="Bedroom concept">
                         <figcaption>Bedroom<small>Concept visual</small></figcaption>
                     </figure>
-                    <figure><img
-                            src="{{ custom_asset('assets/images/home/home-img-7.jpg') }}"
+                    <figure><img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-7.webp') }}"
                             alt="Dining concept">
                         <figcaption>Dining<small>Concept visual</small></figcaption>
                     </figure>
-                    <figure><img
-                            src="{{ custom_asset('assets/images/home/home-img-8.jpg') }}"
+                    <figure><img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-8.webp') }}"
                             alt="Workspace concept">
                         <figcaption>Workspace<small>Concept visual</small></figcaption>
                     </figure>
-                    <figure><img
-                            src="{{ custom_asset('assets/images/home/home-img-9.jpg') }}"
+                    <figure><img loading="lazy" src="{{ custom_asset('assets/images/home/home-img-9.webp') }}"
                             alt="Meditation concept">
                         <figcaption>Meditation<small>Concept visual</small></figcaption>
                     </figure>
@@ -297,7 +289,7 @@ if ($testimonials): ?>
                     design to create a space that feels considered, functional and uniquely yours.</p>
                 <a class="btn solid" href="{{ route('appoinment') }}">Book Your Private Consultation &rarr;</a>
             </div>
-            <img class="lotus" src="{{ custom_asset('assets/images/home/lotus.jpg') }}" alt="Lotus">
+            <img loading="lazy" class="lotus" src="{{ custom_asset('assets/images/home/lotus.webp') }}" alt="Lotus">
         </section>
     </main>
 

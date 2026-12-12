@@ -59,7 +59,7 @@
                             <input type="file" name="banner" class="form-control">
 
                             @if ($contest->banner)
-                                <img src="{{ asset('storage/' . $contest->banner) }}" class="img-thumbnail mt-2"
+                                <img src="{{ custom_asset('storage/' . $contest->banner) }}" class="img-thumbnail mt-2"
                                     width="120">
                             @endif
                         </div>

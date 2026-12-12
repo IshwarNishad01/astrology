@@ -58,7 +58,7 @@
 
                                     <td>
 
-                                        <img src="{{ asset('storage/' . $contest->banner) }}" width="60" height="60"
+                                        <img src="{{ custom_asset('storage/' . $contest->banner) }}" width="60" height="60"
                                             class="rounded">
 
                                     </td>

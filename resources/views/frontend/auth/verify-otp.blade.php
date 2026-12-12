@@ -1,221 +1,83 @@
-@extends('frontend.layouts.auth')
+@extends('frontend.layouts.app')
 
-@section('title', 'Verify OTP')
+@section('title', 'Verify OTP | Veda Vastu Design Studio')
 
 @section('content')
-<div class="as_auth_page">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ custom_asset('assets/css/auth.css') }}?v={{ file_exists(public_path('assets/css/auth.css')) ? filemtime(public_path('assets/css/auth.css')) : time() }}">
 
-    <!-- Left: slider -->
-    <aside class="as_auth_visual" aria-label="Strategic Astro Vastu highlights">
-        @php
-            $slides = [
-                ['title' => 'Welcome to Strategic Astro Vastu', 'text' => 'Confirm your email to finish setting up your account.'],
-                ['title' => 'Check your inbox', 'text' => 'We sent a 6-digit code to your email. It can take a minute to arrive.'],
-                ['title' => 'Then you are all set', 'text' => 'Book consultations and keep your reports in one place.'],
-            ];
-        @endphp
+<div class="va">
+    <div class="va-box">
+        <aside class="va-side">
+            <svg class="va-art" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g class="ring"><circle cx="120" cy="120" r="114"/><circle cx="120" cy="120" r="92"/><path d="M120.0 28.0L120.0 6.0M166.0 40.3L177.0 21.3M199.7 74.0L218.7 63.0M212.0 120.0L234.0 120.0M199.7 166.0L218.7 177.0M166.0 199.7L177.0 218.7M120.0 212.0L120.0 234.0M74.0 199.7L63.0 218.7M40.3 166.0L21.3 177.0M28.0 120.0L6.0 120.0M40.3 74.0L21.3 63.0M74.0 40.3L63.0 21.3" opacity=".6"/><text x="146.7" y="20.5">&#9800;&#xFE0E;</text><text x="192.8" y="47.2">&#9801;&#xFE0E;</text><text x="219.5" y="93.3">&#9802;&#xFE0E;</text><text x="219.5" y="146.7">&#9803;&#xFE0E;</text><text x="192.8" y="192.8">&#9804;&#xFE0E;</text><text x="146.7" y="219.5">&#9805;&#xFE0E;</text><text x="93.3" y="219.5">&#9806;&#xFE0E;</text><text x="47.2" y="192.8">&#9807;&#xFE0E;</text><text x="20.5" y="146.7">&#9808;&#xFE0E;</text><text x="20.5" y="93.3">&#9809;&#xFE0E;</text><text x="47.2" y="47.2">&#9810;&#xFE0E;</text><text x="93.3" y="20.5">&#9811;&#xFE0E;</text></g>
+<circle cx="120" cy="120" r="66" stroke-dasharray="2 7" opacity=".6"/>
+<text class="dir" x="120" y="41">N</text><text class="dir" x="199" y="120">E</text><text class="dir" x="120" y="199">S</text><text class="dir" x="41" y="120">W</text>
+<path class="draw" pathLength="1" stroke-width="2" d="M76 118L120 80L164 118M85 111V160H155V111"/>
+<path class="draw d2" pathLength="1" stroke-width="1.3" d="M85 133H112M126 133H155M104 133V111"/>
+<path class="draw d3" pathLength="1" stroke-width="1.3" d="M113 160v-14a7 7 0 0 1 14 0v14M92 143h13v10H92zM135 143h13v10h-13z"/>
+<path fill="#d6bd8e" stroke="none" d="M139 69a9 9 0 1 0 8 13 7.5 7.5 0 0 1-8-13z"/>
+<path class="star" d="M98 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+<path class="star" style="animation-delay:1.2s" d="M120 62l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+<circle class="star" style="animation-delay:.6s" cx="165" cy="97" r="2"/>
+</svg>
+            <h2>Check your inbox</h2>
+            <p>We sent a 6-digit code to your email. Enter it to finish setting up your account.</p>
+        </aside>
 
-        @foreach ($slides as $i => $slide)
-            <div class="as_auth_slide {{ $i === 0 ? 'is-active' : '' }}" data-slide>
-                <img src="{{ custom_asset('assets/images/login_slide1.png') }}" alt="Strategic Astrology">
-            </div>
-        @endforeach
-
-        <div class="as_auth_caption">
-            <h2 id="as_caption_title">{{ $slides[0]['title'] }}</h2>
-            <p id="as_caption_text">{{ $slides[0]['text'] }}</p>
-            <div class="as_auth_dots" role="tablist" aria-label="Slides">
-                @foreach ($slides as $i => $slide)
-                    <button type="button" class="{{ $i === 0 ? 'is-active' : '' }}" data-dot="{{ $i }}" aria-label="Show slide {{ $i + 1 }}"></button>
-                @endforeach
-            </div>
-        </div>
-    </aside>
-
-    <!-- Right: form -->
-    <main class="as_auth_panel">
-        <div class="as_auth_card">
-            <a href="{{ route('home') }}" class="as_auth_logo">
-                <img src="{{ custom_asset('assets/images/strategic-astro-vastu-logo.svg') }}" alt="Strategic Astro Vastu">
-            </a>
-
-            <div class="as_auth_icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                    <polyline points="3 7 12 13 21 7"></polyline>
-                </svg>
-            </div>
-
+        <div class="va-main">
             <h1>Verify your email</h1>
-            <p class="as_auth_sub">
-                We've sent a 6-digit OTP to<br>
+            <p class="va-sub">
+                Enter the 6-digit code sent to
                 <strong>{{ $user->email }}</strong>
             </p>
 
             @if (session('status') || session('success'))
-                <div class="as_alert" role="status">{{ session('status') ?? session('success') }}</div>
+                <div class="va-status">{{ session('status') ?? session('success') }}</div>
             @endif
             @if (session('error'))
-                <div class="as_alert is-error" role="alert">{{ session('error') }}</div>
+                <small class="va-error">{{ session('error') }}</small>
             @endif
 
-            <form action="{{ route('verification.verify') }}" method="POST" id="as_otp_form" novalidate>
+            <form action="{{ route('verification.verify') }}" method="POST" id="va-otp">
                 @csrf
-
-                {{-- The server still receives one field named "otp" --}}
-                <input type="hidden" name="otp" id="otp" value="">
-
-                <span class="as_otp_label" id="as_otp_label">One-time code</span>
-                <div class="as_otp_row @error('otp') is-invalid @enderror" id="as_otp_row" role="group" aria-labelledby="as_otp_label">
-                    @for ($i = 0; $i < 6; $i++)
-                        <input type="text"
-                            inputmode="numeric"
-                            pattern="[0-9]*"
-                            maxlength="1"
-                            autocomplete="{{ $i === 0 ? 'one-time-code' : 'off' }}"
-                            aria-label="Digit {{ $i + 1 }}"
-                            data-otp-box
-                            {{ $i === 0 ? 'autofocus' : '' }}>
-                    @endfor
+                <div class="va-field">
+                    <label for="va_otp_input">6-digit one-time code</label>
+                    <input type="text" id="va_otp_input" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" autocomplete="one-time-code" class="@error('otp') is-invalid @enderror" value="{{ old('otp') }}" required autofocus style="letter-spacing:0.35em;font-weight:700;text-align:center;">
+                    @error('otp') <small class="va-error">{{ $message }}</small> @enderror
                 </div>
-                @error('otp')
-                    <small class="as_error">{{ $message }}</small>
-                @enderror
-                <small class="as_error" id="as_otp_client_error" style="display:none;"></small>
 
-                <button type="submit" class="as_btn_submit" id="as_submit">
-                    <span>Verify &amp; proceed</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
+                <button type="submit" class="va-submit">Verify &amp; proceed</button>
             </form>
 
-            <div class="as_resend">
-                <form action="{{ route('verification.resend') }}" method="POST" id="as_resend_form">
-                    @csrf
-                    <span>Didn't receive the code?</span>
-                    <button type="submit" id="as_resend_btn">Resend OTP</button>
-                </form>
-            </div>
+            <form action="{{ route('verification.resend') }}" method="POST" id="va-resend" style="margin-top:14px;">
+                @csrf
+                <p class="va-switch">
+                    Didn't receive the code?
+                    <button type="submit" id="va-resend-btn" style="background:none;border:none;padding:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;">Resend OTP</button>
+                </p>
+            </form>
         </div>
-    </main>
+    </div>
 </div>
 
 <script>
 (function () {
-    // ----- Slider (fade + dots) -----
-    var slides = document.querySelectorAll('[data-slide]');
-    var dots = document.querySelectorAll('[data-dot]');
-    var titleEl = document.getElementById('as_caption_title');
-    var textEl = document.getElementById('as_caption_text');
-    var captions = @json($slides);
-    var current = 0, timer;
-
-    function show(i) {
-        current = i;
-        slides.forEach(function (s, n) { s.classList.toggle('is-active', n === i); });
-        dots.forEach(function (d, n) { d.classList.toggle('is-active', n === i); });
-        if (titleEl && captions[i]) {
-            titleEl.textContent = captions[i].title;
-            textEl.textContent = captions[i].text;
-        }
-    }
-    function start() {
-        if (slides.length < 2) return;
-        timer = setInterval(function () { show((current + 1) % slides.length); }, 5000);
-    }
-    dots.forEach(function (d) {
-        d.addEventListener('click', function () {
-            clearInterval(timer);
-            show(parseInt(d.getAttribute('data-dot'), 10));
-            start();
-        });
-    });
-    start();
-
-    // ----- OTP boxes -----
-    var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-otp-box]'));
-    var hidden = document.getElementById('otp');
-    var row = document.getElementById('as_otp_row');
-    var clientError = document.getElementById('as_otp_client_error');
-    var form = document.getElementById('as_otp_form');
-    var submitBtn = document.getElementById('as_submit');
-
-    function sync() {
-        var code = boxes.map(function (b) { return b.value; }).join('');
-        hidden.value = code;
-        boxes.forEach(function (b) { b.classList.toggle('is-filled', !!b.value); });
-        return code;
-    }
-    function clearError() {
-        clientError.style.display = 'none';
-        row.classList.remove('is-invalid');
-    }
-    function fill(startIndex, digits) {
-        var i = startIndex;
-        for (var k = 0; k < digits.length && i < boxes.length; k++, i++) {
-            boxes[i].value = digits.charAt(k);
-        }
-        sync();
-        boxes[Math.min(i, boxes.length - 1)].focus();
-    }
-
-    boxes.forEach(function (box, idx) {
-        box.addEventListener('input', function () {
-            clearError();
-            var digits = box.value.replace(/\D/g, '');
-            box.value = '';
-            if (digits) fill(idx, digits); else sync();
-        });
-        box.addEventListener('keydown', function (e) {
-            if (e.key === 'Backspace' && !box.value && idx > 0) {
-                boxes[idx - 1].value = '';
-                boxes[idx - 1].focus();
-                sync();
-                e.preventDefault();
-            } else if (e.key === 'ArrowLeft' && idx > 0) {
-                boxes[idx - 1].focus();
-                e.preventDefault();
-            } else if (e.key === 'ArrowRight' && idx < boxes.length - 1) {
-                boxes[idx + 1].focus();
-                e.preventDefault();
-            }
-        });
-        box.addEventListener('paste', function (e) {
-            var text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
-            if (!text) return;
-            e.preventDefault();
-            clearError();
-            fill(idx, text);
-        });
-        box.addEventListener('focus', function () { box.select(); });
+    var form = document.getElementById('va-otp');
+    var submit = form.querySelector('.va-submit');
+    form.addEventListener('submit', function () {
+        submit.disabled = true;
+        submit.textContent = 'Verifying...';
     });
 
-    // ----- Verify submit -----
-    form.addEventListener('submit', function (e) {
-        var code = sync();
-        if (code.length !== 6) {
-            e.preventDefault();
-            clientError.textContent = 'Enter all 6 digits of your code.';
-            clientError.style.display = 'block';
-            row.classList.add('is-invalid');
-            var empty = boxes.filter(function (b) { return !b.value; })[0];
-            if (empty) empty.focus();
-            return;
-        }
-        submitBtn.disabled = true;
-        submitBtn.querySelector('span').textContent = 'Verifying...';
-    });
-
-    // ----- Resend submit (prevent double clicks) -----
-    var resendForm = document.getElementById('as_resend_form');
-    var resendBtn = document.getElementById('as_resend_btn');
-    resendForm.addEventListener('submit', function () {
-        resendBtn.disabled = true;
-        resendBtn.textContent = 'Sending...';
-    });
+    var resendForm = document.getElementById('va-resend');
+    var resendBtn = document.getElementById('va-resend-btn');
+    if (resendForm && resendBtn) {
+        resendForm.addEventListener('submit', function () {
+            resendBtn.disabled = true;
+            resendBtn.textContent = 'Sending...';
+        });
+    }
 })();
 </script>
 @endsection

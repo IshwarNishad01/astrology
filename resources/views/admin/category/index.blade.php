@@ -62,7 +62,7 @@
 
                                     <td>
 
-                                        <img src="{{ asset('storage/' . $category->image) }}" width="60" height="60"
+                                        <img src="{{ custom_asset('storage/' . $category->image) }}" width="60" height="60"
                                             class="rounded">
 
                                     </td>
@@ -94,7 +94,7 @@
                                         <a href="javascript:void(0)" class="btn btn-sm btn-primary editCategoryBtn"
                                             data-id="{{ $category->id }}" data-name="{{ $category->name }}"
                                             data-status="{{ $category->status }}"
-                                            data-image="{{ asset('storage/' . $category->image) }}"
+                                            data-image="{{ custom_asset('storage/' . $category->image) }}"
                                             data-update-url="{{ route('admin.category.update', $category->id) }}">
 
                                             <i class="mdi mdi-pencil"></i>

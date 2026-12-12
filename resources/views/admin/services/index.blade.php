@@ -12,9 +12,9 @@
         </div>
 
         <div class="d-flex gap-2">
-            <a href="{{ route('admin.services.slots') }}" class="btn btn-outline-warning">
+            {{-- <a href="{{ route('admin.services.slots') }}" class="btn btn-outline-warning">
                 <i class="mdi mdi-clock-outline me-1"></i> Timing &amp; Slots
-            </a>
+            </a> --}}
             <a href="{{ route('service') }}" target="_blank" class="btn btn-outline-secondary">
                 <i class="mdi mdi-eye-outline me-1"></i> View Live Page
             </a>
@@ -129,7 +129,7 @@
                             @php
                                 $imgSrc = null;
                                 if ($service->image) {
-                                    $imgSrc = str_starts_with($service->image, 'assets/') ? asset($service->image) : asset('storage/' . $service->image);
+                                    $imgSrc = str_starts_with($service->image, 'assets/') ? custom_asset($service->image) : custom_asset('storage/' . $service->image);
                                 }
                             @endphp
                             <tr>

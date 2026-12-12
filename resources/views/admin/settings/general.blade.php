@@ -77,7 +77,7 @@
                             <input type="file" name="logo" class="form-control">
 
                             @if (!empty($settings['logo']))
-                                <img src="{{ asset('storage/' . $settings['logo']) }}" class="mt-2 rounded" width="80">
+                                <img src="{{ custom_asset('storage/' . $settings['logo']) }}" class="mt-2 rounded" width="80">
                             @endif
                         </div>
 
@@ -86,7 +86,7 @@
                             <input type="file" name="dark_logo" class="form-control">
 
                             @if (!empty($settings['dark_logo']))
-                                <img src="{{ asset('storage/' . $settings['dark_logo']) }}" class="mt-2 rounded"
+                                <img src="{{ custom_asset('storage/' . $settings['dark_logo']) }}" class="mt-2 rounded"
                                     width="80">
                             @endif
                         </div>
@@ -96,7 +96,7 @@
                             <input type="file" name="favicon" class="form-control">
 
                             @if (!empty($settings['favicon']))
-                                <img src="{{ asset('storage/' . $settings['favicon']) }}" class="mt-2 rounded"
+                                <img src="{{ custom_asset('storage/' . $settings['favicon']) }}" class="mt-2 rounded"
                                     width="40">
                             @endif
                         </div>

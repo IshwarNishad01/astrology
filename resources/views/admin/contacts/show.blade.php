@@ -56,7 +56,7 @@
                         <div class="card-body">
                             <h5 class="mb-2 text-warning"><i class="mdi mdi-floor-plan me-1"></i> Architectural Floorplan</h5>
                             <p class="text-muted fs-12 mb-3">Client uploaded CAD/blueprint layout for Vastu Spatial Audit.</p>
-                            <a href="{{ asset('storage/' . $contact->floorplan_file) }}" target="_blank" class="btn btn-warning btn-sm w-100 fw-semibold">
+                            <a href="{{ custom_asset('storage/' . $contact->floorplan_file) }}" target="_blank" class="btn btn-warning btn-sm w-100 fw-semibold">
                                 <i class="mdi mdi-download me-1"></i> View / Download Floorplan
                             </a>
                         </div>

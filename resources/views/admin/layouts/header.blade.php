@@ -8,7 +8,7 @@
                           <i data-feather="menu" class="noti-icon"></i>
                       </button>
                   </li>
-                  <li class="d-none d-lg-block">
+                  {{-- <li class="d-none d-lg-block">
                       <form class="app-search d-none d-md-block me-auto">
                           <div class="position-relative topbar-search">
                               <input type="text" class="form-control ps-4" placeholder="Search...">
@@ -16,7 +16,7 @@
                                   class="align-middle fs-14 position-absolute text-muted top-50 translate-middle-y ms-2"></iconify-icon>
                           </div>
                       </form>
-                  </li>
+                  </li> --}}
               </ul>
 
               <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
@@ -24,54 +24,54 @@
                   <li class="dropdown topbar-dropdown">
                       <a class="nav-link dropdown-toggle me-0" data-bs-toggle="dropdown" href="#" role="button"
                           aria-haspopup="false" aria-expanded="false">
-                          <img src="{{ asset('admin/assets/images/flags/us.svg') }}" alt="user-image img-fluid"
+                          <img src="{{ custom_asset('admin/assets/images/flags/us.svg') }}" alt="user-image img-fluid"
                               class="w-100 rounded-2" height="20" width="20" id="selected-language-image">
                       </a>
                       <div class="dropdown-menu dropdown-menu-end profile-dropdown">
                           <!-- item-->
                           <a href="javascript:void(0);" class="dropdown-item" data-translator-lang="en">
-                              <img src="{{ asset('admin/assets/images/flags/us.svg') }}" alt="user-image"
+                              <img src="{{ custom_asset('admin/assets/images/flags/us.svg') }}" alt="user-image"
                                   class="me-1 rounded" height="18" data-translator-image=""> <span
                                   class="align-middle">English</span>
                           </a>
 
                           <!-- item-->
                           <a href="javascript:void(0);" class="dropdown-item" data-translator-lang="hi">
-                              <img src="{{ asset('admin/assets/images/flags/in.svg') }}" alt="user-image"
+                              <img src="{{ custom_asset('admin/assets/images/flags/in.svg') }}" alt="user-image"
                                   class="me-1 rounded" height="18" data-translator-image=""> <span
                                   class="align-middle">Hindi</span>
                           </a>
 
                           <!-- item-->
                           <a href="javascript:void(0);" class="dropdown-item">
-                              <img src="{{ asset('admin/assets/images/flags/de.svg') }}" alt="user-image"
+                              <img src="{{ custom_asset('admin/assets/images/flags/de.svg') }}" alt="user-image"
                                   class="me-1 rounded" height="18"><span class="align-middle">German</span>
                           </a>
 
                           <!-- item-->
                           <a href="javascript:void(0);" class="dropdown-item">
-                              <img src="{{ asset('admin/assets/images/flags/ca.svg') }}" alt="user-image"
+                              <img src="{{ custom_asset('admin/assets/images/flags/ca.svg') }}" alt="user-image"
                                   class="me-1 rounded" height="18">
                               <span class="align-middle">Canada</span>
                           </a>
 
                           <!-- item-->
                           <a href="javascript:void(0);" class="dropdown-item">
-                              <img src="{{ asset('admin/assets/images/flags/au.svg') }}" alt="user-image"
+                              <img src="{{ custom_asset('admin/assets/images/flags/au.svg') }}" alt="user-image"
                                   class="me-1 rounded" height="18">
                               <span class="align-middle">Australia</span>
                           </a>
 
                           <!-- item-->
                           <a href="javascript:void(0);" class="dropdown-item">
-                              <img src="{{ asset('admin/assets/images/flags/ru.svg') }}" alt="user-image"
+                              <img src="{{ custom_asset('admin/assets/images/flags/ru.svg') }}" alt="user-image"
                                   class="me-1 rounded" height="18">
                               <span class="align-middle">Russian</span>
                           </a>
 
                           <!-- item-->
                           <a href="javascript:void(0);" class="dropdown-item">
-                              <img src="{{ asset('admin/assets/images/flags/si.svg') }}" alt="user-image"
+                              <img src="{{ custom_asset('admin/assets/images/flags/si.svg') }}" alt="user-image"
                                   class="me-1 rounded" height="18">
                               <span class="align-middle">Italian</span>
                           </a>
@@ -115,7 +115,7 @@
                               <a href="javascript:void(0);" class="dropdown-item notify-item text-muted link-primary">
                                   <div class="d-flex align-items-center">
                                       <div class="notify-icon">
-                                          <img src="{{ asset('admin/assets/images/users/avatar/avatar-3.jpg') }}"
+                                          <img src="{{ custom_asset('admin/assets/images/users/avatar/avatar-3.jpg') }}"
                                               class="img-fluid rounded-circle" alt="">
                                       </div>
                                       <div class="flex-grow-1">
@@ -137,7 +137,7 @@
                                   <div class="d-flex align-items-start">
                                       <div class="notify-icon">
 
-                                          <img src="{{ asset('admin/assets/images/users/avatar/avatar-5.jpg') }}"
+                                          <img src="{{ custom_asset('admin/assets/images/users/avatar/avatar-5.jpg') }}"
                                               class="img-fluid rounded-circle" alt="">
                                       </div>
                                       <div class="flex-grow-1">
@@ -162,7 +162,7 @@
                               <a href="javascript:void(0);" class="dropdown-item notify-item text-muted link-primary">
                                   <div class="d-flex align-items-center">
                                       <div class="notify-icon">
-                                          <img src="{{ asset('admin/assets/images/users/avatar/avatar-1.jpg') }}"
+                                          <img src="{{ custom_asset('admin/assets/images/users/avatar/avatar-1.jpg') }}"
                                               class="img-fluid rounded-circle" alt="">
                                       </div>
                                       <div class="flex-grow-1">
@@ -183,7 +183,7 @@
                               <a href="javascript:void(0);" class="dropdown-item notify-item text-muted link-primary">
                                   <div class="d-flex align-items-start">
                                       <div class="notify-icon">
-                                          <img src="{{ asset('admin/assets/images/users/avatar/avatar-7.jpg') }}"
+                                          <img src="{{ custom_asset('admin/assets/images/users/avatar/avatar-7.jpg') }}"
                                               class="img-fluid rounded-circle" alt="">
                                       </div>
                                       <div class="flex-grow-1">
@@ -220,7 +220,7 @@
                   <li class="dropdown notification-list topbar-dropdown">
                       <a class="nav-link dropdown-toggle nav-user me-0" data-bs-toggle="dropdown" href="#"
                           role="button" aria-haspopup="false" aria-expanded="false">
-                          <img src="{{ auth()->user()->avatar ? asset('storage/' . auth()->user()->avatar) : asset('admin/assets/images/users/profile.jpg') }}" alt="user-image"
+                          <img src="{{ auth()->user()->avatar ? custom_asset('storage/' . auth()->user()->avatar) : custom_asset('admin/assets/images/users/profile.jpg') }}" alt="user-image"
                               class="rounded-circle">
                       </a>
                       <div class="dropdown-menu dropdown-menu-end profile-dropdown">

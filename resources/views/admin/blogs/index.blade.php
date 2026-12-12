@@ -44,7 +44,7 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td>
                                     @if ($blog->image)
-                                        <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}" width="50" height="50" class="rounded object-fit-cover">
+                                        <img src="{{ custom_asset('storage/' . $blog->image) }}" alt="{{ $blog->title }}" width="50" height="50" class="rounded object-fit-cover">
                                     @else
                                         <span class="badge bg-light text-muted p-2">No Image</span>
                                     @endif

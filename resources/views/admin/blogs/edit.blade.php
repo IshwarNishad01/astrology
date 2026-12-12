@@ -88,7 +88,7 @@
                             <label class="form-label">Featured Image</label>
                             @if ($blog->image)
                                 <div class="mb-2">
-                                    <img src="{{ asset('storage/' . $blog->image) }}" alt="Preview" class="img-fluid rounded border" style="max-height: 140px;">
+                                    <img src="{{ custom_asset('storage/' . $blog->image) }}" alt="Preview" class="img-fluid rounded border" style="max-height: 140px;">
                                 </div>
                             @endif
                             <input type="file" name="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">

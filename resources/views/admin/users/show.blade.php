@@ -25,7 +25,7 @@
             <div class="col-lg-4">
                 <div class="card">
                     <div class="card-body text-center">
-                        <img src="{{ $user->avatar ? asset('storage/' . $user->avatar) : asset('admin/assets/images/users/avatar-1.jpg') }}"
+                        <img src="{{ $user->avatar ? custom_asset('storage/' . $user->avatar) : custom_asset('admin/assets/images/users/avatar-1.jpg') }}"
                             class="rounded-circle border mb-3" width="160" height="160" style="object-fit: cover;">
 
                         <h5 class="mb-1">{{ $user->name }}</h5>

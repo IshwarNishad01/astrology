@@ -241,9 +241,14 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-6 col-md-6 mb-3">
-                                            <div class="form-group mb-0">
-                                                <input type="tel" name="phone" class="form-control" placeholder="Phone / WhatsApp Number" required>
+                                            <div class="form-group mb-0" data-phone-group style="display:flex;gap:8px;">
+                                                <select data-phone-code class="form-control" style="width:120px;flex:0 0 120px;">
+                                                    <option value="+91">+91 (IN)</option>
+                                                </select>
+                                                <input type="tel" data-phone-number class="form-control" style="flex:1;" placeholder="Phone / WhatsApp Number" required>
+                                                <input type="hidden" name="phone">
                                             </div>
+                                            <script src="{{ custom_asset('js/phone-code.js') }}" defer></script>
                                         </div>
                                         <div class="col-lg-6 col-md-6 mb-3">
                                             <div class="form-group mb-0">

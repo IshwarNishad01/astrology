@@ -17,10 +17,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <link rel="shortcut icon"
-        href="{{ $adminFavicon ? asset('storage/' . $adminFavicon) : asset('admin/assets/images/favicon.ico') }}">
-    <link href="{{ asset('admin/assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style">
-    <link href="{{ asset('admin/assets/css/icons.min.css') }}" rel="stylesheet" type="text/css">
-    <script src="{{ asset('admin/assets/js/head.js') }}"></script>
+        href="{{ $adminFavicon ? custom_asset('storage/' . $adminFavicon) : custom_asset('admin/assets/images/favicon.ico') }}">
+    <link href="{{ custom_asset('admin/assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style">
+    <link href="{{ custom_asset('admin/assets/css/icons.min.css') }}" rel="stylesheet" type="text/css">
+    <script src="{{ custom_asset('admin/assets/js/head.js') }}"></script>
 
 </head>
 
@@ -42,13 +42,13 @@
                                                 <div class="auth-brand">
                                                     <a class="logo logo-light" href="{{ route('admin.login') }}">
                                                         <span class="logo-lg">
-                                                            <img src="{{ $adminLogo ? asset('storage/' . $adminLogo) : asset('admin/assets/images/logo-light.png') }}"
+                                                            <img src="{{ $adminLogo ? custom_asset('storage/' . $adminLogo) : custom_asset('admin/assets/images/logo-light.png') }}"
                                                                 alt="{{ $appName }}" height="24">
                                                         </span>
                                                     </a>
                                                     <a class="logo logo-dark" href="{{ route('admin.login') }}">
                                                         <span class="logo-lg">
-                                                            <img src="{{ $adminDarkLogo ? asset('storage/' . $adminDarkLogo) : asset('admin/assets/images/logo-dark.png') }}"
+                                                            <img src="{{ $adminDarkLogo ? custom_asset('storage/' . $adminDarkLogo) : custom_asset('admin/assets/images/logo-dark.png') }}"
                                                                 alt="{{ $appName }}" height="24">
                                                         </span>
                                                     </a>
@@ -135,7 +135,7 @@
                     <div class="account-page-bg rounded-4">
                         <div class="text-center">
                             <div class="auth-image">
-                                <img src="{{ asset('admin/assets/images/auth-images.svg') }}"
+                                <img src="{{ custom_asset('admin/assets/images/auth-images.svg') }}"
                                     class="mx-auto img-fluid" alt="images">
                             </div>
                         </div>
@@ -146,15 +146,15 @@
         </div>
     </div>
 
-    <script src="{{ asset('admin/assets/libs/jquery/jquery.min.js') }}"></script>
-    <script src="{{ asset('admin/assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('admin/assets/libs/iconify-icon/iconify-icon.min.js') }}"></script>
-    <script src="{{ asset('admin/assets/libs/simplebar/simplebar.min.js') }}"></script>
-    <script src="{{ asset('admin/assets/libs/node-waves/waves.min.js') }}"></script>
-    <script src="{{ asset('admin/assets/libs/waypoints/lib/jquery.waypoints.min.js') }}"></script>
-    <script src="{{ asset('admin/assets/libs/jquery.counterup/jquery.counterup.min.js') }}"></script>
-    <script src="{{ asset('admin/assets/libs/feather-icons/feather.min.js') }}"></script>
-    <script src="{{ asset('admin/assets/js/app.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/libs/jquery/jquery.min.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/libs/iconify-icon/iconify-icon.min.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/libs/simplebar/simplebar.min.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/libs/node-waves/waves.min.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/libs/waypoints/lib/jquery.waypoints.min.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/libs/jquery.counterup/jquery.counterup.min.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/libs/feather-icons/feather.min.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/js/app.js') }}"></script>
 
 </body>
 

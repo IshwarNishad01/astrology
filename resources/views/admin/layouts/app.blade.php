@@ -15,16 +15,16 @@
         $adminFavicon = \App\Models\Setting::where('key', 'favicon')->value('value');
     @endphp
     <link rel="shortcut icon"
-        href="{{ $adminFavicon ? asset('storage/' . $adminFavicon) : asset('admin/assets/images/favicon.ico') }}">
+        href="{{ $adminFavicon ? custom_asset('storage/' . $adminFavicon) : custom_asset('admin/assets/images/favicon.ico') }}">
 
     <!-- App css -->
-    <link href="{{ asset('admin/assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style">
+    <link href="{{ custom_asset('admin/assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style">
     <!-- Icons -->
-    <link href="{{ asset('admin/assets/css/icons.min.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ custom_asset('admin/assets/css/icons.min.css') }}" rel="stylesheet" type="text/css">
 
     <!-- DataTables css -->
-    <link href="{{ asset('admin/assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" type="text/css">
-    <link href="{{ asset('admin/assets/libs/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ custom_asset('admin/assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ custom_asset('admin/assets/libs/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css') }}" rel="stylesheet" type="text/css">
     <style>
         .dataTables_wrapper .dataTables_length {
             margin-bottom: 15px;
@@ -131,7 +131,7 @@
         }
     </style>
 
-    <script src="{{ asset('admin/assets/js/head.js') }}"></script>
+    <script src="{{ custom_asset('admin/assets/js/head.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 </head>

@@ -39,7 +39,7 @@
 
                         <div class="text-center mb-4">
 
-                            <img src="{{ $user->avatar ? asset('storage/'.$user->avatar) : asset('admin/assets/images/avatar-1.jpg') }}"
+                            <img src="{{ $user->avatar ? custom_asset('storage/'.$user->avatar) : custom_asset('admin/assets/images/avatar-1.jpg') }}"
                                 class="rounded-circle border"
                                 width="120"
                                 height="120"

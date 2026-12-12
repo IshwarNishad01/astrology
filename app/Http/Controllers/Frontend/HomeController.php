@@ -23,6 +23,11 @@ class HomeController extends Controller
         return view('frontend.pages.vastu-shastra');
     }
 
+    public function astroVastu()
+    {
+        return view('frontend.pages.astro-vastu');
+    }
+
     public function vedicAstrology()
     {
         return view('frontend.pages.vedic-astrology');
@@ -50,7 +55,13 @@ class HomeController extends Controller
 
     public function insights()
     {
-        return view('frontend.pages.insights');
+        $categories = \App\Models\BlogCategory::where('status', true)
+            ->with(['blogs' => function ($query) {
+                $query->where('status', true)->latest();
+            }])
+            ->get();
+
+        return view('frontend.pages.insights', compact('categories'));
     }
     // public function home()
     // {
@@ -737,6 +748,14 @@ class HomeController extends Controller
     {
         return view('frontend.pages.terms');
     }
+    public function refund()
+    {
+        return view('frontend.pages.refund');
+    }
+    public function supportPolicy()
+    {
+        return view('frontend.pages.support');
+    }
     public function games(Request $request)
     {
         $query = Contest::with('category', 'prizes')
@@ -777,5 +796,10 @@ class HomeController extends Controller
             'games',
             'categories'
         ));
+    }
+
+    public function vedaScore()
+    {
+        return view('frontend.pages.veda-score');
     }
 }

@@ -10,6 +10,7 @@ class ContactInquiry extends Model
         'name',
         'email',
         'phone',
+        'location',
         'subject',
         'message',
         'floorplan_file',

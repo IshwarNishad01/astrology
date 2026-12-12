@@ -42,7 +42,14 @@ Website: <a class="va-link" href="https://www.vedavastudesign.com">www.vedavastu
 @error('name') <small>{{ $message }}</small> @enderror
 <label>Email Address<input type="email" name="email" value="{{ old('email') }}" maxlength="150" required></label>
 @error('email') <small>{{ $message }}</small> @enderror
-<label>Phone / WhatsApp<input type="tel" name="phone" value="{{ old('phone') }}" maxlength="150" required></label>
+<label>Phone / WhatsApp
+    <div data-phone-group style="display:flex;gap:8px;margin-top:4px;">
+        <select data-phone-code style="width:120px;flex:0 0 120px;"><option value="+91">+91 (IN)</option></select>
+        <input type="tel" data-phone-number style="flex:1;" maxlength="150" placeholder="Phone number" required>
+        <input type="hidden" name="phone" value="{{ old('phone') }}">
+    </div>
+</label>
+<script src="{{ custom_asset('js/phone-code.js') }}" defer></script>
 @error('phone') <small>{{ $message }}</small> @enderror
 <label>City and Country<input type="text" name="location" value="{{ old('location') }}" maxlength="150" required></label>
 @error('location') <small>{{ $message }}</small> @enderror
@@ -55,8 +62,13 @@ Website: <a class="va-link" href="https://www.vedavastudesign.com">www.vedavastu
 @error('consultation') <small>{{ $message }}</small> @enderror
 <label>Brief Description of Your Requirements<textarea name="message" rows="5" maxlength="2000" required>{{ old('message') }}</textarea></label>
 @error('message') <small>{{ $message }}</small> @enderror
+<div style="margin:14px 0;">
+    <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+    @error('g-recaptcha-response') <small>{{ $message }}</small> @enderror
+</div>
 <button type="submit">Request a Private Consultation</button>
 </form>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </div>
 </div>
 </section>

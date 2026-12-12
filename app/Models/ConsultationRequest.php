@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ConsultationRequest extends Model
+{
+    protected $fillable = [
+        'user_id',
+        'source',
+        'service',
+        'name',
+        'email',
+        'phone',
+        'location',
+        'preferred_date',
+        'preferred_time',
+        'timezone',
+        'property_status',
+        'property_type',
+        'area_of_interest',
+        'message',
+        'booking_status',
+        'fee_amount',
+        'payment_link',
+        'payment_status',
+        'admin_notes',
+    ];
+    public function messages()
+    {
+        return $this->hasMany(ConsultationMessage::class)->orderBy('created_at', 'asc');
+    }
+}

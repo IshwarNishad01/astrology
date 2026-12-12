@@ -56,7 +56,7 @@
 
                                 <td>
 
-                                    <img src="{{ asset('admin/assets/images/users/avatar-1.jpg') }}"
+                                    <img src="{{ custom_asset('admin/assets/images/users/avatar-1.jpg') }}"
                                         class="rounded-circle"
                                         width="50"
                                         height="50">

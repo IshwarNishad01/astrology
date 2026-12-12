@@ -21,10 +21,33 @@
 <section>
 <div class="va-wrap">
 <div class="va-cards">
-<article class="va-card va-anim" style="--d:0ms"><h3>Vastu Shastra</h3><ul><li>Understanding the Brahmasthan<small>Article coming soon</small></li><li>The Five Elements<small>Article coming soon</small></li><li>The 45 Devatas<small>Article coming soon</small></li><li>Vastu considerations before buying a property<small>Article coming soon</small></li></ul></article>
-<article class="va-card va-anim" style="--d:120ms"><h3>Vedic Astrology</h3><ul><li>Importance of Lagna<small>Article coming soon</small></li><li>The Twelve Houses<small>Article coming soon</small></li><li>Planetary periods<small>Article coming soon</small></li><li>The Moon in Vedic Astrology<small>Article coming soon</small></li></ul></article>
-<article class="va-card va-anim" style="--d:0ms"><h3>Astro-Vastu</h3><ul><li>What Is Astro-Vastu?<small>Article coming soon</small></li><li>Considering the individual alongside the property<small>Article coming soon</small></li><li>Birth charts and spatial planning<small>Article coming soon</small></li><li>The Veda Personal Space Blueprint explained<small>Article coming soon</small></li></ul></article>
-<article class="va-card va-anim" style="--d:120ms"><h3>Interior Design</h3><ul><li>Vastu in modern interior planning<small>Article coming soon</small></li><li>Functional living spaces<small>Article coming soon</small></li><li>Light, colour and materials<small>Article coming soon</small></li><li>AI visualisation in interior concepts<small>Article coming soon</small></li></ul></article>
+@forelse($categories as $category)
+<article class="va-card va-anim" style="--d:{{ $loop->index % 2 === 0 ? '0ms' : '120ms' }}">
+<h3>{{ $category->name }}</h3>
+<ul>
+@forelse($category->blogs as $blog)
+<li style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+    @if(!empty($blog->image))
+        @php
+            $thumbUrl = \Illuminate\Support\Str::startsWith($blog->image, ['http://', 'https://', 'assets/'])
+                ? custom_asset($blog->image)
+                : custom_asset('storage/' . $blog->image);
+        @endphp
+        <a href="{{ route('blogs.show', $blog->slug) }}" style="flex-shrink:0;">
+            <img src="{{ $thumbUrl }}" alt="{{ $blog->title }}" style="width:52px;height:40px;object-fit:cover;border-radius:6px;display:block;border:1px solid #e3d9c3;">
+        </a>
+    @endif
+    <a href="{{ route('blogs.show', $blog->slug) }}" style="flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ $blog->title }}</a>
+    <a href="{{ route('blogs.show', $blog->slug) }}" style="flex-shrink:0;padding:3px 11px;border:1px solid #B4935D;border-radius:999px;font-size:11.5px;font-weight:600;color:#85693a;text-decoration:none;white-space:nowrap;">Read &rarr;</a>
+</li>
+@empty
+<li>Articles coming soon<small>Check back later</small></li>
+@endforelse
+</ul>
+</article>
+@empty
+<p>No insights available at the moment.</p>
+@endforelse
 </div>
 </div>
 </section>

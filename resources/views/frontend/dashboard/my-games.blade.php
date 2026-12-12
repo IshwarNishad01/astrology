@@ -7,7 +7,7 @@
             <div class="row">
 
                 {{-- Sidebar --}}
-                <div class="col-lg-3 col-xl-2 mb-4">
+                <div class="col-lg-3 mb-4">
 
                     <!-- Mobile 3-Dots Button -->
                     <button class="dashboard-menu-btn d-inline-flex d-lg-none" type="button" data-bs-toggle="offcanvas"
@@ -27,7 +27,7 @@
                 </div>
 
                 {{-- Content --}}
-                <div class="col-lg-9 col-xl-10">
+                <div class="col-lg-9">
 
                     <div class="card border-0 shadow-sm rounded-4">
 

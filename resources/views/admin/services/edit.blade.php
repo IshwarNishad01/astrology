@@ -231,7 +231,7 @@
                         @php
                             $imgSrc = null;
                             if ($service->image) {
-                                $imgSrc = str_starts_with($service->image, 'assets/') ? asset($service->image) : asset('storage/' . $service->image);
+                                $imgSrc = str_starts_with($service->image, 'assets/') ? custom_asset($service->image) : custom_asset('storage/' . $service->image);
                             }
                         @endphp
 

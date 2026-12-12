@@ -59,8 +59,14 @@
                             <small>{{ $message }}</small>
                         @enderror
                     </div>
-                    <div><label for="phone">Phone / WhatsApp</label><input type="tel" id="phone" name="phone"
-                            value="{{ old('phone') }}" maxlength="150" required>
+                    <div><label for="phone_number">Phone / WhatsApp</label>
+                        <div style="display:flex;gap:8px;">
+                            <select id="phone_code" style="width:120px;flex:0 0 120px;">
+                                <option value="+91">+91 (IN)</option>
+                            </select>
+                            <input type="tel" id="phone_number" style="flex:1;" maxlength="150" placeholder="Phone number" required>
+                        </div>
+                        <input type="hidden" id="phone" name="phone" value="{{ old('phone') }}">
                         @error('phone')
                             <small>{{ $message }}</small>
                         @enderror
@@ -102,9 +108,16 @@
                             <small>{{ $message }}</small>
                         @enderror
                     </div>
+                    <div class="ap-full">
+                        <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                        @error('g-recaptcha-response')
+                            <small>{{ $message }}</small>
+                        @enderror
+                    </div>
                     <div class="ap-full"><button type="submit">Send Request</button></div>
                 </div>
             </form>
+            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
         </div>
     </div>
 
@@ -112,6 +125,58 @@
         (function() {
             var zone = document.getElementById('timezone');
             if (zone && !zone.value && window.Intl) zone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+
+            var phoneHidden = document.getElementById('phone');
+            var phoneCode = document.getElementById('phone_code');
+            var phoneNum = document.getElementById('phone_number');
+            if (phoneHidden && phoneCode && phoneNum) {
+                var rawPhone = (phoneHidden.value || '').trim();
+                if (rawPhone) {
+                    var matched = rawPhone.match(/^(\+\d{1,4})\s*(.*)$/);
+                    if (matched) {
+                        phoneCode.value = matched[1];
+                        phoneNum.value = matched[2];
+                    } else {
+                        phoneNum.value = rawPhone;
+                    }
+                }
+                function syncPhone() {
+                    var num = phoneNum.value.trim();
+                    phoneHidden.value = num ? (phoneCode.value + ' ' + num) : '';
+                }
+                phoneCode.addEventListener('change', syncPhone);
+                phoneNum.addEventListener('input', syncPhone);
+
+                fetch("{{ custom_asset('data/country-codes.json') }}")
+                    .then(function(res) { return res.json(); })
+                    .then(function(json) {
+                        if (!json || !Array.isArray(json.data)) return;
+                        var selectedCode = phoneCode.value || '+91';
+                        var seen = {};
+                        phoneCode.innerHTML = '';
+                        json.data.forEach(function(item) {
+                            if (!item || !item.dial_code) return;
+                            var dial = item.dial_code.trim();
+                            var label = dial + (item.code ? ' (' + item.code + ')' : '');
+                            var key = dial + '|' + (item.code || '');
+                            if (seen[key]) return;
+                            seen[key] = true;
+                            var opt = document.createElement('option');
+                            opt.value = dial;
+                            opt.textContent = label;
+                            if (dial === selectedCode) opt.selected = true;
+                            phoneCode.appendChild(opt);
+                        });
+                        if (!Array.from(phoneCode.options).some(function(o) { return o.value === selectedCode; })) {
+                            var custom = document.createElement('option');
+                            custom.value = selectedCode;
+                            custom.textContent = selectedCode;
+                            custom.selected = true;
+                            phoneCode.appendChild(custom);
+                        }
+                    })
+                    .catch(function() {});
+            }
         })();
     </script>
 @endsection

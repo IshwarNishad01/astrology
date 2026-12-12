@@ -169,12 +169,12 @@
                                                 </strong>
 
                                                 @if (!empty($details['upi_qr']))
-                                                    <a href="{{ asset('storage/' . $details['upi_qr']) }}"
+                                                    <a href="{{ custom_asset('storage/' . $details['upi_qr']) }}"
                                                         class="qr-preview"
-                                                        data-image="{{ asset('storage/' . $details['upi_qr']) }}"
+                                                        data-image="{{ custom_asset('storage/' . $details['upi_qr']) }}"
                                                         data-bs-toggle="modal" data-bs-target="#qrModal">
 
-                                                        <img src="{{ asset('storage/' . $details['upi_qr']) }}"
+                                                        <img src="{{ custom_asset('storage/' . $details['upi_qr']) }}"
                                                             alt="UPI QR Code" width="70" height="70"
                                                             style="object-fit: cover; border-radius: 8px; border: 1px solid #ddd; padding: 3px; background: #fff;">
 
@@ -220,12 +220,12 @@
                                                 </strong>
 
                                                 @if (!empty($details['passbook_image']))
-                                                    <a href="{{ asset('storage/' . $details['passbook_image']) }}"
+                                                    <a href="{{ custom_asset('storage/' . $details['passbook_image']) }}"
                                                         class="passbook-preview"
-                                                        data-image="{{ asset('storage/' . $details['passbook_image']) }}"
+                                                        data-image="{{ custom_asset('storage/' . $details['passbook_image']) }}"
                                                         data-bs-toggle="modal" data-bs-target="#passbookModal">
 
-                                                        <img src="{{ asset('storage/' . $details['passbook_image']) }}"
+                                                        <img src="{{ custom_asset('storage/' . $details['passbook_image']) }}"
                                                             alt="UPI QR Code" width="70" height="70"
                                                             style="object-fit: cover; border-radius: 8px; border: 1px solid #ddd; padding: 3px; background: #fff;">
 

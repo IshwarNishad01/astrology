@@ -3,8 +3,8 @@
     $isEdit = isset($user);
     $submitLabel = $isEdit ? 'Update User' : 'Save User';
     $avatarSrc = $isEdit && $user->avatar
-        ? asset('storage/' . $user->avatar)
-        : asset('admin/assets/images/users/avatar-1.jpg');
+        ? custom_asset('storage/' . $user->avatar)
+        : custom_asset('admin/assets/images/users/avatar-1.jpg');
 @endphp
 
 <div class="card">

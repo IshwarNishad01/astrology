@@ -23,16 +23,56 @@ class DashboardController extends Controller
     {
         $user = auth()->user();
 
-        $walletBalance = $user->wallet_balance ?? 0;
-        $totalBookings = 2;
-        $totalReports = 1;
-        $totalOrders = 1;
+        $allConsultations = \App\Models\ConsultationRequest::where(function ($query) use ($user) {
+            $query->where('user_id', $user->id);
+
+            if ($user->email) {
+                $query->orWhere('email', $user->email);
+            }
+        })
+            ->latest()
+            ->get();
+
+        $upcomingConsultations = $allConsultations->filter(function ($item) {
+            return in_array(strtolower((string) $item->booking_status), ['confirmed', 'upcoming', 'approved', 'pending', ''], true);
+        });
+
+        $nextRecord = $upcomingConsultations->sortBy('preferred_date')->first();
+        $nextConsultation = $nextRecord ? [
+            'service' => $nextRecord->service ?: 'Consultation',
+            'date' => $nextRecord->preferred_date ?: $nextRecord->created_at,
+            'mode' => $nextRecord->location ?: 'Remote',
+            'status' => $nextRecord->booking_status ?: 'pending',
+        ] : null;
+
+        $tickets = SupportTicket::where('user_id', $user->id)
+            ->latest()
+            ->take(5)
+            ->get();
+
+        $openTicketsCount = SupportTicket::where('user_id', $user->id)
+            ->whereIn('status', ['open', 'in_progress'])
+            ->count();
+
+        $stats = [
+            'consultations' => $allConsultations->count(),
+            'upcoming' => $upcomingConsultations->count(),
+            'reports' => 0,
+            'open_tickets' => $openTicketsCount,
+        ];
+
+        $consultations = $allConsultations->take(5)->map(fn ($item) => [
+            'service' => $item->service ?: 'Consultation',
+            'date' => $item->preferred_date ?: $item->created_at,
+            'mode' => $item->location ?: 'Remote',
+            'status' => $item->booking_status ?: 'pending',
+        ]);
 
         return view('frontend.dashboard.dashboard', compact(
-            'walletBalance',
-            'totalBookings',
-            'totalReports',
-            'totalOrders'
+            'consultations',
+            'nextConsultation',
+            'tickets',
+            'stats'
         ));
     }
 
@@ -119,12 +159,13 @@ class DashboardController extends Controller
         $validated = $request->validate(
             [
                 'name'    => 'required|string|max:255',
-                'phone'   => 'nullable|string|max:10',
+                'phone'   => 'nullable|string|max:20',
                 'gender'  => 'nullable|in:Male,Female,Other',
                 // 'dob'     => 'nullable|date',
                 'dob'     => 'nullable|date|before_or_equal:' . now()->subYears(18)->format('Y-m-d'),
                 'city'    => 'nullable|string|max:255',
                 'state'   => 'nullable|string|max:255',
+                'country' => 'nullable|string|max:100',
                 'pincode' => 'nullable|string|max:6',
                 'address' => 'nullable|string|max:500',
                 'avatar'  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -162,7 +203,20 @@ class DashboardController extends Controller
             ->latest()
             ->paginate(10);
 
-        return view('frontend.dashboard.my-games', compact('games'));
+        $user = auth()->user();
+        $consultations = $user
+            ? \App\Models\ConsultationRequest::where(function ($query) use ($user) {
+                $query->where('user_id', $user->id);
+
+                if ($user->email) {
+                    $query->orWhere('email', $user->email);
+                }
+            })
+                ->latest()
+                ->paginate(10)
+            : collect();
+
+        return view('frontend.dashboard.consultations', compact('games', 'consultations'));
     }
 
     public function gameDetails(Contest $contest)
@@ -518,5 +572,120 @@ class DashboardController extends Controller
         ]);
 
         return back()->with('success', 'Password changed successfully.');
+    }
+
+    public function consultationMessages(\App\Models\ConsultationRequest $consultation)
+    {
+        $user = \Illuminate\Support\Facades\Auth::user();
+        if ($consultation->user_id !== $user->id && $consultation->email !== $user->email) {
+            abort(403);
+        }
+
+        $consultation->messages()
+            ->where('sender_type', 'admin')
+            ->where('is_read', false)
+            ->update(['is_read' => true]);
+
+        return response()->json([
+            'messages' => $consultation->messages()->get()->map(fn ($m) => [
+                'id' => $m->id,
+                'sender_type' => $m->sender_type,
+                'message' => $m->message,
+                'attachment_url' => $m->attachment_path ? route('consultation.chat.file', basename($m->attachment_path)) : null,
+                'attachment_name' => $m->attachment_name,
+                'attachment_type' => $m->attachment_type,
+                'time' => $m->created_at->format('d M, h:i A'),
+            ]),
+        ]);
+    }
+
+    public function storeConsultationMessage(Request $request, \App\Models\ConsultationRequest $consultation)
+    {
+        $user = \Illuminate\Support\Facades\Auth::user();
+        if ($consultation->user_id !== $user->id && $consultation->email !== $user->email) {
+            abort(403);
+        }
+
+        $data = $request->validate([
+            'message' => 'nullable|string|max:2000',
+            'attachment' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf,doc,docx|max:10240',
+        ]);
+
+        if (empty(trim((string) ($data['message'] ?? ''))) && !$request->hasFile('attachment')) {
+            return response()->json(['message' => 'Please enter a message or attach a file.'], 422);
+        }
+
+        $attachmentPath = null;
+        $attachmentName = null;
+        $attachmentType = null;
+
+        if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+            $attachmentPath = $file->store('consultation-chats', 'public');
+            $attachmentName = $file->getClientOriginalName();
+            $attachmentType = str_starts_with((string) $file->getMimeType(), 'image/') ? 'image' : 'document';
+        }
+
+        $msg = $consultation->messages()->create([
+            'user_id' => $user->id,
+            'sender_type' => 'client',
+            'message' => $data['message'] ?? null,
+            'attachment_path' => $attachmentPath,
+            'attachment_name' => $attachmentName,
+            'attachment_type' => $attachmentType,
+            'is_read' => false,
+        ]);
+
+        return response()->json([
+            'message' => [
+                'id' => $msg->id,
+                'sender_type' => $msg->sender_type,
+                'message' => $msg->message,
+                'attachment_url' => $msg->attachment_path ? route('consultation.chat.file', basename($msg->attachment_path)) : null,
+                'attachment_name' => $msg->attachment_name,
+                'attachment_type' => $msg->attachment_type,
+                'time' => $msg->created_at->format('d M, h:i A'),
+            ],
+        ]);
+    }
+
+    public function updateConsultationMessage(Request $request, \App\Models\ConsultationRequest $consultation, \App\Models\ConsultationMessage $message)
+    {
+        $user = \Illuminate\Support\Facades\Auth::user();
+        if ($consultation->user_id !== $user->id && $consultation->email !== $user->email) {
+            abort(403);
+        }
+
+        if ($message->consultation_request_id !== $consultation->id || $message->sender_type !== 'client') {
+            abort(403);
+        }
+
+        $data = $request->validate([
+            'message' => 'required|string|max:2000',
+        ]);
+
+        $message->update(['message' => $data['message']]);
+
+        return response()->json(['message' => $message->message]);
+    }
+
+    public function destroyConsultationMessage(\App\Models\ConsultationRequest $consultation, \App\Models\ConsultationMessage $message)
+    {
+        $user = \Illuminate\Support\Facades\Auth::user();
+        if ($consultation->user_id !== $user->id && $consultation->email !== $user->email) {
+            abort(403);
+        }
+
+        if ($message->consultation_request_id !== $consultation->id || $message->sender_type !== 'client') {
+            abort(403);
+        }
+
+        if ($message->attachment_path) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($message->attachment_path);
+        }
+
+        $message->delete();
+
+        return response()->json(['deleted' => true]);
     }
 }

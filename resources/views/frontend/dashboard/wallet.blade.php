@@ -7,7 +7,7 @@
             <div class="row">
 
                 {{-- Sidebar --}}
-                <div class="col-lg-3 col-xl-2 mb-4">
+                <div class="col-lg-3 mb-4">
 
                     <button class="dashboard-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas"
                         data-bs-target="#dashboardSidebar">
@@ -24,7 +24,7 @@
                 </div>
 
                 {{-- Content --}}
-                <div class="col-lg-9 col-xl-10">
+                <div class="col-lg-9">
 
                     {{-- Wallet Balance Overview Cards --}}
                     <div class="row mb-4">

@@ -81,7 +81,7 @@
         </div>
         <div class="as_mobile_nav_footer mt-4 pt-3">
             @auth
-                <a href="{{ route('dashboard') }}" class="as_btn w-100 text-center d-block py-2">Dashboard</a>
+                <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('dashboard') }}" class="as_btn w-100 text-center d-block py-2">Dashboard</a>
             @else
                 <a href="{{ route('login') }}" class="as_btn w-100 text-center d-block py-2">Login</a>
             @endauth

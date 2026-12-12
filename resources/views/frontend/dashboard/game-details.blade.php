@@ -4,7 +4,7 @@
     <div class="dashboard-section py-5">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-lg-3 col-xl-2 mb-4">
+                <div class="col-lg-3 mb-4">
                     <!-- Mobile 3-Dots Button -->
                     <button class="dashboard-menu-btn d-inline-flex d-lg-none" type="button" data-bs-toggle="offcanvas"
                         data-bs-target="#dashboardSidebar" aria-controls="dashboardSidebar" aria-label="Dashboard Menu">
@@ -21,7 +21,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-9 col-xl-10">
+                <div class="col-lg-9">
                     <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
                         <img src="{{ custom_asset('storage/' . $contest->banner) }}" class="w-100"
                             style="max-height:350px;object-fit:contain;background:#f8f9fa;" alt="{{ $contest->title }}">

@@ -50,10 +50,10 @@
         </li>
 
         <li>
-            <a href="{{ $go('dashboard.testimonial') }}"
+            {{-- <a href="{{ $go('dashboard.testimonial') }}"
                 class="{{ request()->routeIs('dashboard.testimonial*') ? 'active' : '' }}">
                 <i class="fa-solid fa-star"></i><span>Submit Testimonial</span>
-            </a>
+            </a> --}}
         </li>
 
         <li>

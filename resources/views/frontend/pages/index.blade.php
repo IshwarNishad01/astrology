@@ -261,13 +261,19 @@ $testimonials = [
     ['text' => '[Sample 2: client feedback will appear here. This is not a real review.]', 'name' => '[Client name]'],
     ['text' => '[Sample 3: client feedback will appear here. This is not a real review.]', 'name' => '[Client name]'],
 ];
+$realReviews = \App\Models\ConsultationReview::where('is_approved', true)->latest()->take(6)->get();
+if ($realReviews->isNotEmpty()) {
+    $testimonials = $realReviews->map(fn ($r) => ['text' => $r->comment, 'name' => $r->name])->toArray();
+}
 if ($testimonials): ?>
         <section class="block world" id="testimonials">
             <div class="wrap">
                 <div class="head">
                     <p class="eyebrow">Testimonials</p>
                     <h2>What Our Clients Say.</h2>
-                    <p><strong>Demo layout only. No real reviews yet.</strong></p>
+                    @if ($realReviews->isEmpty())
+                        <p><strong>Demo layout only. No real reviews yet.</strong></p>
+                    @endif
                 </div>
                 <div class="points">
                     <?php foreach ($testimonials as $t): ?>

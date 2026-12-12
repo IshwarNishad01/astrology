@@ -59,25 +59,24 @@
                             <div class="col-md-6">
                                 <label class="form-label">Booking Status</label>
                                 <select name="booking_status" class="form-select">
-                                    @foreach (['pending', 'confirmed', 'rescheduled', 'cancelled'] as $st)
+                                    @foreach (['pending', 'confirmed', 'rescheduled', 'completed', 'cancelled'] as $st)
                                         <option value="{{ $st }}" @selected($consultation->booking_status === $st)>{{ ucfirst($st) }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Payment Status</label>
-                                <select name="payment_status" class="form-select">
+                                <select name="payment_status" class="form-select" @disabled($consultation->payment_status === 'completed')>
                                     <option value="pending" @selected($consultation->payment_status === 'pending')>Pending</option>
-                                    <option value="completed" @selected($consultation->payment_status === 'completed')>Completed</option>
+                                    <option value="completed" @selected($consultation->payment_status === 'completed')>Paid</option>
                                 </select>
+                                @if ($consultation->payment_status === 'completed')
+                                    <input type="hidden" name="payment_status" value="completed">
+                                @endif
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Consultation Fee</label>
-                                <input type="number" step="0.01" name="fee_amount" value="{{ old('fee_amount', $consultation->fee_amount) }}" class="form-control" placeholder="e.g. 2500">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Payment Link</label>
-                                <input type="text" name="payment_link" value="{{ old('payment_link', $consultation->payment_link) }}" class="form-control" placeholder="https://...">
+                            <div class="col-md-12">
+                                <label class="form-label">Consultation Fee (₹)</label>
+                                <input type="number" step="0.01" min="0" name="fee_amount" value="{{ old('fee_amount', $consultation->fee_amount) }}" class="form-control" placeholder="e.g. 2500" @readonly($consultation->payment_status === 'completed')>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Appointment Date</label>

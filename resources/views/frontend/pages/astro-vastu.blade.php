@@ -275,7 +275,7 @@
                             <option>Independent house</option>
                             <option>Villa</option>
                             <option>Other</option>
-                        </select></label><label>Preferred Date<input type="date" name="date" data-l="Preferred Date" min="{{ date('Y-m-d') }}" required></label><label>Preferred Time<input type="time" name="time" data-l="Preferred Time" required></label><label class="full">Your Time Zone<input type="text" name="timezone" data-l="Time Zone" placeholder="e.g. Asia/Kolkata" maxlength="100" required></label><label class="full">Short Description of Your Requirement
+                        </select></label><label>Preferred Date<input type="date" name="date" data-l="Preferred Date" min="{{ date('Y-m-d') }}" required></label><label>Preferred Time (9 AM to 6 PM)<select name="time" data-l="Preferred Time" required><option value="">Please select</option>@foreach (['Morning' => [540, 690], 'Afternoon' => [720, 990], 'Evening' => [1020, 1080]] as $group => [$from, $to])<optgroup label="{{ $group }}">@for ($m = $from; $m <= $to; $m += 30)@php($value = sprintf('%02d:%02d', intdiv($m, 60), $m % 60))<option value="{{ $value }}" @selected(old('time') === $value)>{{ \Carbon\Carbon::createFromFormat('H:i', $value)->format('h:i A') }}</option>@endfor</optgroup>@endforeach</select></label><label>Your Time Zone<input type="text" name="timezone" data-l="Time Zone" placeholder="e.g. Asia/Kolkata" maxlength="100" required></label><label class="full">Short Description of Your Requirement
                         <textarea name="message" data-l="Requirement" rows="4" required maxlength="800"></textarea>
                     </label>
                     <div class="full">

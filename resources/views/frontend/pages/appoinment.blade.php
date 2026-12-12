@@ -83,8 +83,20 @@
                             <small>{{ $message }}</small>
                         @enderror
                     </div>
-                    <div><label for="time">Preferred Time</label><input type="time" id="time" name="time"
-                            value="{{ old('time') }}" maxlength="150" required>
+                    <div><label for="time">Preferred Time (9 AM to 6 PM)</label>
+                        <select id="time" name="time" required>
+                            <option value="">Please select</option>
+                            @foreach (['Morning' => [540, 690], 'Afternoon' => [720, 990], 'Evening' => [1020, 1080]] as $group => [$from, $to])
+                                <optgroup label="{{ $group }}">
+                                    @for ($m = $from; $m <= $to; $m += 30)
+                                        @php($value = sprintf('%02d:%02d', intdiv($m, 60), $m % 60))
+                                        <option value="{{ $value }}" @selected(old('time') === $value)>
+                                            {{ \Carbon\Carbon::createFromFormat('H:i', $value)->format('h:i A') }}
+                                        </option>
+                                    @endfor
+                                </optgroup>
+                            @endforeach
+                        </select>
                         @error('time')
                             <small>{{ $message }}</small>
                         @enderror

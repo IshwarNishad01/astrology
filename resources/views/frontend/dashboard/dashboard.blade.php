@@ -223,7 +223,7 @@
                                 <div class="dx-card dx-cta">
                                     <h3>Share Your Experience</h3>
                                     <p>Your feedback helps others find the right guidance.</p>
-                                    <a class="dx-btn ghost" href="{{ $go('dashboard.testimonial') }}">Submit Testimonial</a>
+                                    {{-- <a class="dx-btn ghost" href="{{ $go('dashboard.testimonial') }}">Submit Testimonial</a> --}}
                                 </div>
 
                             </div>

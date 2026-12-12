@@ -70,6 +70,7 @@
                                 'upcoming' => $consultations->filter(fn ($b) => $statusBucket($b->booking_status) === 'upcoming')->count(),
                                 'pending' => $consultations->filter(fn ($b) => $statusBucket($b->booking_status) === 'pending')->count(),
                                 'completed' => $consultations->filter(fn ($b) => $statusBucket($b->booking_status) === 'completed')->count(),
+                                'reviewed' => $consultations->filter(fn ($b) => (bool) $b->review)->count(),
                                 'cancelled' => $consultations->filter(fn ($b) => $statusBucket($b->booking_status) === 'cancelled')->count(),
                             ];
                         @endphp
@@ -79,6 +80,7 @@
                             <button type="button" data-f="upcoming" aria-pressed="false">Upcoming <span>{{ $counts['upcoming'] }}</span></button>
                             <button type="button" data-f="pending" aria-pressed="false">Pending <span>{{ $counts['pending'] }}</span></button>
                             <button type="button" data-f="completed" aria-pressed="false">Completed <span>{{ $counts['completed'] }}</span></button>
+                            <button type="button" data-f="reviewed" aria-pressed="false">Reviewed <span>{{ $counts['reviewed'] }}</span></button>
                             <button type="button" data-f="cancelled" aria-pressed="false">Cancelled <span>{{ $counts['cancelled'] }}</span></button>
                         </div>
 
@@ -88,20 +90,31 @@
                                     $bucket = $statusBucket($booking->booking_status);
                                     $chip = $statusMeta[$bucket] ?? $statusMeta['pending'];
                                     $dateObj = $booking->preferred_date ? \Carbon\Carbon::parse($booking->preferred_date) : $booking->created_at;
+                                    $displayTz = session('geo.timezone') ?: ($booking->timezone ?: 'Asia/Kolkata');
+                                    $displayTime = $booking->preferred_time;
+                                    if ($booking->preferred_date && $booking->preferred_time) {
+                                        try {
+                                            $istDt = \Carbon\Carbon::parse($booking->preferred_date . ' ' . $booking->preferred_time, 'Asia/Kolkata');
+                                            $localDt = $istDt->copy()->setTimezone($displayTz);
+                                            $dateObj = $localDt;
+                                            $displayTime = $localDt->format('h:i A');
+                                        } catch (\Throwable $e) {
+                                        }
+                                    }
                                     $bookingCode = 'VV-' . str_pad((string) $booking->id, 4, '0', STR_PAD_LEFT);
                                     $modeLabel = $booking->location ?: 'Remote';
                                 @endphp
-                                <article class="dx-book s-{{ $bucket }}" data-s="{{ $bucket }}">
+                                <article class="dx-book s-{{ $bucket }}" data-s="{{ $bucket }}" data-reviewed="{{ $booking->review ? '1' : '0' }}">
                                     <div class="dx-row">
                                         <div class="dx-date"><b>{{ $dateObj->format('d') }}</b><span>{{ $dateObj->format('M') }}</span></div>
                                         <div class="dx-info">
                                             <h3>{{ $booking->service ?: 'Consultation' }}</h3>
                                             <div class="dx-meta">
-                                                <div><i class="fa-regular fa-clock"></i>{{ $dateObj->format('l') }}{{ $booking->preferred_time ? ', ' . $booking->preferred_time : '' }}</div>
+                                                <div><i class="fa-regular fa-clock"></i>{{ $dateObj->format('l') }}{{ $displayTime ? ', ' . $displayTime : '' }}</div>
                                                 <div><i class="fa-solid fa-video"></i>{{ $modeLabel }}</div>
                                                 <div><i class="fa-solid fa-hashtag"></i>{{ $bookingCode }}</div>
                                                 @if (!empty($booking->fee_amount) && (float) $booking->fee_amount > 0)
-                                                    <div><i class="fa-solid fa-indian-rupee-sign"></i>{{ number_format((float) $booking->fee_amount, 0) }}</div>
+                                                    <div><i class="fa-solid fa-wallet"></i>{{ format_price($booking->fee_amount) }}</div>
                                                 @endif
                                             </div>
                                         </div>
@@ -115,19 +128,26 @@
                                                 <button class="dx-btn sm" type="button" data-chat-open data-chat-id="{{ $booking->id }}" data-chat-title="{{ $booking->service ?: 'Consultation' }}">
                                                     Chat @if($unreadChat > 0)<span style="background:#fff;color:#263B32;border-radius:10px;padding:0 6px;font-size:11px;margin-left:4px;">{{ $unreadChat }}</span>@endif
                                                 </button>
-                                                @if (!empty($booking->payment_link) && strtolower((string) $booking->payment_status) !== 'paid')
-                                                    <a class="dx-btn sm" href="{{ $booking->payment_link }}" target="_blank" rel="noopener">Pay Now</a>
+                                                @if (!empty($booking->fee_amount) && (float) $booking->fee_amount > 0 && !in_array(strtolower((string) $booking->payment_status), ['paid', 'completed'], true))
+                                                    <button type="button" class="dx-btn sm js-pay-consultation" data-order-url="{{ route('dashboard.consultations.create-order', $booking->id) }}" data-verify-url="{{ route('dashboard.consultations.verify-payment', $booking->id) }}">Pay {{ format_price($booking->fee_amount) }}</button>
+                                                @endif
+                                                @if (strtolower((string) $booking->booking_status) === 'completed')
+                                                    @if ($booking->review)
+                                                        <button type="button" class="dx-btn sm outline js-open-review" data-readonly="1" data-rating="{{ $booking->review->rating }}" data-comment="{{ $booking->review->comment }}">Reviewed ({{ $booking->review->rating }}★)</button>
+                                                    @else
+                                                        <button type="button" class="dx-btn sm outline js-open-review" data-review-url="{{ route('dashboard.consultations.review', $booking->id) }}" data-rating="5" data-comment="">Leave a Review</button>
+                                                    @endif
                                                 @endif
                                             </div>
                                         </div>
                                     </div>
                                     <div class="dx-more" hidden>
                                         <div><small>Service</small><span>{{ $booking->service ?: 'Consultation' }}</span></div>
-                                        <div><small>Date and time</small><span>{{ $dateObj->format('d M Y') }}{{ $booking->preferred_time ? ', ' . $booking->preferred_time : '' }}{{ $booking->timezone ? ' (' . $booking->timezone . ')' : '' }}</span></div>
+                                        <div><small>Date and time</small><span>{{ $dateObj->format('d M Y') }}{{ $displayTime ? ', ' . $displayTime : '' }}{{ $displayTz ? ' (' . $displayTz . ')' : '' }}</span></div>
                                         <div><small>Mode / Location</small><span>{{ $modeLabel }}</span></div>
                                         <div><small>Booking ID</small><span>{{ $bookingCode }}</span></div>
                                         @if (!empty($booking->fee_amount) && (float) $booking->fee_amount > 0)
-                                            <div><small>Consultation Fee</small><span>₹{{ number_format((float) $booking->fee_amount, 0) }} ({{ ucfirst($booking->payment_status ?: 'pending') }})</span></div>
+                                            <div><small>Consultation Fee</small><span>{{ format_price($booking->fee_amount) }} ({{ ucfirst($booking->payment_status ?: 'pending') }})</span></div>
                                         @endif
                                         @if (!empty($booking->message))
                                             <div class="full"><small>Your note</small><span>{{ $booking->message }}</span></div>
@@ -186,7 +206,7 @@
             var shown = 0;
             buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
             cards.forEach(function (c) {
-                var ok = f === 'all' || c.getAttribute('data-s') === f;
+                var ok = f === 'all' || (f === 'reviewed' ? c.getAttribute('data-reviewed') === '1' : c.getAttribute('data-s') === f);
                 c.hidden = !ok;
                 if (ok) shown++;
             });
@@ -472,6 +492,135 @@
         .then(function () { input.value = ''; input.style.height = 'auto'; fileClearBtn.click(); load(true); })
         .finally(function () { input.disabled = false; input.focus(); });
     });
+})();
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.querySelectorAll('.js-pay-consultation').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var orderUrl = btn.getAttribute('data-order-url');
+        var verifyUrl = btn.getAttribute('data-verify-url');
+        var csrf = '{{ csrf_token() }}';
+        var origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Please wait...';
+
+        fetch(orderUrl, {
+            method: 'POST',
+            headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' }
+        })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (res) {
+            if (!res.ok) {
+                alert(res.data.message || 'Unable to start payment.');
+                btn.disabled = false;
+                btn.textContent = origText;
+                return;
+            }
+            var rzp = new Razorpay({
+                key: res.data.key,
+                amount: res.data.amount,
+                currency: res.data.currency || 'INR',
+                name: 'Veda Vastu Design',
+                description: 'Consultation Fee',
+                order_id: res.data.order_id,
+                prefill: {
+                    name: res.data.name || '',
+                    email: res.data.email || '',
+                    contact: res.data.phone || ''
+                },
+                handler: function (response) {
+                    fetch(verifyUrl, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': csrf,
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(response)
+                    })
+                    .then(function (vr) { return vr.json().then(function (vd) { return { ok: vr.ok, data: vd }; }); })
+                    .then(function (vres) {
+                        if (vres.ok && vres.data.ok) {
+                            location.reload();
+                        } else {
+                            alert(vres.data.message || 'Payment verification failed.');
+                            btn.disabled = false;
+                            btn.textContent = origText;
+                        }
+                    });
+                },
+                modal: {
+                    ondismiss: function () {
+                        btn.disabled = false;
+                        btn.textContent = origText;
+                    }
+                }
+            });
+            rzp.open();
+        })
+        .catch(function () {
+            alert('Something went wrong. Please try again.');
+            btn.disabled = false;
+            btn.textContent = origText;
+        });
+    });
+});
+</script>
+
+<div id="dxReviewModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#fff;border-radius:14px;max-width:460px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="margin:0;color:#263B32;font-size:18px;">Leave a Review</h3>
+            <button type="button" id="dxReviewClose" style="border:0;background:none;font-size:22px;cursor:pointer;color:#666;">&times;</button>
+        </div>
+        <form id="dxReviewForm" method="POST" action="">
+            @csrf
+            <div style="margin-bottom:14px;">
+                <label style="display:block;font-weight:600;margin-bottom:6px;font-size:14px;">Rating</label>
+                <select name="rating" required style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;">
+                    <option value="5">5 ★ - Excellent</option>
+                    <option value="4">4 ★ - Very Good</option>
+                    <option value="3">3 ★ - Good</option>
+                    <option value="2">2 ★ - Fair</option>
+                    <option value="1">1 ★ - Poor</option>
+                </select>
+            </div>
+            <div style="margin-bottom:16px;">
+                <label style="display:block;font-weight:600;margin-bottom:6px;font-size:14px;">Your Feedback</label>
+                <textarea name="comment" rows="4" required maxlength="1000" placeholder="Share your experience..." style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;"></textarea>
+            </div>
+            <button type="submit" class="dx-btn" style="width:100%;color:#fff !important;">Submit Review</button>
+        </form>
+    </div>
+</div>
+<script>
+(function () {
+    var rModal = document.getElementById('dxReviewModal');
+    var rForm = document.getElementById('dxReviewForm');
+    var rClose = document.getElementById('dxReviewClose');
+    if (!rModal || !rForm) return;
+    document.querySelectorAll('.js-open-review').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var isReadonly = btn.getAttribute('data-readonly') === '1';
+            var ratingEl = rForm.querySelector('[name="rating"]');
+            var commentEl = rForm.querySelector('[name="comment"]');
+            var submitBtn = rForm.querySelector('button[type="submit"]');
+            rForm.setAttribute('action', btn.getAttribute('data-review-url') || '');
+            if (ratingEl) {
+                ratingEl.value = btn.getAttribute('data-rating') || '5';
+                ratingEl.disabled = isReadonly;
+            }
+            if (commentEl) {
+                commentEl.value = btn.getAttribute('data-comment') || '';
+                commentEl.readOnly = isReadonly;
+            }
+            if (submitBtn) submitBtn.style.display = isReadonly ? 'none' : 'block';
+            rModal.style.display = 'flex';
+        });
+    });
+    if (rClose) rClose.addEventListener('click', function () { rModal.style.display = 'none'; });
+    rModal.addEventListener('click', function (e) { if (e.target === rModal) rModal.style.display = 'none'; });
 })();
 </script>
 @endsection

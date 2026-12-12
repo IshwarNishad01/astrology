@@ -688,4 +688,118 @@ class DashboardController extends Controller
 
         return response()->json(['deleted' => true]);
     }
+
+    public function createConsultationOrder(\App\Models\ConsultationRequest $consultation)
+    {
+        $user = auth()->user();
+        if ($consultation->user_id !== $user->id && $consultation->email !== $user->email) {
+            abort(403);
+        }
+
+        if ($consultation->payment_status === 'completed') {
+            return response()->json(['message' => 'Payment already completed.'], 422);
+        }
+
+        $amount = (float) ($consultation->fee_amount ?? 0);
+        if ($amount <= 0) {
+            return response()->json(['message' => 'Consultation fee is not set yet.'], 422);
+        }
+
+        $key = config('services.razorpay.key');
+        $secret = config('services.razorpay.secret');
+        if (!$key || !$secret) {
+            return response()->json(['message' => 'Payment gateway is not configured.'], 500);
+        }
+
+        $currency = session('geo.currency', 'INR') === 'USD' ? 'USD' : 'INR';
+        $chargeAmount = $currency === 'USD'
+            ? max(1, round($amount * app(\App\Services\GeoLocationService::class)->getInrToUsdRate(), 2))
+            : $amount;
+
+        $api = new Api($key, $secret);
+        $order = $api->order->create([
+            'receipt' => 'consult_' . $consultation->id . '_' . time(),
+            'amount' => (int) round($chargeAmount * 100),
+            'currency' => $currency,
+        ]);
+
+        return response()->json([
+            'order_id' => $order['id'],
+            'amount' => (int) round($chargeAmount * 100),
+            'currency' => $currency,
+            'key' => $key,
+            'name' => $consultation->name ?: $user->name,
+            'email' => $consultation->email ?: $user->email,
+            'phone' => $consultation->phone ?: ($user->phone ?? ''),
+        ]);
+    }
+
+    public function verifyConsultationPayment(Request $request, \App\Models\ConsultationRequest $consultation)
+    {
+        $user = auth()->user();
+        if ($consultation->user_id !== $user->id && $consultation->email !== $user->email) {
+            abort(403);
+        }
+
+        $request->validate([
+            'razorpay_payment_id' => 'required|string',
+            'razorpay_order_id' => 'required|string',
+            'razorpay_signature' => 'required|string',
+        ]);
+
+        $api = new Api(config('services.razorpay.key'), config('services.razorpay.secret'));
+
+        try {
+            $api->utility->verifyPaymentSignature([
+                'razorpay_order_id' => $request->razorpay_order_id,
+                'razorpay_payment_id' => $request->razorpay_payment_id,
+                'razorpay_signature' => $request->razorpay_signature,
+            ]);
+        } catch (SignatureVerificationError $e) {
+            return response()->json(['message' => 'Payment signature verification failed.'], 422);
+        }
+
+        $consultation->update([
+            'payment_status' => 'completed',
+        ]);
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Payment completed successfully.',
+        ]);
+    }
+
+    public function storeConsultationReview(Request $request, \App\Models\ConsultationRequest $consultation)
+    {
+        $user = auth()->user();
+        if ($consultation->user_id !== $user->id && $consultation->email !== $user->email) {
+            abort(403);
+        }
+
+        if ($consultation->booking_status !== 'completed') {
+            return back()->with('error', 'You can only review completed consultations.');
+        }
+
+        if ($consultation->review()->exists()) {
+            return back()->with('error', 'You have already submitted a review for this consultation.');
+        }
+
+        $data = $request->validate([
+            'rating' => 'required|integer|min:1|max:5',
+            'comment' => 'required|string|max:1000',
+        ]);
+
+        \App\Models\ConsultationReview::updateOrCreate(
+            ['consultation_request_id' => $consultation->id],
+            [
+                'user_id' => $user->id,
+                'name' => $consultation->name ?: $user->name,
+                'rating' => $data['rating'],
+                'comment' => $data['comment'],
+                'is_approved' => false,
+            ]
+        );
+
+        return back()->with('success', 'Thank you for your review!');
+    }
 }

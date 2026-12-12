@@ -14,3 +14,19 @@ if (!function_exists('custom_asset')) {
         return app('url')->asset($path, $secure);
     }
 }
+
+if (!function_exists('format_price')) {
+    function format_price($inrAmount): string
+    {
+        $inr = (float) $inrAmount;
+        $currency = session('geo.currency', 'INR');
+
+        if ($currency === 'USD') {
+            $rate = app(\App\Services\GeoLocationService::class)->getInrToUsdRate();
+            $usd = max(1, round($inr * $rate, 2));
+            return '$' . number_format($usd, 2);
+        }
+
+        return '₹' . number_format($inr, 0);
+    }
+}

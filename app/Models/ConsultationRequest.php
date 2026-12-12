@@ -31,4 +31,9 @@ class ConsultationRequest extends Model
     {
         return $this->hasMany(ConsultationMessage::class)->orderBy('created_at', 'asc');
     }
+
+    public function review()
+    {
+        return $this->hasOne(ConsultationReview::class, 'consultation_request_id');
+    }
 }

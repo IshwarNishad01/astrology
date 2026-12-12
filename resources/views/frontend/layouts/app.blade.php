@@ -215,6 +215,8 @@
             });
         </script>
     @endif
+    <script>window.__USER_GEO = @json(session('geo'));</script>
+    <script src="{{ custom_asset('js/geo-booking.js') }}"></script>
 </body>
 
 </html>

@@ -117,6 +117,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/dashboard/consultations/{consultation}/messages', [DashboardController::class, 'storeConsultationMessage'])->name('dashboard.consultations.messages.store');
     Route::patch('/dashboard/consultations/{consultation}/messages/{message}', [DashboardController::class, 'updateConsultationMessage'])->name('dashboard.consultations.messages.update');
     Route::delete('/dashboard/consultations/{consultation}/messages/{message}', [DashboardController::class, 'destroyConsultationMessage'])->name('dashboard.consultations.messages.destroy');
+    Route::post('/dashboard/consultations/{consultation}/create-order', [DashboardController::class, 'createConsultationOrder'])->name('dashboard.consultations.create-order');
+    Route::post('/dashboard/consultations/{consultation}/verify-payment', [DashboardController::class, 'verifyConsultationPayment'])->name('dashboard.consultations.verify-payment');
+    Route::post('/dashboard/consultations/{consultation}/review', [DashboardController::class, 'storeConsultationReview'])->name('dashboard.consultations.review');
 
     // Contest
     Route::post('/contest/{contest}/register', [ContestRegistrationController::class, 'store'])->name('contest.register');
@@ -164,6 +167,8 @@ Route::middleware('auth')->group(function () {
     Route::post('admin/consultations/{consultation}/messages', [ConsultationBookingController::class, 'storeMessage'])->name('admin.consultations.messages.store');
     Route::patch('admin/consultations/{consultation}/messages/{message}', [ConsultationBookingController::class, 'updateMessage'])->name('admin.consultations.messages.update');
     Route::delete('admin/consultations/{consultation}/messages/{message}', [ConsultationBookingController::class, 'destroyMessage'])->name('admin.consultations.messages.destroy');
+    Route::get('admin/reviews', [\App\Http\Controllers\Admin\TestimonialController::class, 'index'])->name('admin.reviews.index');
+    Route::patch('admin/reviews/{review}/toggle', [\App\Http\Controllers\Admin\TestimonialController::class, 'toggle'])->name('admin.reviews.toggle');
     // withdrawal status update route 
     Route::put(
         '/withdrawals/{withdrawal}/status',

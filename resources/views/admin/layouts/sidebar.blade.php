@@ -176,7 +176,7 @@
                        </div>
                    </li>
                    <li>
-                       <a href="">
+                       <a href="{{ route('admin.reviews.index') }}" class="{{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
                            <span class="nav-icon">
                                <iconify-icon icon="solar:star-bold-duotone"></iconify-icon>
                            </span>

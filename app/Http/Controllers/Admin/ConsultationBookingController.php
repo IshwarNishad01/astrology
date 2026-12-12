@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ConsultationRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class ConsultationBookingController extends Controller
 {
@@ -36,13 +37,37 @@ class ConsultationBookingController extends Controller
     public function update(Request $request, ConsultationRequest $consultation)
     {
         $data = $request->validate([
-            'status' => 'required|string|in:pending,reviewed,contacted,scheduled,completed,cancelled',
-            'admin_notes' => 'nullable|string',
+            'status'         => 'nullable|string|in:pending,reviewed,contacted,scheduled,completed,cancelled',
+            'booking_status' => 'nullable|string|in:pending,confirmed,rescheduled,completed,cancelled',
+            'payment_status' => 'nullable|string|in:pending,completed',
+            'fee_amount'     => 'nullable|numeric|min:0',
+            'preferred_date' => 'nullable|date',
+            'preferred_time' => 'nullable|string|max:50',
+            'admin_notes'    => 'nullable|string',
         ]);
 
-        $consultation->update($data);
+        $consultation->update(array_filter($data, fn ($v) => $v !== null));
 
-        return back()->with('success', 'Consultation updated successfully.');
+        $mailSent = false;
+        if (($consultation->fee_amount ?? 0) > 0 && $consultation->payment_status === 'pending' && !empty($consultation->email)) {
+            $payUrl = route('dashboard.my-games');
+            $amount = number_format((float) $consultation->fee_amount, 2);
+            $name = $consultation->name ?: 'Client';
+
+            try {
+                Mail::send('emails.consultation-payment', compact('payUrl', 'amount', 'name'), function ($message) use ($consultation, $amount, $name) {
+                    $message->to($consultation->email, $name)
+                        ->subject('Consultation Fee Updated - Complete Your Payment (₹' . $amount . ')');
+                });
+                $mailSent = true;
+            } catch (\Throwable $e) {
+                // Keep booking update successful even if mail transport fails
+            }
+        }
+
+        return back()->with('success', $mailSent
+            ? 'Consultation updated and payment email sent to client.'
+            : 'Consultation updated successfully.');
     }
 
     public function messages(ConsultationRequest $consultation)

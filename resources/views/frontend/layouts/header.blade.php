@@ -1,5 +1,5 @@
 <div class="top">
-    <div class="wrap"><span><span class="in">India | </span>Global Consultancy (Remote &amp; In-Person)</span><a
+    <div class="wrap"><span>@if (session('geo.country') && session('geo.country_code') !== 'IN')<span class="in">{{ session('geo.country') }} | </span>@endif<span class="in">India | </span>Global Consultancy (Remote &amp; In-Person)</span><a
             href="{{ route('appoinment') }}">Book a Private Consultation</a></div>
 </div>
 <header id="site-header">

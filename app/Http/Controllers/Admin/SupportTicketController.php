@@ -33,7 +33,7 @@ class SupportTicketController extends Controller
             });
         }
 
-        $tickets = $query->paginate(15)->withQueryString();
+        $tickets = $query->get();
 
         $stats = [
             'total'       => SupportTicket::count(),

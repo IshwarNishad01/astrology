@@ -124,7 +124,7 @@
                                 <p class="dx-eyebrow">Welcome Back</p>
                                 <h1>Namaste, {{ explode(' ', trim(auth()->user()->name))[0] }}.</h1>
                                 <p>Track your consultations, download your reports and reach us from one place.</p>
-                                <a class="dx-btn" href="{{ $go('appoinment') }}">Book a Private Consultation &rarr;</a>
+                                <a class="dx-btn" href="{{ $go('appointment') }}">Book a Private Consultation &rarr;</a>
                             </div>
                             <div class="dx-soon">
                                 <p class="dx-eyebrow">Next Consultation</p>
@@ -153,7 +153,7 @@
                             <ul class="dx-steps">
                                 <li><span><b>&#10003;</b>Account created</span></li>
                                 <li><a href="{{ $go('dashboard.profile') }}"><b>2</b>Complete your profile</a></li>
-                                <li><a href="{{ $go('appoinment') }}"><b>3</b>Book a consultation</a></li>
+                                <li><a href="{{ $go('appointment') }}"><b>3</b>Book a consultation</a></li>
                             </ul>
                         </section>
                         @else

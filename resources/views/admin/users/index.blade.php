@@ -30,6 +30,26 @@
             </div>
         @endif
 
+        <div class="card mb-3">
+            <div class="card-body py-3">
+                <form method="GET" action="{{ route('admin.users.index') }}" class="d-flex flex-wrap gap-2 align-items-center">
+                    <select name="status" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                        <option value="">All Statuses</option>
+                        <option value="active" @selected(request('status') === 'active')>Active</option>
+                        <option value="blocked" @selected(request('status') === 'blocked')>Blocked</option>
+                    </select>
+                    <select name="verified" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                        <option value="">All Verification</option>
+                        <option value="1" @selected(request('verified') === '1')>Verified</option>
+                        <option value="0" @selected(request('verified') === '0')>Pending</option>
+                    </select>
+                    @if (request('status') || (request('verified') !== null && request('verified') !== ''))
+                        <a href="{{ route('admin.users.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                    @endif
+                </form>
+            </div>
+        </div>
+
         <div class="card">
 
             <div class="card-body">
@@ -61,7 +81,7 @@
 
                                     {{-- <td>{{ $loop->iteration }}</td> --}}
 
-                                    <td>{{ $users->firstItem() + $loop->index }}</td>
+                                    <td>{{ $loop->iteration }}</td>
 
                                     <td>
 
@@ -188,10 +208,6 @@
                         </tbody>
 
                     </table>
-
-                    <div class="mt-3">
-                        {{ $users->links() }}
-                    </div>
 
                 </div>
 

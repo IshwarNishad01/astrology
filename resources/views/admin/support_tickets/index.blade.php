@@ -95,38 +95,27 @@
 
                     {{-- Status Tabs --}}
                     <div class="btn-group" role="group">
-                        <a href="{{ route('admin.support-tickets.index', ['status' => 'all', 'search' => $search]) }}"
+                        <a href="{{ route('admin.support-tickets.index', ['status' => 'all']) }}"
                             class="btn btn-sm {{ $status == 'all' ? 'btn-primary' : 'btn-outline-secondary' }}">
                             All
                         </a>
-                        <a href="{{ route('admin.support-tickets.index', ['status' => 'open', 'search' => $search]) }}"
+                        <a href="{{ route('admin.support-tickets.index', ['status' => 'open']) }}"
                             class="btn btn-sm {{ $status == 'open' ? 'btn-warning' : 'btn-outline-secondary' }}">
                             Open
                         </a>
-                        <a href="{{ route('admin.support-tickets.index', ['status' => 'in_progress', 'search' => $search]) }}"
+                        <a href="{{ route('admin.support-tickets.index', ['status' => 'in_progress']) }}"
                             class="btn btn-sm {{ $status == 'in_progress' ? 'btn-info' : 'btn-outline-secondary' }}">
                             In Progress
                         </a>
-                        <a href="{{ route('admin.support-tickets.index', ['status' => 'resolved', 'search' => $search]) }}"
+                        <a href="{{ route('admin.support-tickets.index', ['status' => 'resolved']) }}"
                             class="btn btn-sm {{ $status == 'resolved' ? 'btn-success' : 'btn-outline-secondary' }}">
                             Resolved
                         </a>
-                        <a href="{{ route('admin.support-tickets.index', ['status' => 'closed', 'search' => $search]) }}"
+                        <a href="{{ route('admin.support-tickets.index', ['status' => 'closed']) }}"
                             class="btn btn-sm {{ $status == 'closed' ? 'btn-secondary' : 'btn-outline-secondary' }}">
                             Closed
                         </a>
                     </div>
-
-                    {{-- Search Form --}}
-                    <form method="GET" action="{{ route('admin.support-tickets.index') }}" class="d-flex gap-2">
-                        <input type="hidden" name="status" value="{{ $status }}">
-                        <input type="text" name="search" class="form-control form-control-sm"
-                            placeholder="Search ticket #, user..." value="{{ $search }}">
-                        <button type="submit" class="btn btn-sm btn-primary">Search</button>
-                        @if ($search)
-                            <a href="{{ route('admin.support-tickets.index', ['status' => $status]) }}" class="btn btn-sm btn-outline-secondary">Clear</a>
-                        @endif
-                    </form>
 
                 </div>
             </div>
@@ -134,9 +123,9 @@
 
         {{-- Tickets Table Card --}}
         <div class="card">
-            <div class="card-body p-0">
+            <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
+                    <table class="table table-bordered table-hover align-middle datatable mb-0">
                         <thead>
                             <tr>
                                 <th class="ps-3">Ticket #</th>
@@ -211,12 +200,6 @@
                     </table>
                 </div>
             </div>
-
-            @if ($tickets->hasPages())
-                <div class="card-footer py-3">
-                    {{ $tickets->links() }}
-                </div>
-            @endif
         </div>
 
     </div>

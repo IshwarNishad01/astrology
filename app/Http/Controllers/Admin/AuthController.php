@@ -44,24 +44,30 @@ class AuthController extends Controller
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
-            // 'g-recaptcha-response' => 'required',
+            'g-recaptcha-response' => 'required',
         ], [
-            // 'g-recaptcha-response.required' => 'Please verify that you are not a robot.',
+            'g-recaptcha-response.required' => 'Please verify that you are not a robot.',
         ]);
 
-        // $captchaResponse = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-        //     'secret' => config('services.recaptcha.secret_key'),
-        //     'response' => $request->input('g-recaptcha-response'),
-        //     'remoteip' => $request->ip(),
-        // ]);
+        $captchaVerified = false;
+        try {
+            $captchaResponse = Http::asForm()->timeout(10)->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => config('services.recaptcha.secret_key'),
+                'response' => $request->input('g-recaptcha-response'),
+                'remoteip' => $request->ip(),
+            ]);
+            $captchaVerified = $captchaResponse->successful() && (bool) $captchaResponse->json('success');
+        } catch (\Throwable $e) {
+            $captchaVerified = false;
+        }
 
-        // if (!$captchaResponse->json('success')) {
-        //     return back()
-        //         ->withInput($request->only('email'))
-        //         ->withErrors([
-        //             'g-recaptcha-response' => 'CAPTCHA verification failed. Please try again.',
-        //         ]);
-        // }
+        if (!$captchaVerified) {
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors([
+                    'g-recaptcha-response' => 'CAPTCHA verification failed. Please try again.',
+                ]);
+        }
 
         if (Auth::attempt([
             'email' => $credentials['email'],

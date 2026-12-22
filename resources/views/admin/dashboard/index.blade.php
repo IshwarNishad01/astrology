@@ -1,1029 +1,606 @@
 @extends('admin.layouts.app')
 
-<!-- ============================================================== -->
-<!-- Start Page Content here -->
-<!-- ============================================================== -->
+@section('title', 'Admin Dashboard')
+
 @php
     try {
         $appName = \App\Models\Setting::where('key', 'app_name')->value('value');
     } catch (\Throwable $e) {
-        $appName = config('app.name', 'Astrology');
+        $appName = config('app.name', 'Veda Vastu Design Studio');
     }
 @endphp
 
 @section('content')
-    <!-- Start Content-->
     <div class="container-fluid">
         <!-- Page Title & Header -->
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Astrology &amp; Vastu Dashboard</h4>
-                <p class="text-muted fs-13 mb-0">Overview of client consultations, horoscope requests, and booking activity.</p>
+                <h4 class="fs-18 fw-semibold m-0">Veda Vastu Admin Dashboard</h4>
+                <p class="text-muted fs-13 mb-0">Live overview of new bookings, Veda Score leads, inquiries, and Razorpay payments.</p>
             </div>
 
             <div class="text-end mt-2 mt-sm-0">
                 <ol class="breadcrumb m-0 py-0">
                     <li class="breadcrumb-item">
-                        <a href="{{ url('/') }}" class="text-primary">
-                            {{ $appName ?? config('app.name', 'Astrology') }}
+                        <a href="{{ url('/') }}" class="text-primary" target="_blank">
+                            {{ $appName ?: config('app.name', 'Veda Vastu Design Studio') }}
                         </a>
                     </li>
-                    <li class="breadcrumb-item"><a href="javascript: void(0);">Admin</a></li>
+                    <li class="breadcrumb-item"><a href="javascript:void(0);">Admin</a></li>
                     <li class="breadcrumb-item active">Dashboard</li>
                 </ol>
             </div>
         </div>
 
-        <!-- Astrological Quick Alert / Status Pill -->
-        <div class="alert alert-primary bg-primary-subtle border-primary-subtle text-primary d-flex align-items-center justify-content-between p-2 px-3 rounded-3 mb-3" role="alert">
-            <div class="d-flex align-items-center gap-2">
+        <!-- Live Pending Action Strip -->
+        <div class="alert alert-light border d-flex flex-wrap align-items-center justify-content-between gap-2 p-2 px-3 rounded-3 mb-3" role="alert">
+            <div class="d-flex flex-wrap align-items-center gap-2 fs-13">
                 <span class="badge bg-primary text-white rounded-pill px-2 py-1">
-                    <i class="mdi mdi-star-shooting me-1"></i>Astro Portal
+                    <i class="mdi mdi-bell-ring-outline me-1"></i>Action Queue
                 </span>
-                <span class="fs-13 fw-medium">
-                    Today's Planetary Focus: <strong>Jupiter (Guru) in Kendra</strong> | Auspicious Vastu &amp; Kundli Consultation Hours Active
-                </span>
+                <a href="{{ route('admin.consultations.index') }}" class="badge bg-warning-subtle text-warning text-decoration-none px-2 py-1">
+                    Pending Bookings: <strong>{{ $pendingConsultationsCount }}</strong>
+                </a>
+                <a href="{{ route('admin.consultations.index', ['unread_chat' => 1]) }}" class="badge bg-primary-subtle text-primary text-decoration-none px-2 py-1">
+                    Unread Chat Msgs: <strong>{{ $unreadChatMessagesCount }}</strong>
+                </a>
+                <a href="{{ route('admin.veda-scores.index') }}" class="badge bg-info-subtle text-info text-decoration-none px-2 py-1">
+                    New Veda Scores: <strong>{{ $unreadVedaScoresCount }}</strong>
+                </a>
+                <a href="{{ route('admin.contacts.index') }}" class="badge bg-danger-subtle text-danger text-decoration-none px-2 py-1">
+                    Unread Contacts: <strong>{{ $unreadContactsCount }}</strong>
+                </a>
+                <a href="{{ route('admin.support-tickets.index') }}" class="badge bg-secondary-subtle text-secondary text-decoration-none px-2 py-1">
+                    Open Tickets: <strong>{{ $openTicketsCount }}</strong>
+                </a>
+                <a href="{{ route('admin.reviews.index') }}" class="badge bg-success-subtle text-success text-decoration-none px-2 py-1">
+                    Pending Reviews: <strong>{{ $pendingReviewsCount }}</strong>
+                </a>
             </div>
-            <div class="d-none d-md-flex align-items-center gap-3 fs-13">
-                <span><i class="mdi mdi-calendar-check text-primary me-1"></i>{{ date('d M Y') }}</span>
-                <span class="badge bg-success-subtle text-success">All Services Live</span>
+            <div class="d-none d-md-flex align-items-center gap-2 fs-13 text-muted">
+                <i class="mdi mdi-calendar-today text-primary"></i>{{ now()->format('d M Y') }}
             </div>
         </div>
 
-        <!-- Start Main Widgets (5 Metric Cards) -->
+        <!-- Top 5 KPI Metric Cards -->
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-5 g-3">
-            <!-- Widget 1: Total Clients -->
+            <!-- 1: Clients -->
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="widget-first">
-                            <div class="d-flex align-items-center mb-2">
-                                <p class="mb-0 text-dark fs-16 fw-medium">Total Clients</p>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h3 class="mb-0 fs-24 text-dark me-4">1,280</h3>
-                                <div id="total_sales" class="apex-charts"></div>
-                            </div>
-
-                            <div class="d-flex align-items-center">
-                                <span class="text-success fs-14 me-2">14.8%<i class="mdi mdi-menu-up fs-16 ms-1"></i></span>
-                                <p class="text-muted fs-13 mb-0">Since last month</p>
-                            </div>
+                        <p class="mb-2 text-muted fs-14 fw-medium">Total Clients</p>
+                        <h3 class="mb-2 fs-24 text-dark fw-bold">{{ number_format($totalClients) }}</h3>
+                        <div class="d-flex align-items-center justify-content-between fs-13">
+                            <span class="text-success fw-medium">+{{ $newClientsThisMonth }} this month</span>
+                            <a href="{{ route('admin.users.index') }}" class="text-primary">View &rarr;</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Widget 2: Total Consultations -->
+            <!-- 2: Consultations -->
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="widget-first">
-                            <div class="d-flex align-items-center mb-2">
-                                <p class="mb-0 text-dark fs-16 fw-medium">Consultations</p>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h3 class="mb-0 fs-24 text-dark me-4">642</h3>
-                                <div id="total_orders" class="apex-charts"></div>
-                            </div>
-
-                            <div class="d-flex align-items-center">
-                                <span class="text-success fs-14 me-2">9.3%<i class="mdi mdi-menu-up fs-16 ms-1"></i></span>
-                                <p class="text-muted fs-13 mb-0">Completed sessions</p>
-                            </div>
+                        <p class="mb-2 text-muted fs-14 fw-medium">Consultations</p>
+                        <h3 class="mb-2 fs-24 text-dark fw-bold">{{ number_format($totalConsultations) }}</h3>
+                        <div class="d-flex align-items-center justify-content-between fs-13">
+                            <span class="text-warning fw-medium">{{ $pendingConsultationsCount }} pending &bull; {{ $completedConsultationsCount }} done</span>
+                            <a href="{{ route('admin.consultations.index') }}" class="text-primary">View &rarr;</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Widget 3: Kundli & Reports Generated -->
+            <!-- 3: Veda Score Leads -->
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="widget-first">
-                            <div class="d-flex align-items-center mb-2">
-                                <p class="mb-0 text-dark fs-16 fw-medium">Kundli &amp; Reports</p>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h3 class="mb-0 fs-24 text-dark me-4">1,895</h3>
-                                <div id="new_customers" class="apex-charts"></div>
-                            </div>
-
-                            <div class="d-flex align-items-center">
-                                <span class="text-success fs-14 me-2">22.4%<i class="mdi mdi-menu-up fs-16 ms-1"></i></span>
-                                <p class="text-muted fs-13 mb-0">Horoscopes delivered</p>
-                            </div>
+                        <p class="mb-2 text-muted fs-14 fw-medium">Veda Score Leads</p>
+                        <h3 class="mb-2 fs-24 text-dark fw-bold">{{ number_format($totalVedaScores) }}</h3>
+                        <div class="d-flex align-items-center justify-content-between fs-13">
+                            <span class="text-info fw-medium">{{ $todayVedaScoresCount }} today ({{ $unreadVedaScoresCount }} unread)</span>
+                            <a href="{{ route('admin.veda-scores.index') }}" class="text-primary">View &rarr;</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Widget 4: Upcoming Appointments -->
+            <!-- 4: Contact Inquiries & Support -->
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="widget-first">
-                            <div class="d-flex align-items-center mb-2">
-                                <p class="mb-0 text-dark fs-16 fw-medium">Upcoming Slots</p>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h3 class="mb-0 fs-24 text-dark me-4">28</h3>
-                                <div id="total_income" class="apex-charts"></div>
-                            </div>
-
-                            <div class="d-flex align-items-center">
-                                <span class="text-warning fs-14 me-2">6 Today<i class="mdi mdi-clock-outline fs-14 ms-1"></i></span>
-                                <p class="text-muted fs-13 mb-0">Scheduled bookings</p>
-                            </div>
+                        <p class="mb-2 text-muted fs-14 fw-medium">Contact Inquiries</p>
+                        <h3 class="mb-2 fs-24 text-dark fw-bold">{{ number_format($totalContacts) }}</h3>
+                        <div class="d-flex align-items-center justify-content-between fs-13">
+                            <span class="text-danger fw-medium">{{ $unreadContactsCount }} unread &bull; {{ $openTicketsCount }} tickets</span>
+                            <a href="{{ route('admin.contacts.index') }}" class="text-primary">View &rarr;</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Widget 5: Consultation Revenue -->
+            <!-- 5: Collected Revenue -->
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="widget-first">
-                            <div class="d-flex align-items-center mb-2">
-                                <p class="mb-0 text-dark fs-16 fw-medium">Total Revenue</p>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h3 class="mb-0 fs-24 text-dark me-4">₹3,48,500</h3>
-                                <div id="total_returns" class="apex-charts"></div>
-                            </div>
-
-                            <div class="d-flex align-items-center">
-                                <span class="text-success fs-14 me-2">18.5%<i class="mdi mdi-menu-up fs-16 ms-1"></i></span>
-                                <p class="text-muted fs-13 mb-0">Since last month</p>
-                            </div>
+                        <p class="mb-2 text-muted fs-14 fw-medium">Collected Revenue</p>
+                        <h3 class="mb-1 fs-22 text-success fw-bold">₹{{ number_format($completedInrRevenue, 2) }}</h3>
+                        <div class="d-flex align-items-center justify-content-between fs-13">
+                            <span class="text-muted">
+                                @if($completedUsdRevenue > 0)
+                                    +${{ number_format($completedUsdRevenue, 2) }} USD
+                                @else
+                                    ₹{{ number_format($pendingFeesInr, 0) }} pending
+                                @endif
+                            </span>
+                            <a href="{{ route('admin.transcations') }}" class="text-primary">Txns &rarr;</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- End Main Widgets -->
 
-        <!-- Start Charts Row -->
-        <div class="row mt-3">
-            <!-- Popular Astrology Services (Donut Chart) -->
+        <!-- Middle 3 Columns: New Bookings, New Veda Score Leads, New Contact Inquiries -->
+        <div class="row mt-3 g-3">
+            <!-- New Consultation Bookings (Latest 5) -->
+            <div class="col-md-6 col-xl-4">
+                <div class="card overflow-hidden h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="card-title text-dark mb-0">New Bookings</h5>
+                        <a href="{{ route('admin.consultations.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            @forelse($latestBookings as $booking)
+                                @php
+                                    $statusBadge = match($booking->booking_status) {
+                                        'confirmed' => 'bg-success-subtle text-success',
+                                        'completed' => 'bg-info-subtle text-info',
+                                        'cancelled' => 'bg-danger-subtle text-danger',
+                                        'rescheduled' => 'bg-primary-subtle text-primary',
+                                        default => 'bg-warning-subtle text-warning',
+                                    };
+                                @endphp
+                                <li class="list-group-item p-3">
+                                    <div class="d-flex justify-content-between align-items-start gap-2">
+                                        <div style="min-width: 0;">
+                                            <h6 class="mb-0 fs-14 fw-semibold text-truncate">
+                                                <a href="{{ route('admin.consultations.show', $booking->id) }}" class="text-dark">
+                                                    {{ $booking->name }}
+                                                </a>
+                                            </h6>
+                                            <small class="text-muted d-block text-truncate">{{ $booking->service }}</small>
+                                            <small class="text-muted">
+                                                <i class="mdi mdi-calendar-clock me-1"></i>{{ $booking->preferred_date }} {{ $booking->preferred_time }}
+                                            </small>
+                                        </div>
+                                        <div class="text-end flex-shrink-0">
+                                            <span class="badge {{ $statusBadge }}">{{ ucfirst($booking->booking_status ?? 'pending') }}</span>
+                                            <div class="mt-1">
+                                                <a href="{{ route('admin.consultations.show', $booking->id) }}" class="fs-12 text-primary">Manage &rarr;</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            @empty
+                                <li class="list-group-item p-4 text-center text-muted">No consultation bookings yet.</li>
+                            @endforelse
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Veda Score Leads (Latest 5) -->
+            <div class="col-md-6 col-xl-4">
+                <div class="card overflow-hidden h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="card-title text-dark mb-0">New Veda Score Leads</h5>
+                        <a href="{{ route('admin.veda-scores.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            @forelse($latestVedaScores as $lead)
+                                @php
+                                    $digits = preg_replace('/\D/', '', $lead->phone ?? '');
+                                    $waNum = strlen($digits) === 10 ? '91' . $digits : $digits;
+                                    $scoreBadge = $lead->total_score >= 80 ? 'bg-success' : ($lead->total_score >= 65 ? 'bg-info' : ($lead->total_score >= 50 ? 'bg-warning text-dark' : 'bg-danger'));
+                                @endphp
+                                <li class="list-group-item p-3">
+                                    <div class="d-flex justify-content-between align-items-start gap-2">
+                                        <div style="min-width: 0;">
+                                            <h6 class="mb-0 fs-14 fw-semibold">
+                                                {{ $lead->name ?: 'Anonymous' }}
+                                                @if(!$lead->is_read)
+                                                    <span class="badge bg-warning text-dark ms-1">New</span>
+                                                @endif
+                                            </h6>
+                                            <small class="text-muted d-block">{{ $lead->property_type ?: '-' }} @if($lead->city) &bull; {{ $lead->city }} @endif</small>
+                                            @if($lead->phone)
+                                                <small>
+                                                    @if($waNum)
+                                                        <a href="https://wa.me/{{ $waNum }}" target="_blank" rel="noopener" class="text-success">
+                                                            <i class="mdi mdi-whatsapp"></i> {{ $lead->phone }}
+                                                        </a>
+                                                    @else
+                                                        {{ $lead->phone }}
+                                                    @endif
+                                                </small>
+                                            @endif
+                                        </div>
+                                        <div class="text-end flex-shrink-0">
+                                            <span class="badge {{ $scoreBadge }}">{{ $lead->total_score }}/100</span>
+                                            <small class="text-muted d-block mt-1">{{ $lead->created_at->diffForHumans() }}</small>
+                                        </div>
+                                    </div>
+                                </li>
+                            @empty
+                                <li class="list-group-item p-4 text-center text-muted">No Veda Score checks yet.</li>
+                            @endforelse
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Contact Inquiries (Latest 5) -->
             <div class="col-md-12 col-xl-4">
                 <div class="card overflow-hidden h-100">
                     <div class="card-header d-flex align-items-center justify-content-between">
-                        <h5 class="card-title text-dark mb-0">Popular Astro Services</h5>
-                        <span class="badge bg-primary-subtle text-primary">All Time</span>
+                        <h5 class="card-title text-dark mb-0">New Contact Inquiries</h5>
+                        <a href="{{ route('admin.contacts.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
                     </div>
-
-                    <div class="card-body">
-                        <div id="categories_chart" class="apex-charts"></div>
-
-                        <div class="device-view text-center">
-                            <p class="text-uppercase mb-1 fw-medium text-muted">Total Consultations</p>
-                            <h3 class="mb-0 text-dark fw-semibold">1,240</h3>
-                        </div>
-
-                        <div class="row mt-4">
-                            <div class="col">
-                                <div class="d-flex justify-content-between align-items-center p-1 border-bottom">
-                                    <div>
-                                        <i class="mdi mdi-circle fs-12 align-middle me-1 text-primary"></i>
-                                        <span class="align-middle fw-semibold">Vedic Astrology &amp; Horoscope</span>
-                                    </div>
-                                    <span class="fw-medium text-muted">480 sessions (39%)</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center p-1 border-bottom">
-                                    <div>
-                                        <i class="mdi mdi-circle fs-12 align-middle me-1 text-success"></i>
-                                        <span class="align-middle fw-semibold">Vastu Shastra &amp; Energy Audit</span>
-                                    </div>
-                                    <span class="fw-medium text-muted">350 sessions (28%)</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center p-1 border-bottom">
-                                    <div>
-                                        <i class="mdi mdi-circle fs-12 align-middle me-1" style="color: #963b68;"></i>
-                                        <span class="align-middle fw-semibold">Kundli Milan (Matchmaking)</span>
-                                    </div>
-                                    <span class="fw-medium text-muted">260 sessions (21%)</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center p-1">
-                                    <div>
-                                        <i class="mdi mdi-circle fs-12 align-middle me-1 text-info"></i>
-                                        <span class="align-middle fw-semibold">Gemstone &amp; Numerology</span>
-                                    </div>
-                                    <span class="fw-medium text-muted">150 sessions (12%)</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- Consultation Bookings Trend (Area Chart) -->
-            <div class="col-md-12 col-xl-8">
-                <div class="card h-100">
-                    <div class="card-header d-flex align-items-center justify-content-between">
-                        <h5 class="card-title text-dark mb-0">Consultation Bookings Trend</h5>
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-success-subtle text-success">
-                                <i class="mdi mdi-arrow-up me-1"></i>Yearly Growth +28%
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="card-body">
-                        <div id="sales-overtime" class="apex-charts"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Charts Row -->
-
-        <!-- Start Middle 3 Column Section -->
-        <div class="row mt-3">
-
-            <!-- Upcoming Appointments (Replaces Withdrawals) -->
-            <div class="col-md-12 col-xxl-4 col-xl-12">
-                <div class="card overflow-hidden h-100">
-                    <div class="card-header d-flex align-items-center justify-content-between">
-                        <h5 class="card-title text-dark mb-0">Upcoming Consultations</h5>
-                        <a href="{{ route('admin.bookings.index') }}" class="btn btn-sm bg-primary-subtle border fw-medium text-primary">
-                            View All
-                        </a>
-                    </div>
-
                     <div class="card-body p-0">
-                        <ul class="list-group list-group-flush list-group-no-gutters">
-                            <!-- Consultation Item 1 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="avatar-sm bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center">
-                                            <i class="mdi mdi-video-outline fs-18"></i>
+                        <ul class="list-group list-group-flush">
+                            @forelse($latestContacts as $contact)
+                                <li class="list-group-item p-3">
+                                    <div class="d-flex justify-content-between align-items-start gap-2">
+                                        <div style="min-width: 0;">
+                                            <h6 class="mb-0 fs-14 fw-semibold">
+                                                <a href="{{ route('admin.contacts.show', $contact->id) }}" class="text-dark">
+                                                    {{ $contact->name }}
+                                                </a>
+                                                @if(!$contact->is_read)
+                                                    <span class="badge bg-warning text-dark ms-1">Unread</span>
+                                                @endif
+                                            </h6>
+                                            <small class="text-muted d-block text-truncate">{{ $contact->service ?: $contact->subject ?: 'Enquiry' }}</small>
+                                            <small class="text-muted">{{ $contact->email }}</small>
                                         </div>
-                                        <div>
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Vikram Singhania</h6>
-                                            <span class="fs-13 text-muted">Residential Vastu Energy Audit</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <div class="fw-semibold text-dark fs-14">₹5,500</div>
-                                        <span class="badge bg-success-subtle text-success">Confirmed</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-light">
-                                    <small class="text-muted"><i class="mdi mdi-clock-outline me-1"></i>Today, 04:30 PM (60 min)</small>
-                                    <small class="text-primary fw-medium">Video Call</small>
-                                </div>
-                            </li>
-
-                            <!-- Consultation Item 2 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="avatar-sm bg-warning-subtle text-warning rounded-circle d-flex align-items-center justify-content-center">
-                                            <i class="mdi mdi-phone-outline fs-18"></i>
-                                        </div>
-                                        <div>
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Pooja Sharma</h6>
-                                            <span class="fs-13 text-muted">Janam Kundli &amp; Dasha Analysis</span>
+                                        <div class="text-end flex-shrink-0">
+                                            <small class="text-muted d-block">{{ $contact->created_at->format('d M') }}</small>
+                                            <a href="{{ route('admin.contacts.show', $contact->id) }}" class="fs-12 text-primary">Open &rarr;</a>
                                         </div>
                                     </div>
-                                    <div class="text-end">
-                                        <div class="fw-semibold text-dark fs-14">₹1,800</div>
-                                        <span class="badge bg-warning-subtle text-warning">Pending</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-light">
-                                    <small class="text-muted"><i class="mdi mdi-clock-outline me-1"></i>Today, 06:00 PM (45 min)</small>
-                                    <small class="text-warning fw-medium">Audio Call</small>
-                                </div>
-                            </li>
-
-                            <!-- Consultation Item 3 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="avatar-sm bg-info-subtle text-info rounded-circle d-flex align-items-center justify-content-center">
-                                            <i class="mdi mdi-file-document-outline fs-18"></i>
-                                        </div>
-                                        <div>
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Amit &amp; Sneha Verma</h6>
-                                            <span class="fs-13 text-muted">Kundli Milan &amp; Gun Matchmaking</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <div class="fw-semibold text-dark fs-14">₹2,400</div>
-                                        <span class="badge bg-info-subtle text-info">In Progress</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-light">
-                                    <small class="text-muted"><i class="mdi mdi-clock-outline me-1"></i>Tomorrow, 11:30 AM</small>
-                                    <small class="text-info fw-medium">PDF + Call</small>
-                                </div>
-                            </li>
-
-                            <!-- Consultation Item 4 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="avatar-sm bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center">
-                                            <i class="mdi mdi-home-map-marker fs-18"></i>
-                                        </div>
-                                        <div>
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Rajesh Khandelwal</h6>
-                                            <span class="fs-13 text-muted">Commercial Vastu Energy Audit</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <div class="fw-semibold text-dark fs-14">₹12,000</div>
-                                        <span class="badge bg-success-subtle text-success">Confirmed</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-light">
-                                    <small class="text-muted"><i class="mdi mdi-clock-outline me-1"></i>Tomorrow, 03:00 PM</small>
-                                    <small class="text-success fw-medium">On-Site Visit</small>
-                                </div>
-                            </li>
-
-                            <!-- Consultation Item 5 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="avatar-sm bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center">
-                                            <i class="mdi mdi-video-outline fs-18"></i>
-                                        </div>
-                                        <div>
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Dr. Sunita Deshmukh</h6>
-                                            <span class="fs-13 text-muted">Career &amp; Financial Astrology</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <div class="fw-semibold text-dark fs-14">₹1,500</div>
-                                        <span class="badge bg-success-subtle text-success">Confirmed</span>
-                                    </div>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top border-light">
-                                    <small class="text-muted"><i class="mdi mdi-clock-outline me-1"></i>14 Nov, 05:15 PM (30 min)</small>
-                                    <small class="text-primary fw-medium">Video Call</small>
-                                </div>
-                            </li>
+                                </li>
+                            @empty
+                                <li class="list-group-item p-4 text-center text-muted">No contact inquiries yet.</li>
+                            @endforelse
                         </ul>
                     </div>
                 </div>
             </div>
-
-            <!-- Recent Clients (Seekers) -->
-            <div class="col-md-6 col-xxl-4 col-xl-6">
-                <div class="card overflow-hidden h-100">
-                    <div class="card-header d-flex align-items-center justify-content-between">
-                        <h5 class="card-title text-dark mb-0">Recent Clients</h5>
-                        <a href="{{ route('admin.users.index') }}" class="btn btn-sm bg-primary-subtle border fw-medium text-primary">
-                            View All
-                        </a>
-                    </div>
-
-                    <div class="card-body p-0">
-                        <ul class="list-group list-group-flush list-group-no-gutters">
-                            <!-- Client 1 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-sm bg-primary-subtle rounded-circle d-flex align-items-center justify-content-center">
-                                            <span class="fw-semibold text-primary">A</span>
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width: 0;">
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Ananya Patel</h6>
-                                            <span class="fs-13 text-muted d-block text-truncate" style="max-width: 170px;">
-                                                ananya.patel@gmail.com
-                                            </span>
-                                            <small class="badge bg-light text-dark border px-1">Leo ♌ (Singh)</small>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <span class="badge bg-success">Active</span>
-                                        <small class="text-muted d-block mt-1">12 Nov 2026</small>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <!-- Client 2 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-sm bg-success-subtle rounded-circle d-flex align-items-center justify-content-center">
-                                            <span class="fw-semibold text-success">K</span>
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width: 0;">
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Kavita Joshi</h6>
-                                            <span class="fs-13 text-muted d-block text-truncate" style="max-width: 170px;">
-                                                kavita.j@outlook.com
-                                            </span>
-                                            <small class="badge bg-light text-dark border px-1">Scorpio ♏ (Vrishchik)</small>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <span class="badge bg-success">Active</span>
-                                        <small class="text-muted d-block mt-1">11 Nov 2026</small>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <!-- Client 3 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-sm bg-info-subtle rounded-circle d-flex align-items-center justify-content-center">
-                                            <span class="fw-semibold text-info">R</span>
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width: 0;">
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Rahul Mehra</h6>
-                                            <span class="fs-13 text-muted d-block text-truncate" style="max-width: 170px;">
-                                                rahul.mehra@gmail.com
-                                            </span>
-                                            <small class="badge bg-light text-dark border px-1">Aries ♈ (Mesh)</small>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <span class="badge bg-success">Active</span>
-                                        <small class="text-muted d-block mt-1">10 Nov 2026</small>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <!-- Client 4 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-sm bg-warning-subtle rounded-circle d-flex align-items-center justify-content-center">
-                                            <span class="fw-semibold text-warning">M</span>
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width: 0;">
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Meera Nair</h6>
-                                            <span class="fs-13 text-muted d-block text-truncate" style="max-width: 170px;">
-                                                meera.nair@yahoo.com
-                                            </span>
-                                            <small class="badge bg-light text-dark border px-1">Taurus ♉ (Vrishabha)</small>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <span class="badge bg-success">Active</span>
-                                        <small class="text-muted d-block mt-1">09 Nov 2026</small>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <!-- Client 5 -->
-                            <li class="list-group-item p-3">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="avatar-sm bg-secondary-subtle rounded-circle d-flex align-items-center justify-content-center">
-                                            <span class="fw-semibold text-secondary">D</span>
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width: 0;">
-                                            <h6 class="mb-0 text-dark fs-14 fw-semibold">Devendra Rathore</h6>
-                                            <span class="fs-13 text-muted d-block text-truncate" style="max-width: 170px;">
-                                                dev.rathore@gmail.com
-                                            </span>
-                                            <small class="badge bg-light text-dark border px-1">Sagittarius ♐ (Dhanu)</small>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <span class="badge bg-success">Active</span>
-                                        <small class="text-muted d-block mt-1">08 Nov 2026</small>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Consultation Performance & Revenue Stats -->
-            <div class="col-md-6 col-xxl-4 col-xl-6">
-                <div class="card overflow-hidden h-100">
-                    <div class="card-header d-flex align-items-center justify-content-between">
-                        <h5 class="card-title text-dark mb-0">Consultation Performance</h5>
-
-                        <div class="dropdown">
-                            <button class="btn btn-sm bg-primary-subtle border dropdown-toggle fw-medium text-primary"
-                                type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Weekly Stats <i class="mdi mdi-chevron-down ms-1 fs-14"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="{{ route('admin.bookings.index') }}">All Bookings</a>
-                                <a class="dropdown-item" href="{{ route('admin.transcations') }}">Payment Records</a>
-                                <a class="dropdown-item" href="{{ route('admin.services.index') }}">Manage Services</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card-body mt-0">
-                        <div id="revenueCharts" class="apex-charts"></div>
-
-                        <div class="row border border-dashed border-1 rounded-2 mt-3">
-                            <div class="col col-xl-6">
-                                <div class="p-2 border-end border-inline-end-dashed text-center">
-                                    <h3 class="mb-0 fs-18 text-dark me-1">₹2,95,300</h3>
-                                    <div class="d-flex align-items-center justify-content-center mt-2">
-                                        <p class="mb-0 fs-13 text-muted me-1">Completed Fees</p>
-                                        <i class="ti ti-arrow-up text-success"></i>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col col-xl-6">
-                                <div class="p-2 text-center">
-                                    <h3 class="mb-0 fs-18 text-dark me-1">₹53,200</h3>
-                                    <div class="d-flex align-items-center justify-content-center mt-2">
-                                        <p class="mb-0 fs-13 text-muted me-1">Advance / In-Review</p>
-                                        <i class="ti ti-clock text-warning"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </div>
-        <!-- End Middle 3 Column Section -->
 
-        <!-- Start Bottom Row: Recent Consultations & Booking Records Table -->
-        <div class="row mt-3">
-            <div class="col-xl-12">
-                <div class="card overflow-hidden">
+        <!-- New Client Chat Messages (Table) + New Clients Row -->
+        <div class="row mt-3 g-3">
+            <div class="col-xl-8">
+                <div class="card overflow-hidden h-100">
                     <div class="card-header d-flex align-items-center justify-content-between">
-                        <div>
-                            <h5 class="card-title text-dark mb-1">Recent Astrology Consultations &amp; Booking Records</h5>
-                            <p class="text-muted fs-13 mb-0">Latest booked astrology sessions, Vastu audits, and horoscope requests.</p>
-                        </div>
-                        <a href="{{ route('admin.bookings.index') }}" class="btn btn-sm btn-primary">
-                            <i class="mdi mdi-clipboard-text-outline me-1"></i>View All Bookings
-                        </a>
+                        <h5 class="card-title text-dark mb-0">
+                            New Client Chat Messages
+                            @if($unreadChatMessagesCount > 0)
+                                <span class="badge bg-danger ms-1">{{ $unreadChatMessagesCount }} Unread</span>
+                            @endif
+                        </h5>
+                        <a href="{{ route('admin.consultations.index', ['unread_chat' => 1]) }}" class="btn btn-sm btn-outline-primary">All Chats</a>
                     </div>
-
                     <div class="card-body p-0">
-                        <div class="table-responsive table-centered mt-0">
-                            <table class="table table-centered table-nowrap table-hover table-stock mb-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
                                 <thead class="table-light">
                                     <tr>
-                                        <th scope="col" class="ps-3">Client Details</th>
-                                        <th scope="col">Service / Category</th>
-                                        <th scope="col">Mode of Consultation</th>
-                                        <th scope="col">Appointment Slot</th>
-                                        <th scope="col">Amount</th>
-                                        <th scope="col">Status</th>
-                                        <th scope="col" class="text-end pe-3">Action</th>
+                                        <th class="ps-3">Client</th>
+                                        <th>Service</th>
+                                        <th>Message</th>
+                                        <th>Time</th>
+                                        <th class="text-end pe-3">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <!-- Record 1 -->
-                                    <tr>
-                                        <td class="ps-3">
-                                            <div class="d-flex align-items-center">
-                                                <div class="avatar-sm bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center me-2">
-                                                    <span class="fw-semibold">AM</span>
-                                                </div>
-                                                <div>
-                                                    <h5 class="text-dark fw-semibold fs-14 mb-0">Aryan Malhotra</h5>
-                                                    <p class="text-muted fw-normal fs-13 mb-0">aryan.malhotra@gmail.com</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <h5 class="text-dark fw-medium fs-14 mb-0">Comprehensive Vedic Horoscope &amp; Dasha</h5>
-                                                <span class="badge bg-primary-subtle text-primary fs-11">Vedic Astrology</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-light text-dark border">
-                                                <i class="mdi mdi-video-outline me-1 text-primary"></i>Video Call (45m)
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <span class="text-dark fw-medium fs-14 mb-0 d-block">14 Nov 2026</span>
-                                                <small class="text-muted">04:00 PM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="text-dark fw-semibold fs-14">₹2,499</span>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill">
-                                                Confirmed
-                                            </span>
-                                        </td>
-                                        <td class="text-end pe-3">
-                                            <button type="button" class="btn btn-sm btn-outline-primary">
-                                                <i class="mdi mdi-eye-outline me-1"></i>Details
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <!-- Record 2 -->
-                                    <tr>
-                                        <td class="ps-3">
-                                            <div class="d-flex align-items-center">
-                                                <div class="avatar-sm bg-info-subtle text-info rounded-circle d-flex align-items-center justify-content-center me-2">
-                                                    <span class="fw-semibold">PS</span>
-                                                </div>
-                                                <div>
-                                                    <h5 class="text-dark fw-semibold fs-14 mb-0">Priyanka Sengupta</h5>
-                                                    <p class="text-muted fw-normal fs-13 mb-0">priyanka.s@gmail.com</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <h5 class="text-dark fw-medium fs-14 mb-0">Kundli Milan &amp; Gun Milan (Matchmaking)</h5>
-                                                <span class="badge bg-warning-subtle text-warning fs-11">Matchmaking</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-light text-dark border">
-                                                <i class="mdi mdi-file-document-outline me-1 text-info"></i>Detailed PDF + Call
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <span class="text-dark fw-medium fs-14 mb-0 d-block">14 Nov 2026</span>
-                                                <small class="text-muted">06:15 PM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="text-dark fw-semibold fs-14">₹1,800</span>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-info-subtle text-info px-3 py-1 rounded-pill">
-                                                Completed
-                                            </span>
-                                        </td>
-                                        <td class="text-end pe-3">
-                                            <button type="button" class="btn btn-sm btn-outline-primary">
-                                                <i class="mdi mdi-eye-outline me-1"></i>Details
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <!-- Record 3 -->
-                                    <tr>
-                                        <td class="ps-3">
-                                            <div class="d-flex align-items-center">
-                                                <div class="avatar-sm bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center me-2">
-                                                    <span class="fw-semibold">HS</span>
-                                                </div>
-                                                <div>
-                                                    <h5 class="text-dark fw-semibold fs-14 mb-0">Harshvardhan Singhal</h5>
-                                                    <p class="text-muted fw-normal fs-13 mb-0">h.singhal@yahoo.com</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <h5 class="text-dark fw-medium fs-14 mb-0">Commercial Office Vastu Energy Correction</h5>
-                                                <span class="badge bg-success-subtle text-success fs-11">Vastu Shastra</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-light text-dark border">
-                                                <i class="mdi mdi-home-map-marker me-1 text-success"></i>On-Site Visit
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <span class="text-dark fw-medium fs-14 mb-0 d-block">15 Nov 2026</span>
-                                                <small class="text-muted">11:30 AM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="text-dark fw-semibold fs-14">₹11,000</span>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill">
-                                                Confirmed
-                                            </span>
-                                        </td>
-                                        <td class="text-end pe-3">
-                                            <button type="button" class="btn btn-sm btn-outline-primary">
-                                                <i class="mdi mdi-eye-outline me-1"></i>Details
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <!-- Record 4 -->
-                                    <tr>
-                                        <td class="ps-3">
-                                            <div class="d-flex align-items-center">
-                                                <div class="avatar-sm bg-warning-subtle text-warning rounded-circle d-flex align-items-center justify-content-center me-2">
-                                                    <span class="fw-semibold">SD</span>
-                                                </div>
-                                                <div>
-                                                    <h5 class="text-dark fw-semibold fs-14 mb-0">Dr. Sunita Deshmukh</h5>
-                                                    <p class="text-muted fw-normal fs-13 mb-0">sunita.doc@gmail.com</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <h5 class="text-dark fw-medium fs-14 mb-0">Career Transition &amp; Planetary Timing (Mahadasha)</h5>
-                                                <span class="badge bg-primary-subtle text-primary fs-11">Career Astrology</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-light text-dark border">
-                                                <i class="mdi mdi-phone-outline me-1 text-warning"></i>Audio Call (30m)
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <span class="text-dark fw-medium fs-14 mb-0 d-block">15 Nov 2026</span>
-                                                <small class="text-muted">02:00 PM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="text-dark fw-semibold fs-14">₹1,500</span>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-warning-subtle text-warning px-3 py-1 rounded-pill">
-                                                Pending
-                                            </span>
-                                        </td>
-                                        <td class="text-end pe-3">
-                                            <button type="button" class="btn btn-sm btn-outline-primary">
-                                                <i class="mdi mdi-eye-outline me-1"></i>Details
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <!-- Record 5 -->
-                                    <tr>
-                                        <td class="ps-3">
-                                            <div class="d-flex align-items-center">
-                                                <div class="avatar-sm bg-secondary-subtle text-secondary rounded-circle d-flex align-items-center justify-content-center me-2">
-                                                    <span class="fw-semibold">RK</span>
-                                                </div>
-                                                <div>
-                                                    <h5 class="text-dark fw-semibold fs-14 mb-0">Rohan &amp; Neha Kapoor</h5>
-                                                    <p class="text-muted fw-normal fs-13 mb-0">rohan.kapoor@outlook.com</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <h5 class="text-dark fw-medium fs-14 mb-0">New Villa Vastu Planning &amp; Interior Energy</h5>
-                                                <span class="badge bg-success-subtle text-success fs-11">Vastu Interior</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-light text-dark border">
-                                                <i class="mdi mdi-video-outline me-1 text-primary"></i>Video Consultation
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <span class="text-dark fw-medium fs-14 mb-0 d-block">16 Nov 2026</span>
-                                                <small class="text-muted">05:00 PM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="text-dark fw-semibold fs-14">₹6,500</span>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill">
-                                                Confirmed
-                                            </span>
-                                        </td>
-                                        <td class="text-end pe-3">
-                                            <button type="button" class="btn btn-sm btn-outline-primary">
-                                                <i class="mdi mdi-eye-outline me-1"></i>Details
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <!-- Record 6 -->
-                                    <tr>
-                                        <td class="ps-3">
-                                            <div class="d-flex align-items-center">
-                                                <div class="avatar-sm bg-danger-subtle text-danger rounded-circle d-flex align-items-center justify-content-center me-2">
-                                                    <span class="fw-semibold">AV</span>
-                                                </div>
-                                                <div>
-                                                    <h5 class="text-dark fw-semibold fs-14 mb-0">Aditya Vardhan</h5>
-                                                    <p class="text-muted fw-normal fs-13 mb-0">aditya.v@gmail.com</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <h5 class="text-dark fw-medium fs-14 mb-0">Birth Chart Gemstone &amp; Rudraksha Remedy</h5>
-                                                <span class="badge bg-danger-subtle text-danger fs-11">Remedial Astro</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-light text-dark border">
-                                                <i class="mdi mdi-certificate-outline me-1 text-danger"></i>Certified Report
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <span class="text-dark fw-medium fs-14 mb-0 d-block">16 Nov 2026</span>
-                                                <small class="text-muted">07:30 PM</small>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="text-dark fw-semibold fs-14">₹999</span>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-info-subtle text-info px-3 py-1 rounded-pill">
-                                                Completed
-                                            </span>
-                                        </td>
-                                        <td class="text-end pe-3">
-                                            <button type="button" class="btn btn-sm btn-outline-primary">
-                                                <i class="mdi mdi-eye-outline me-1"></i>Details
-                                            </button>
-                                        </td>
-                                    </tr>
+                                    @forelse($latestChatThreads as $thread)
+                                        @php
+                                            $chatMsg = $thread->latestClientMessage;
+                                        @endphp
+                                        <tr>
+                                            <td class="ps-3">
+                                                <strong>{{ $thread->name }}</strong>
+                                                @if(($thread->unread_client_messages_count ?? 0) > 0)
+                                                    <span class="badge bg-danger ms-1">{{ $thread->unread_client_messages_count }} New</span>
+                                                @endif
+                                            </td>
+                                            <td>{{ $thread->service ?? '-' }}</td>
+                                            <td>
+                                                <span class="d-inline-block text-truncate" style="max-width: 260px;">
+                                                    @if($chatMsg?->message)
+                                                        {{ $chatMsg->message }}
+                                                    @elseif($chatMsg?->attachment_name)
+                                                        <i class="mdi mdi-paperclip"></i> {{ $chatMsg->attachment_name }}
+                                                    @else
+                                                        <i class="mdi mdi-paperclip"></i> Attachment shared
+                                                    @endif
+                                                </span>
+                                            </td>
+                                            <td><small class="text-muted">{{ $chatMsg?->created_at?->diffForHumans() ?? '-' }}</small></td>
+                                            <td class="text-end pe-3">
+                                                <a href="{{ route('admin.consultations.show', $thread->id) }}" class="btn btn-sm btn-outline-primary">Reply</a>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">No client chat messages yet.</td>
+                                        </tr>
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div>
                     </div>
+                </div>
+            </div>
 
+            <div class="col-xl-4">
+                <div class="card overflow-hidden h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="card-title text-dark mb-0">New Clients</h5>
+                        <a href="{{ route('admin.users.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            @forelse($latestClients as $client)
+                                <li class="list-group-item p-3">
+                                    <div class="d-flex align-items-center justify-content-between gap-2">
+                                        <div class="d-flex align-items-center gap-2" style="min-width: 0;">
+                                            <div class="avatar-sm bg-primary-subtle rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                                                <span class="fw-semibold text-primary">{{ mb_strtoupper(mb_substr($client->name, 0, 1)) }}</span>
+                                            </div>
+                                            <div style="min-width: 0;">
+                                                <h6 class="mb-0 fs-14 fw-semibold text-truncate">{{ $client->name }}</h6>
+                                                <small class="text-muted d-block text-truncate">{{ $client->email }}</small>
+                                            </div>
+                                        </div>
+                                        <div class="text-end flex-shrink-0">
+                                            <span class="badge {{ $client->is_verified ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning' }}">
+                                                {{ $client->is_verified ? 'Verified' : 'Unverified' }}
+                                            </span>
+                                            <small class="text-muted d-block mt-1">{{ $client->created_at->format('d M') }}</small>
+                                        </div>
+                                    </div>
+                                </li>
+                            @empty
+                                <li class="list-group-item p-4 text-center text-muted">No registered clients yet.</li>
+                            @endforelse
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
-        <!-- End Bottom Row -->
 
+        <!-- Charts Row (Above Recent Consultations Table) -->
+        <div class="row mt-3 g-3">
+            <!-- Popular Services (Donut) -->
+            <div class="col-md-12 col-xl-4">
+                <div class="card overflow-hidden h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="card-title text-dark mb-0">Consultations by Service</h5>
+                        <span class="badge bg-primary-subtle text-primary">Live</span>
+                    </div>
+                    <div class="card-body">
+                        @if($serviceBreakdown->isNotEmpty())
+                            <div id="services_donut_chart" class="apex-charts"></div>
+                            <div class="mt-3">
+                                @foreach($serviceBreakdown as $row)
+                                    @php
+                                        $pct = $totalConsultations > 0 ? round(($row->total / $totalConsultations) * 100) : 0;
+                                    @endphp
+                                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom fs-13">
+                                        <span class="fw-medium text-dark text-truncate me-2">{{ $row->service_name }}</span>
+                                        <span class="text-muted text-nowrap">{{ $row->total }} ({{ $pct }}%)</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <div class="text-center text-muted py-5">No consultation bookings recorded yet.</div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            <!-- Last 6 Months Activity Trend -->
+            <div class="col-md-12 col-xl-8">
+                <div class="card h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="card-title text-dark mb-0">6-Month Activity Trend</h5>
+                        <span class="badge bg-success-subtle text-success">Bookings &bull; Veda Score &bull; Inquiries</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="activity_trend_chart" class="apex-charts"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Consultations (7 cols) + Recent Transactions (5 cols) -->
+        <div class="row mt-3 g-3">
+            <div class="col-xl-7">
+                <div class="card overflow-hidden h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="card-title text-dark mb-0">Recent Consultations &amp; Payment Status</h5>
+                        </div>
+                        <a href="{{ route('admin.consultations.index') }}" class="btn btn-sm btn-primary">
+                            View All Consultations
+                        </a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-3">Client</th>
+                                        <th>Service</th>
+                                        <th>Slot</th>
+                                        <th>Fee / Paid</th>
+                                        <th>Status</th>
+                                        <th class="text-center">New Chats</th>
+                                        <th class="text-end pe-3">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($recentConsultations as $item)
+                                        @php
+                                            $currSymbol = strtoupper((string) ($item->payment_currency ?: 'INR')) === 'USD' ? '$' : '₹';
+                                            $feeDisplay = $item->paid_amount ?? $item->fee_amount;
+                                        @endphp
+                                        <tr>
+                                            <td class="ps-3">
+                                                <strong>{{ $item->name }}</strong>
+                                                <small class="text-muted d-block">{{ $item->email }}</small>
+                                            </td>
+                                            <td>{{ $item->service }}</td>
+                                            <td>
+                                                <span>{{ $item->preferred_date }}</span>
+                                                <small class="text-muted d-block">{{ $item->preferred_time }}</small>
+                                            </td>
+                                            <td>
+                                                @if(($feeDisplay ?? 0) > 0)
+                                                    <strong>{{ $currSymbol }}{{ number_format((float) $feeDisplay, 2) }}</strong>
+                                                    <span class="badge {{ $item->payment_status === 'completed' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning' }} d-block mt-1">
+                                                        {{ $item->payment_status === 'completed' ? 'Paid' : 'Pending' }}
+                                                    </span>
+                                                @else
+                                                    <span class="text-muted">Not set</span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-light text-dark border">{{ ucfirst($item->booking_status ?? 'pending') }}</span>
+                                            </td>
+                                            <td class="text-center">
+                                                @if(($item->unread_client_messages_count ?? 0) > 0)
+                                                    <span class="badge rounded-pill bg-danger">{{ $item->unread_client_messages_count }}</span>
+                                                @else
+                                                    <span class="text-muted">-</span>
+                                                @endif
+                                            </td>
+                                            <td class="text-end pe-3">
+                                                <a href="{{ route('admin.consultations.show', $item->id) }}" class="btn btn-sm btn-outline-primary">
+                                                    Manage
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted py-4">No consultation requests yet.</td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-5">
+                <div class="card overflow-hidden h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="card-title text-dark mb-0">Recent Transactions</h5>
+                        <a href="{{ route('admin.transcations') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-3">Client</th>
+                                        <th>Amount</th>
+                                        <th>Payment ID</th>
+                                        <th class="text-end pe-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($recentTransactions as $txn)
+                                        @php
+                                            $txnSymbol = strtoupper((string) ($txn->payment_currency ?: 'INR')) === 'USD' ? '$' : '₹';
+                                            $txnAmount = $txn->paid_amount ?? $txn->fee_amount ?? 0;
+                                            $txnDate = $txn->paid_at ?? $txn->updated_at ?? $txn->created_at;
+                                        @endphp
+                                        <tr>
+                                            <td class="ps-3">
+                                                <a href="{{ route('admin.consultations.show', $txn->id) }}" class="text-dark fw-semibold">
+                                                    {{ $txn->name }}
+                                                </a>
+                                                <small class="text-muted d-block">{{ $txn->service }}</small>
+                                            </td>
+                                            <td>
+                                                <strong class="text-success">{{ $txnSymbol }}{{ number_format((float) $txnAmount, 2) }}</strong>
+                                                <small class="text-muted d-block">{{ $txnDate?->format('d M, h:i A') }}</small>
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">{{ $txn->razorpay_payment_id ?: ($txn->razorpay_order_id ?: '-') }}</small>
+                                            </td>
+                                            <td class="text-end pe-3">
+                                                <span class="badge {{ $txn->payment_status === 'completed' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning' }}">
+                                                    {{ $txn->payment_status === 'completed' ? 'Paid' : 'Pending' }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted py-4">No Razorpay transactions yet.</td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <!-- container-fluid -->
 @endsection
 
 @push('scripts')
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Semi-Donut Chart: Popular Astro Services
-            const categoryEl = document.querySelector('#categories_chart');
-            if (categoryEl) {
-                categoryEl.innerHTML = '';
-                const categoryOptions = {
-                    series: [480, 350, 260, 150],
-                    labels: ['Vedic Astrology', 'Vastu Consultancy', 'Kundli Milan', 'Gemstone & Numerology'],
-                    chart: {
-                        type: 'donut',
-                        height: 385
-                    },
-                    plotOptions: {
-                        pie: {
-                            startAngle: -90,
-                            endAngle: 90,
-                            offsetY: 10,
-                            donut: {
-                                size: '70%'
-                            }
-                        }
-                    },
-                    stroke: {
-                        borderRadius: 15,
-                        width: 4,
-                        colors: ['#fff']
-                    },
-                    dataLabels: {
-                        enabled: false
-                    },
-                    grid: {
-                        padding: {
-                            bottom: -190
-                        }
-                    },
-                    colors: ['#7168EE', '#46B277', '#963b68', '#01D4FF'],
-                    legend: {
-                        show: false
-                    },
-                    responsive: [{
-                        breakpoint: 480,
-                        options: {
-                            chart: {
-                                height: 250
-                            },
-                            plotOptions: {
-                                pie: {
-                                    donut: {
-                                        size: '65%'
-                                    }
-                                }
-                            },
-                            grid: {
-                                padding: {
-                                    bottom: -90
-                                }
-                            }
-                        }
-                    }, {
-                        breakpoint: 1440,
-                        options: {
-                            chart: {
-                                height: 350
-                            },
-                            plotOptions: {
-                                pie: {
-                                    donut: {
-                                        size: '65%'
-                                    }
-                                }
-                            },
-                            grid: {
-                                padding: {
-                                    bottom: -170
-                                }
-                            }
-                        }
-                    }]
-                };
+        document.addEventListener('DOMContentLoaded', function () {
+            const serviceEl = document.querySelector('#services_donut_chart');
+            if (serviceEl && typeof ApexCharts !== 'undefined') {
+                const serviceSeries = @json($serviceBreakdown->pluck('total')->map(fn ($v) => (int) $v)->values());
+                const serviceLabels = @json($serviceBreakdown->pluck('service_name')->values());
 
-                new ApexCharts(categoryEl, categoryOptions).render();
+                new ApexCharts(serviceEl, {
+                    series: serviceSeries,
+                    labels: serviceLabels,
+                    chart: { type: 'donut', height: 240 },
+                    dataLabels: { enabled: false },
+                    colors: ['#7168EE', '#46B277', '#E77636', '#01D4FF', '#963b68'],
+                    legend: { show: false }
+                }).render();
             }
 
-            // Area Chart: Consultation Bookings Trend Over Time
-            const salesEl = document.querySelector('#sales-overtime');
-            if (salesEl) {
-                salesEl.innerHTML = '';
-                const salesOptions = {
-                    series: [{
-                        name: 'Consultations',
-                        data: [45, 62, 58, 75, 90, 84, 110, 125, 98, 140, 165, 180]
-                    }, {
-                        name: 'Kundli Reports',
-                        data: [80, 110, 95, 130, 160, 145, 190, 210, 175, 230, 270, 310]
-                    }],
-                    chart: {
-                        type: 'area',
-                        height: 290,
-                        toolbar: {
-                            show: false
-                        }
-                    },
-                    colors: ['#7168EE', '#E77636'],
-                    dataLabels: {
-                        enabled: false
-                    },
-                    stroke: {
-                        curve: 'smooth',
-                        width: 2
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            opacityFrom: 0.7,
-                            opacityTo: 0.2,
-                            stops: [0, 90, 100]
-                        }
-                    },
-                    xaxis: {
-                        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                        axisBorder: {
-                            show: false
-                        },
-                        axisTicks: {
-                            show: false
-                        },
-                        labels: {
-                            style: {
-                                colors: '#9aa0ac'
-                            }
-                        }
-                    },
-                    yaxis: {
-                        labels: {
-                            style: {
-                                colors: '#9aa0ac'
-                            }
-                        }
-                    },
-                    tooltip: {
-                        shared: true,
-                        intersect: false,
-                        theme: 'light'
-                    },
-                    legend: {
-                        position: 'top',
-                        horizontalAlign: 'right'
-                    },
-                    grid: {
-                        borderColor: '#f1f1f1',
-                        strokeDashArray: 3
-                    }
-                };
-
-                new ApexCharts(salesEl, salesOptions).render();
+            const trendEl = document.querySelector('#activity_trend_chart');
+            if (trendEl && typeof ApexCharts !== 'undefined') {
+                new ApexCharts(trendEl, {
+                    series: [
+                        { name: 'Bookings', data: @json($monthlyConsultations) },
+                        { name: 'Veda Score Leads', data: @json($monthlyVedaScores) },
+                        { name: 'Contact Inquiries', data: @json($monthlyContacts) }
+                    ],
+                    chart: { type: 'area', height: 285, toolbar: { show: false } },
+                    colors: ['#7168EE', '#E77636', '#46B277'],
+                    dataLabels: { enabled: false },
+                    stroke: { curve: 'smooth', width: 2 },
+                    xaxis: { categories: @json($monthLabels) },
+                    yaxis: { min: 0, forceNiceScale: true },
+                    legend: { position: 'top', horizontalAlign: 'right' }
+                }).render();
             }
         });
     </script>

@@ -1,6 +1,11 @@
 <div class="top">
-    <div class="wrap"><span>@if (session('geo.country') && session('geo.country_code') !== 'IN')<span class="in">{{ session('geo.country') }} | </span>@endif<span class="in">India | </span>Global Consultancy (Remote &amp; In-Person)</span><a
-            href="{{ route('appoinment') }}">Book a Private Consultation</a></div>
+    <div class="wrap">
+        <span>@if (session('geo.country') && session('geo.country_code') !== 'IN')<span class="in">{{ session('geo.country') }} | </span>@endif<span class="in">India | </span>Global Consultancy (Remote &amp; In-Person)</span>
+        <span class="top-links">
+            <a class="top-veda" href="{{ route('veda.score') }}">Check Veda Score FREE</a>
+            <a href="{{ route('appointment') }}">Book a Private Consultation</a>
+        </span>
+    </div>
 </div>
 <header id="site-header">
     <div class="bar">
@@ -49,7 +54,7 @@
             <a href="{{ route('insights') }}" class="{{ request()->routeIs('insights') ? 'active' : '' }}">Insights</a>
             <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a>
             <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a>
-            <a href="{{ route('veda.score') }}" style="background:#FF6B00;color:#fff;padding:6px 12px;border-radius:6px;font-weight:700;">Check Veda Score FREE</a>
+            <a href="{{ route('veda.score') }}" class="nav-veda-mobile" style="background:#FF6B00;color:#fff;padding:6px 12px;border-radius:6px;font-weight:700;">Check Veda Score FREE</a>
         </nav>
     </div>
 </header>
@@ -67,7 +72,15 @@
     header .vu-drop p { margin: 0; padding: 8px 12px; border-bottom: 1px solid #e3d9c3; color: #85693a; font-size: 13px; }
     header .vu-drop form { margin: 0; }
 
+    .top .wrap { align-items: center; }
+    .top .top-links { display: inline-flex; align-items: center; gap: 16px; }
+    .top .top-veda { background: #FF6B00; color: #fff; padding: 3px 10px; border-radius: 5px; font-weight: 700; font-size: 12px; line-height: 1.4; white-space: nowrap; transition: background .2s; }
+    .top .top-veda:hover { background: #e85d00; color: #fff; }
+    @@media (min-width: 901px) {
+        header #nav a.nav-veda-mobile { display: none; }
+    }
     @@media (max-width: 900px) {
+        .top .top-veda { display: none; }
         header .vu { order: 0; margin-left: auto; margin-right: 10px; }
         header .bar .menu { margin-left: 0; }
     }

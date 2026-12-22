@@ -89,42 +89,6 @@ class SettingController extends Controller
 
         return back()->with('success', 'General settings updated successfully.');
     }
-    public function quiz()
-    {
-        $settings = Setting::pluck('value', 'key')->toArray();
-
-        return view('admin.settings.quiz', compact('settings'));
-    }
-    public function quizStore(Request $request)
-    {
-        $validated = $request->validate([
-            // 'default_quiz_duration'     => 'nullable|integer|min:1',
-            // 'passing_percentage'        => 'nullable|numeric|min:0|max:100',
-            'marks_per_question'        => 'nullable|numeric|min:0',
-            'negative_marks'            => 'nullable|numeric|min:0',
-            'platform_charge'            => 'nullable|numeric|min:0',
-            'tax_amount'            => 'nullable|numeric|min:0',
-
-            'negative_marking'          => 'required|boolean',
-            'allow_platform_charge'          => 'required|boolean',
-            'allow_tax'          => 'required|boolean',
-            // 'shuffle_questions'         => 'required|boolean',
-            // 'shuffle_options'           => 'required|boolean',
-            // 'allow_multiple_attempts'   => 'required|boolean',
-            // 'show_result_after_quiz'    => 'required|boolean',
-            // 'show_correct_answers'      => 'required|boolean',
-        ]);
-
-        foreach ($validated as $key => $value) {
-
-            Setting::updateOrCreate(
-                ['key' => $key],
-                ['value' => $value]
-            );
-        }
-
-        return back()->with('success', 'Quiz settings updated successfully.');
-    }
     public function payment()
     {
         $settings = Setting::pluck('value', 'key')->toArray();
@@ -181,31 +145,6 @@ class SettingController extends Controller
         }
 
         return back()->with('success', 'Referral settings updated successfully.');
-    }
-    public function wallet()
-    {
-        $settings = Setting::pluck('value', 'key')->toArray();
-
-        return view('admin.settings.wallet', compact('settings'));
-    }
-
-    public function walletStore(Request $request)
-    {
-        $validated = $request->validate([
-            'wallet_enable'        => 'required|boolean',
-            'minimum_withdraw'     => 'nullable|numeric|min:0',
-            'maximum_withdraw'     => 'nullable|numeric|min:0',
-            'withdrawal_charge'    => 'nullable|numeric|min:0',
-        ]);
-
-        foreach ($validated as $key => $value) {
-            Setting::updateOrCreate(
-                ['key' => $key],
-                ['value' => $value]
-            );
-        }
-
-        return back()->with('success', 'Wallet settings updated successfully.');
     }
     public function notification()
     {

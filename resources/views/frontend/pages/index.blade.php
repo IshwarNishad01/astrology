@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Veda Vastu Design Studio | Astrology, Vastu & Interior Design')
+@section('title', 'Vastu, Vedic Astrology & Interior Design')
 @section('meta_description', 'Personalised spaces through the integration of Vedic Astrology, Vastu Shastra and contemporary Interior Design. Remote & In-Person global consultancy.')
 @section('canonical', url('/'))
 
@@ -17,8 +17,11 @@
                 <p class="sub">Where Vedic Wisdom Meets<br>Intelligent Design.</p>
                 <p class="lead">Personalised spaces through the integration of Vedic Astrology, Vastu Shastra and
                     contemporary Interior Design.</p>
-                <div class="actions"><a class="btn solid" href="{{ route('our.approach') }}">Discover Our Approach &rarr;</a><a
-                        class="btn" href="{{ route('appoinment') }}">Book a Private Consultation</a></div>
+                <div class="actions">
+                    <a class="btn solid" href="{{ route('our.approach') }}">Discover Our Approach &rarr;</a>
+                    <a class="btn" href="{{ route('appointment') }}">Book a Private Consultation</a>
+                    <a class="btn tan" href="{{ route('veda.score') }}">Check Veda Score FREE</a>
+                </div>
             </div>
         </section>
 
@@ -138,6 +141,36 @@
                     </div>
                 </div>
                 <div class="sig">
+                    <div class="sig-inf" aria-hidden="true">
+                        <span></span>
+                        <svg class="sig-inf-svg" viewBox="0 0 180 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <g class="sig-ring">
+                                <circle cx="90" cy="90" r="84" stroke="#B4935D" stroke-opacity=".45" stroke-width="1"/>
+                                <circle cx="90" cy="90" r="79" pathLength="360" stroke="#d6bd8e" stroke-opacity=".5" stroke-width="4.5" stroke-dasharray="1.2 8.8" stroke-linecap="butt"/>
+                                <circle cx="90" cy="90" r="78" pathLength="360" stroke="#f0dfb8" stroke-opacity=".82" stroke-width="7.5" stroke-dasharray="1.8 43.2" stroke-linecap="butt"/>
+                                <text x="90" y="25" fill="#d6bd8e" font-size="6.5" font-weight="700" font-family="'Manrope',sans-serif" text-anchor="middle" dominant-baseline="central" opacity=".8">N</text>
+                                <text x="155" y="90" fill="#d6bd8e" font-size="6.5" font-weight="700" font-family="'Manrope',sans-serif" text-anchor="middle" dominant-baseline="central" opacity=".8">E</text>
+                                <text x="90" y="155" fill="#d6bd8e" font-size="6.5" font-weight="700" font-family="'Manrope',sans-serif" text-anchor="middle" dominant-baseline="central" opacity=".8">S</text>
+                                <text x="25" y="90" fill="#d6bd8e" font-size="6.5" font-weight="700" font-family="'Manrope',sans-serif" text-anchor="middle" dominant-baseline="central" opacity=".8">W</text>
+                            </g>
+                            <circle cx="90" cy="90" r="62" stroke="#d6bd8e" stroke-opacity=".42" stroke-width="1" stroke-dasharray="2 5"/>
+                            <circle cx="90" cy="90" r="52" stroke="#B4935D" stroke-opacity=".35" stroke-width="1"/>
+                            <g class="sig-orbit-sun">
+                                <circle cx="90" cy="28" r="6.2" fill="#d6bd8e" fill-opacity=".35"/>
+                                <circle cx="90" cy="28" r="3.1" fill="#fff3cf"/>
+                            </g>
+                            <g class="sig-orbit-moon">
+                                <circle cx="90" cy="152" r="5.4" fill="#B4935D" fill-opacity=".3"/>
+                                <circle cx="90" cy="152" r="2.7" fill="#f4f0e7"/>
+                            </g>
+                            <g transform="translate(30.8, 60.4) scale(1.85)">
+                                <path class="sig-inf-track" pathLength="100" d="M32 16C38 10 44 6 50 6C55.5 6 58 10.5 58 16C58 21.5 55.5 26 50 26C44 26 38 22 32 16C26 10 20 6 14 6C8.5 6 6 10.5 6 16C6 21.5 8.5 26 14 26C20 26 26 22 32 16Z" stroke-width="1.65"/>
+                                <path class="sig-inf-halo" pathLength="100" d="M32 16C38 10 44 6 50 6C55.5 6 58 10.5 58 16C58 21.5 55.5 26 50 26C44 26 38 22 32 16C26 10 20 6 14 6C8.5 6 6 10.5 6 16C6 21.5 8.5 26 14 26C20 26 26 22 32 16Z" stroke-width="2.35"/>
+                                <path class="sig-inf-flow" pathLength="100" d="M32 16C38 10 44 6 50 6C55.5 6 58 10.5 58 16C58 21.5 55.5 26 50 26C44 26 38 22 32 16C26 10 20 6 14 6C8.5 6 6 10.5 6 16C6 21.5 8.5 26 14 26C20 26 26 22 32 16Z" stroke-width="1.65"/>
+                            </g>
+                        </svg>
+                        <span></span>
+                    </div>
                     <p class="eyebrow">A Signature Approach</p>
                     <p>An integrated methodology that brings together Vastu, Astrology and Interior Design to create a
                         home designed around its space, its purpose and its people.</p>
@@ -253,39 +286,28 @@
             </div>
         </section>
 
-        <!-- TESTIMONIALS: demo placeholders; empty the list below to hide this section -->
-        <?php
-$testimonials = [
-    // DEMO PLACEHOLDERS: replace with genuine, permitted feedback before going live
-    ['text' => '[Sample 1: client feedback will appear here. This is not a real review.]', 'name' => '[Client name]'],
-    ['text' => '[Sample 2: client feedback will appear here. This is not a real review.]', 'name' => '[Client name]'],
-    ['text' => '[Sample 3: client feedback will appear here. This is not a real review.]', 'name' => '[Client name]'],
-];
-$realReviews = \App\Models\ConsultationReview::where('is_approved', true)->latest()->take(6)->get();
-if ($realReviews->isNotEmpty()) {
-    $testimonials = $realReviews->map(fn ($r) => ['text' => $r->comment, 'name' => $r->name])->toArray();
-}
-if ($testimonials): ?>
+        <!-- TESTIMONIALS: only shown when approved reviews exist -->
+        @php
+            $realReviews = \App\Models\ConsultationReview::where('is_approved', true)->latest()->take(6)->get();
+        @endphp
+        @if ($realReviews->isNotEmpty())
         <section class="block world" id="testimonials">
             <div class="wrap">
                 <div class="head">
                     <p class="eyebrow">Testimonials</p>
                     <h2>What Our Clients Say.</h2>
-                    @if ($realReviews->isEmpty())
-                        <p><strong>Demo layout only. No real reviews yet.</strong></p>
-                    @endif
                 </div>
                 <div class="points">
-                    <?php foreach ($testimonials as $t): ?>
+                    @foreach ($realReviews as $review)
                     <div>
-                        <p><?php echo htmlspecialchars($t['text']); ?></p>
-                        <h3><?php echo htmlspecialchars($t['name']); ?></h3>
+                        <p>{{ $review->comment }}</p>
+                        <h3>{{ $review->name }}</h3>
                     </div>
-                    <?php endforeach; ?>
+                    @endforeach
                 </div>
             </div>
         </section>
-        <?php endif; ?>
+        @endif
 
         <!-- CALL TO ACTION -->
         <section class="cta">
@@ -293,7 +315,7 @@ if ($testimonials): ?>
                 <h2>Your Space Deserves a More Personal Approach.</h2>
                 <p>Let&rsquo;s bring together the wisdom of Vedic traditions and the possibilities of contemporary
                     design to create a space that feels considered, functional and uniquely yours.</p>
-                <a class="btn solid" href="{{ route('appoinment') }}">Book Your Private Consultation &rarr;</a>
+                <a class="btn solid" href="{{ route('appointment') }}">Book Your Private Consultation &rarr;</a>
             </div>
             <img loading="lazy" class="lotus" src="{{ custom_asset('assets/images/home/lotus.webp') }}" alt="Lotus">
         </section>
@@ -317,10 +339,63 @@ if ($testimonials): ?>
     #home .feat .vv-ic, #home .step .vv-ic { transition: translate .35s ease, scale .35s ease; }
     #home .feat:hover .vv-ic, #home .step:hover .vv-ic { translate: 0 -5px; scale: 1.1; }
 
+    #home .sig-inf { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 0 auto 24px; max-width: 640px; color: #d6bd8e; }
+    #home .sig-inf span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #B4935D); opacity: .75; }
+    #home .sig-inf span:last-child { background: linear-gradient(90deg, #B4935D, transparent); }
+    #home .sig-inf .sig-inf-svg {
+        width: clamp(190px, 24vw, 250px);
+        height: clamp(190px, 24vw, 250px);
+        margin: 0;
+        flex-shrink: 0;
+        overflow: visible;
+    }
+    #home .sig-ring {
+        transform-origin: 90px 90px;
+        animation: sigSpin 28s linear infinite;
+    }
+    #home .sig-orbit-sun {
+        transform-origin: 90px 90px;
+        filter: drop-shadow(0 0 5px rgba(255, 243, 207, .85));
+        animation: sigSpin 11s linear infinite;
+    }
+    #home .sig-orbit-moon {
+        transform-origin: 90px 90px;
+        filter: drop-shadow(0 0 4px rgba(244, 240, 231, .7));
+        animation: sigSpin 16s linear infinite reverse;
+    }
+    #home .sig-inf-track { stroke: #B4935D; stroke-opacity: .32; }
+    #home .sig-inf-halo {
+        stroke: #d6bd8e;
+        stroke-opacity: .48;
+        stroke-dasharray: 26 24;
+        stroke-dashoffset: 0;
+        animation: sigInfHalo 3s linear infinite;
+    }
+    #home .sig-inf-flow {
+        stroke: #fff3cf;
+        stroke-dasharray: 14 36;
+        stroke-dashoffset: -12;
+        filter: drop-shadow(0 0 5px rgba(255, 243, 207, .85));
+        animation: sigInfFlow 3s linear infinite;
+    }
+
+    @keyframes sigSpin {
+        to { transform: rotate(360deg); }
+    }
+    @keyframes sigInfHalo {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -50; }
+    }
+    @keyframes sigInfFlow {
+        from { stroke-dashoffset: -12; }
+        to { stroke-dashoffset: -62; }
+    }
     @keyframes vv-float { 50% { translate: 0 -10px; } }
 
     @media (prefers-reduced-motion: reduce) {
         #home *, #home .lotus { animation: none !important; transition: none !important; }
+        #home .sig-inf-flow { stroke-dasharray: none; }
+        #home .sig-inf-halo { display: none; }
     }
 </style>
 

@@ -10,6 +10,7 @@ class ConsultationReview extends Model
         'consultation_request_id',
         'user_id',
         'name',
+        'service_name',
         'rating',
         'comment',
         'is_approved',

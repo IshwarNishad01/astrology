@@ -67,6 +67,18 @@
                                                     to your account.</p>
                                             </div>
 
+                                            @if (session('success'))
+                                                <div class="alert alert-success mt-3">
+                                                    {{ session('success') }}
+                                                </div>
+                                            @endif
+
+                                            @if (session('error'))
+                                                <div class="alert alert-danger mt-3">
+                                                    {{ session('error') }}
+                                                </div>
+                                            @endif
+
                                             <div class="pt-0">
                                                 <form action="{{ route('admin.login.submit') }}" method="POST"
                                                     class="my-4">
@@ -75,7 +87,10 @@
                                                         <label for="emailaddress" class="form-label">Email
                                                             address</label>
                                                         <input class="form-control" type="email" name="email"
-                                                            id="emailaddress" placeholder="Enter your email" required>
+                                                            id="emailaddress" value="{{ old('email') }}" placeholder="Enter your email" required>
+                                                        @error('email')
+                                                            <small class="text-danger">{{ $message }}</small>
+                                                        @enderror
                                                     </div>
 
                                                     {{-- <div class="form-group mb-3">
@@ -94,14 +109,14 @@
                                                             style="right: 15px; top: 38px; cursor: pointer;"></i>
                                                     </div>
 
-                                                    {{-- <div class="form-group mb-3">
+                                                    <div class="form-group mb-3">
                                                         <div class="g-recaptcha"
-                                                            data-sitekey="{{config('services.recaptcha.site_key')}}"></div>
+                                                            data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
 
                                                         @error('g-recaptcha-response')
                                                             <small class="text-danger">{{ $message }}</small>
                                                         @enderror
-                                                    </div> --}}
+                                                    </div>
 
                                                     <div class="form-group d-flex mb-3">
                                                         <div class="col-sm-6">

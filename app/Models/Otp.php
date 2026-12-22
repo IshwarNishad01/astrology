@@ -9,6 +9,7 @@ class Otp extends Model
     protected $fillable = [
         'user_id',
         'otp',
+        'attempts',
         'expires_at',
     ];
 

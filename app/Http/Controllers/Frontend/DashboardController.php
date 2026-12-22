@@ -264,296 +264,6 @@ class DashboardController extends Controller
         ));
     }
 
-    public function leaderboard()
-    {
-        return view('frontend.dashboard.leaderboard');
-    }
-    public function wallet()
-    {
-        $user = auth()->user();
-        $wallet_balance = $user->wallet_balance ?? 1250.0;
-        $total_spent = 3499.0;
-        $transactions = $user ? $user->walletTransactions()->latest()->paginate(10) : collect();
-        return view('frontend.dashboard.wallet', compact('wallet_balance', 'total_spent', 'transactions'));
-    }
-
-    public function addMoney(Request $request)
-    {
-        $request->validate([
-            'amount' => 'required|numeric|min:1|max:10000',
-        ]);
-
-        $user = auth()->user();
-        $amount = $request->amount;
-
-        try {
-            $razorpayKey = config('services.razorpay.key');
-            $razorpaySecret = config('services.razorpay.secret');
-
-            if (app()->runningUnitTests()) {
-                $order = [
-                    'id' => 'order_mock_' . bin2hex(random_bytes(6)),
-                    'amount' => $amount * 100,
-                    'currency' => 'INR',
-                ];
-            } else {
-                $api = new Api($razorpayKey, $razorpaySecret);
-
-                $order = $api->order->create([
-                    'receipt' => 'deposit_' . $user->id . '_' . time(),
-                    'amount' => $amount * 100, // in paise
-                    'currency' => 'INR',
-                ])->toArray();
-            }
-
-            return view('frontend.dashboard.wallet_checkout', compact('order', 'amount', 'razorpayKey'));
-        } catch (\Exception $e) {
-            return back()->with('error', 'Failed to initialize payment gateway: ' . $e->getMessage());
-        }
-    }
-
-    public function verifyDeposit(Request $request)
-    {
-        $request->validate([
-            'amount' => 'required|numeric|min:1',
-            'razorpay_payment_id' => 'required',
-            'razorpay_order_id' => 'required',
-            'razorpay_signature' => 'required',
-        ]);
-
-        $user = auth()->user();
-        $amount = $request->amount;
-
-        try {
-            $isMock = (app()->environment('local', 'testing') || config('app.env') === 'local') && str_starts_with($request->razorpay_signature, 'mock_');
-
-            if (!$isMock) {
-                $api = new Api(
-                    config('services.razorpay.key'),
-                    config('services.razorpay.secret')
-                );
-
-                $attributes = [
-                    'razorpay_order_id'   => $request->razorpay_order_id,
-                    'razorpay_payment_id' => $request->razorpay_payment_id,
-                    'razorpay_signature'  => $request->razorpay_signature,
-                ];
-
-                $api->utility->verifyPaymentSignature($attributes);
-            }
-
-            \Illuminate\Support\Facades\DB::transaction(function () use ($user, $amount, $request) {
-                $user->increment('wallet_balance', $amount);
-
-                \App\Models\WalletTransaction::create([
-                    'user_id'        => $user->id,
-                    'transaction_id' => $request->razorpay_payment_id,
-                    'amount'         => $amount,
-                    'type'           => 'credit',
-                    'description'    => 'Deposited to wallet via Razorpay',
-                    'status'         => 'success',
-                ]);
-            });
-
-            return redirect()
-                ->route('dashboard.wallet')
-                ->with('success', 'Money added to wallet successfully.');
-        } catch (SignatureVerificationError $e) {
-            return redirect()
-                ->route('dashboard.wallet')
-                ->with('error', 'Payment verification failed.');
-        } catch (\Exception $e) {
-            return redirect()
-                ->route('dashboard.wallet')
-                ->with('error', $e->getMessage());
-        }
-    }
-
-    public function withdrawMoney(Request $request)
-    {
-
-        $request->validate([
-            'amount' => 'required|numeric|min:100',
-            'payment_method' => 'required|in:UPI,Bank Transfer',
-        ]);
-
-
-        if ($request->payment_method === 'UPI') {
-
-            $request->validate([
-                'upi_id' => [
-                    'required',
-                    'string',
-                    'max:255',
-                ],
-                'upi_qr' => [
-                    'required',
-                    'image',
-                    'mimes:jpg,jpeg,png',
-                    'max:2048',
-                ],
-            ]);
-        } elseif ($request->payment_method === 'Bank Transfer') {
-
-            $request->validate([
-                'account_holder_name' => 'required|string|max:255',
-                'account_number' => 'required|string|max:50',
-                'ifsc' => 'required|string|max:20',
-                'branch' => 'required|string|max:255',
-            ]);
-        }
-
-        $user = auth()->user();
-        $amount = $request->amount;
-
-
-
-        if ($user->wallet_balance < $amount) {
-
-            return back()
-                ->withInput()
-                ->with('error', 'Insufficient wallet balance for withdrawal.');
-        }
-
-        $paymentDetails = [];
-
-        // upi
-
-        if ($request->payment_method === 'UPI') {
-
-            $qrPath = null;
-
-            if ($request->hasFile('upi_qr')) {
-
-                $qrPath = $request->file('upi_qr')
-                    ->store('withdrawals/qr', 'public');
-            }
-
-            $paymentDetails = [
-                'upi_id' => $request->upi_id,
-                'upi_qr' => $qrPath,
-            ];
-        }
-
-        // Bank Transfer
-
-        if ($request->payment_method === 'Bank Transfer') {
-
-        $passPath = null;
-        if($request->hasFile('passbook_image')){
-            $passPath = $request->file('passbook_image')
-            ->store('bank_passbook/passbook','public');
-        }
-            $paymentDetails = [
-                'account_holder_name' => $request->account_holder_name,
-                'account_number' => $request->account_number,
-                'ifsc' => strtoupper($request->ifsc),
-                'branch' => $request->branch,
-                'passbook_image' => $passPath,
-            ];
-        }
-
-        // database transaction
-
-        \Illuminate\Support\Facades\DB::transaction(function () use (
-            $user,
-            $amount,
-            $request,
-            $paymentDetails
-        ) {
-
-            // deduct wallet balance
-
-            $user->decrement('wallet_balance', $amount);
-
-            // deduct total winnings 
-
-            // $winningsDeduct = min(
-            //     $user->total_winnings,
-            //     $amount
-            // );
-
-            // if ($winningsDeduct > 0) {
-
-            //     $user->decrement(
-            //         'total_winnings',
-            //         $winningsDeduct
-            //     );
-            // }
-
-            // create withdrawals
-
-            \App\Models\Withdrawal::create([
-                'user_id' => $user->id,
-                'amount' => $amount,
-                'payment_method' => $request->payment_method,
-                'payment_details' => $paymentDetails,
-                'status' => 'pending',
-            ]);
-
-            // create wallet transaction
-            \App\Models\WalletTransaction::create([
-                'user_id' => $user->id,
-                'transaction_id' => 'WDR' . strtoupper(uniqid()),
-                'amount' => $amount,
-                'type' => 'debit',
-                'description' => 'Withdrawal request - ' . $request->payment_method,
-                'status' => 'pending',
-            ]);
-        });
-
-        return back()->with(
-            'success',
-            'Withdrawal request submitted successfully.'
-        );
-    }
-
-    // public function withdrawMoney(Request $request)
-    // {
-    //     $request->validate([
-    //         'amount'          => 'required|numeric|min:100',
-    //         'payment_method'  => 'required|string',
-    //         'payment_details' => 'required|string',
-    //     ]);
-
-    //     $user   = auth()->user();
-    //     $amount = $request->amount;
-
-    //     if ($user->wallet_balance < $amount) {
-    //         return back()->with('error', 'Insufficient wallet balance for withdrawal.');
-    //     }
-
-    //     \Illuminate\Support\Facades\DB::transaction(function () use ($user, $amount, $request) {
-    //         $user->decrement('wallet_balance', $amount);
-
-
-    //         $winningsDeduct = min($user->total_winnings, $amount);
-    //         if ($winningsDeduct > 0) {
-    //             $user->decrement('total_winnings', $winningsDeduct);
-    //         }
-
-    //         \App\Models\Withdrawal::create([
-    //             'user_id'         => $user->id,
-    //             'amount'          => $amount,
-    //             'payment_method'  => $request->payment_method,
-    //             'payment_details' => $request->payment_details,
-    //             'status'          => 'pending',
-    //         ]);
-
-    //         \App\Models\WalletTransaction::create([
-    //             'user_id'        => $user->id,
-    //             'transaction_id' => 'WDR' . strtoupper(uniqid()),
-    //             'amount'         => $amount,
-    //             'type'           => 'debit',
-    //             'description'    => 'Withdrawal request - ' . $request->payment_method,
-    //             'status'         => 'pending',
-    //         ]);
-    //     });
-
-    //     return back()->with('success', 'Withdrawal request submitted successfully.');
-    // }
-
-
     public function changePassword(Request $request)
     {
         $request->validate([
@@ -723,6 +433,12 @@ class DashboardController extends Controller
             'currency' => $currency,
         ]);
 
+        $consultation->update([
+            'razorpay_order_id' => $order['id'],
+            'payment_currency' => $currency,
+            'paid_amount' => $chargeAmount,
+        ]);
+
         return response()->json([
             'order_id' => $order['id'],
             'amount' => (int) round($chargeAmount * 100),
@@ -741,11 +457,19 @@ class DashboardController extends Controller
             abort(403);
         }
 
+        if ($consultation->payment_status === 'completed') {
+            return response()->json(['message' => 'Payment already completed.'], 422);
+        }
+
         $request->validate([
             'razorpay_payment_id' => 'required|string',
             'razorpay_order_id' => 'required|string',
             'razorpay_signature' => 'required|string',
         ]);
+
+        if (!$consultation->razorpay_order_id || $consultation->razorpay_order_id !== $request->razorpay_order_id) {
+            return response()->json(['message' => 'Order ID mismatch for this consultation.'], 422);
+        }
 
         $api = new Api(config('services.razorpay.key'), config('services.razorpay.secret'));
 
@@ -755,13 +479,48 @@ class DashboardController extends Controller
                 'razorpay_payment_id' => $request->razorpay_payment_id,
                 'razorpay_signature' => $request->razorpay_signature,
             ]);
+
+            $payment = $api->payment->fetch($request->razorpay_payment_id);
         } catch (SignatureVerificationError $e) {
             return response()->json(['message' => 'Payment signature verification failed.'], 422);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Razorpay consultation payment verification error: ' . $e->getMessage());
+            return response()->json(['message' => 'Unable to verify payment with Razorpay.'], 422);
+        }
+
+        $expectedAmountSubunits = (int) round(((float) $consultation->paid_amount) * 100);
+        if (
+            ($payment->status ?? null) !== 'captured'
+            || ($payment->order_id ?? null) !== $consultation->razorpay_order_id
+            || ($payment->currency ?? null) !== $consultation->payment_currency
+            || (int) ($payment->amount ?? 0) !== $expectedAmountSubunits
+        ) {
+            return response()->json(['message' => 'Payment details did not match the consultation order.'], 422);
         }
 
         $consultation->update([
             'payment_status' => 'completed',
+            'razorpay_payment_id' => $payment->id,
+            'paid_at' => now(),
         ]);
+
+        $currency = strtoupper((string) ($consultation->payment_currency ?: 'INR'));
+        $currencySymbol = $currency === 'USD' ? '$' : '₹';
+        $amount = number_format((float) ($consultation->paid_amount ?? $consultation->fee_amount ?? 0), 2);
+
+        \App\Services\StudioMailer::send(
+            $consultation->email ?: $user->email,
+            $consultation->name ?: $user->name,
+            'Payment Receipt (' . $currencySymbol . $amount . ') - Veda Vastu Design Studio',
+            'emails.payment-receipt-user',
+            compact('consultation', 'amount', 'currency', 'currencySymbol')
+        );
+
+        \App\Services\StudioMailer::sendToAdmin(
+            'Payment Received (' . $currencySymbol . $amount . ') - ' . ($consultation->name ?: $user->name),
+            'emails.payment-received-admin',
+            compact('consultation', 'amount', 'currency', 'currencySymbol')
+        );
 
         return response()->json([
             'ok' => true,
@@ -801,5 +560,35 @@ class DashboardController extends Controller
         );
 
         return back()->with('success', 'Thank you for your review!');
+    }
+
+    public function consultationChatFile(string $filename)
+    {
+        $safeName = basename($filename);
+        $user = auth()->user();
+
+        $message = \App\Models\ConsultationMessage::with('consultationRequest')
+            ->where('attachment_path', 'consultation-chats/' . $safeName)
+            ->first();
+
+        if (!$message || !$message->consultationRequest) {
+            abort(404);
+        }
+
+        $consultation = $message->consultationRequest;
+        if (
+            $user->role !== 'admin'
+            && $consultation->user_id !== $user->id
+            && $consultation->email !== $user->email
+        ) {
+            abort(403);
+        }
+
+        $path = storage_path('app/public/consultation-chats/' . $safeName);
+        if (!file_exists($path)) {
+            abort(404);
+        }
+
+        return response()->file($path);
     }
 }

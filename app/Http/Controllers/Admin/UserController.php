@@ -13,11 +13,30 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::where('role', 'user')
-            ->latest()
-            ->paginate(10);
+        $query = User::where('role', 'user');
+
+        if ($request->filled('search')) {
+            $search = trim((string) $request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('city', 'like', "%{$search}%")
+                    ->orWhere('state', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status === 'active');
+        }
+
+        if ($request->filled('verified')) {
+            $query->where('is_verified', $request->verified === '1');
+        }
+
+        $users = $query->latest()->get();
 
         return view('admin.users.index', compact('users'));
     }

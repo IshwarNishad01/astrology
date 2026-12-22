@@ -51,7 +51,7 @@
             <div class="va-wrap">
                 <p>At Veda Vastu Design Studio, we believe that a home should be more than a beautiful space. It should be a
                     space that feels meaningful to the people who call it home.</p>
-                <a class="va-btn" href="{{ route('appoinment') }}">Book a Private Consultation &rarr;</a>
+                <a class="va-btn" href="{{ route('appointment') }}">Book a Private Consultation &rarr;</a>
             </div>
         </section>
     </div>

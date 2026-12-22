@@ -22,6 +22,27 @@
         </div>
     @endif
 
+    <div class="card mb-3">
+        <div class="card-body py-3">
+            <form method="GET" action="{{ route('admin.blogs.index') }}" class="d-flex flex-wrap gap-2 align-items-center">
+                <select name="category_id" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                    <option value="">All Categories</option>
+                    @foreach ($categories as $cat)
+                        <option value="{{ $cat->id }}" @selected((string) request('category_id') === (string) $cat->id)>{{ $cat->name }}</option>
+                    @endforeach
+                </select>
+                <select name="status" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                    <option value="">All Statuses</option>
+                    <option value="1" @selected(request('status') === '1')>Active</option>
+                    <option value="0" @selected(request('status') === '0')>Inactive</option>
+                </select>
+                @if (request('category_id') || (request('status') !== null && request('status') !== ''))
+                    <a href="{{ route('admin.blogs.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                @endif
+            </form>
+        </div>
+    </div>
+
     <div class="card">
         <div class="card-body">
             <div class="table-responsive">
@@ -39,7 +60,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($blogs as $index => $blog)
+                        @forelse ($blogs as $index => $blog)
                             <tr>
                                 <td>{{ $index + 1 }}</td>
                                 <td>
@@ -87,7 +108,11 @@
                                     </div>
                                 </td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">No blogs found matching your filters.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>

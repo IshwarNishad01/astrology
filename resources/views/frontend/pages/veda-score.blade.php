@@ -3,23 +3,35 @@
 @section('title', 'Veda Score™ - CIBIL Score of Your House | Veda Vastu Design')
 
 @section('content')
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  .veda-score-page{background:#FFF8F0;color:#222;padding:24px 0 48px;font-family:'Segoe UI',Arial,sans-serif}
+  .veda-score-page{background:#FFF8F0;color:#222;padding:24px 0 48px;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.5;font-weight:400}
   .veda-score-page *{box-sizing:border-box}
-  .veda-score-page .wrap{max-width:900px;margin:0 auto;padding:20px}
+  .veda-score-page h1,.veda-score-page h2,.veda-score-page h3,.veda-score-page h4{font-family:'Segoe UI',Arial,sans-serif;font-weight:700;line-height:1.3;color:#222;padding:0;text-transform:none;letter-spacing:normal}
+  .veda-score-page h2{font-size:24px;margin:16px 0}
+  .veda-score-page h4{font-size:16px;margin:0 0 10px;color:#222}
+  .veda-score-page p{margin:12px 0;padding:0;font-size:16px;line-height:1.5}
+  .veda-score-page ul,.veda-score-page ol{margin:10px 0;padding-left:20px;list-style-position:outside}
+  .veda-score-page ul{list-style-type:disc}
+  .veda-score-page ol{list-style-type:decimal}
+  .veda-score-page li{margin:4px 0;line-height:1.45}
+  .veda-score-page .wrap{width:100%;max-width:900px;margin:0 auto;padding:20px}
   .veda-score-page .vs-header{text-align:center;padding:20px 0 10px}
   .veda-score-page .vs-header h1{font-size:32px;margin:8px 0 6px;color:#7A2E0E}
   .veda-score-page .vs-header p{color:#666;font-size:16px;margin:4px 0}
-  .veda-score-page .badge{background:#7A2E0E;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;display:inline-block}
-  .veda-score-page .card{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 20px rgba(0,0,0,.05)}
-  .veda-score-page .card h3{margin:0 0 12px;font-size:18px;color:#7A2E0E}
-  .veda-score-page label{font-size:14px;font-weight:600;display:block;margin:12px 0 6px}
-  .veda-score-page select,.veda-score-page input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#FFFBF7}
+  .veda-score-page .badge{background:#7A2E0E;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:400;line-height:1.4;display:inline-block;position:static;top:auto;white-space:normal}
+  .veda-score-page .card{display:block;position:static;overflow:visible;transition:none;background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+  .veda-score-page .card:hover{transform:none;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+  .veda-score-page .card h3{margin:0 0 12px;padding:0;font-size:18px;color:#7A2E0E}
+  .veda-score-page .card p{padding:0;font-size:16px}
+  .veda-score-page label{font-size:14px;font-weight:600;display:block;margin:12px 0 6px;color:#222}
+  .veda-score-page select,.veda-score-page input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:15px;line-height:1.4;color:#222;background:#FFFBF7}
   .veda-score-page .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:600px){.veda-score-page .grid{grid-template-columns:1fr}}
-  .veda-score-page .btn{width:100%;padding:16px;background:#FF6B00;color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:700;cursor:pointer;margin-top:16px}
-  .veda-score-page .btn:hover{background:#e85d00}
-  .veda-score-page .btn2{padding:12px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer;margin:6px}
+  .veda-score-page .btn{display:block;width:100%;min-height:0;padding:16px;background:#FF6B00;color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:18px;font-weight:700;line-height:1.3;text-align:center;cursor:pointer;margin-top:16px;transition:none}
+  .veda-score-page .btn:hover{background:#e85d00;color:#fff;transform:none}
+  .veda-score-page .btn:focus{outline:none;box-shadow:none}
+  .veda-score-page .btn2{display:inline-block;padding:12px 18px;border-radius:10px;border:none;font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;cursor:pointer;margin:6px}
   .veda-score-page #result{display:none}
   .veda-score-page .gauge{width:180px;height:180px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:16px auto;flex-direction:column;color:#fff;font-weight:800}
   .veda-score-page .gauge span:first-child{font-size:48px;line-height:1}
@@ -30,8 +42,10 @@
   .veda-score-page .bad{background:#FFEBEE;padding:14px;border-radius:12px}
   .veda-score-page .breakdown{font-size:14px}
   .veda-score-page .breakdown div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
-  .veda-score-page .cta{background:#7A2E0E;color:#fff;padding:18px;border-radius:14px;text-align:center;margin-top:16px}
-  .veda-score-page .cta a{display:inline-block;background:#FFC107;color:#000;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:800;margin:8px 6px}
+  .veda-score-page .cta{display:block;min-height:0;position:static;overflow:visible;background:#7A2E0E;color:#fff;padding:18px;border-radius:14px;text-align:center;margin-top:16px}
+  .veda-score-page .cta h3{font-size:19px;color:#fff;margin:0;padding:0}
+  .veda-score-page .cta p{max-width:none;margin:10px 0;padding:0;font-size:15px;color:#fff}
+  .veda-score-page .cta a,.veda-score-page .cta a:hover,.veda-score-page .cta a:focus,.veda-score-page .cta a:visited{display:inline-block;background:#FFC107;color:#000;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:800;margin:8px 6px}
   .veda-score-page small{color:#888;font-size:12px;line-height:1.5;display:block;margin-top:12px;text-align:center}
   .veda-score-page .compass{background:#FFF3CD;border:1px solid #FFC107;border-radius:12px;padding:14px;margin:12px 0}
 </style>
@@ -199,7 +213,7 @@
         <h3 style="margin:0">Get Your Full 12-Page Veda Report - ₹999</h3>
         <p>Complete remedies, Astro analysis, 3D correction plan, No demolition solutions.</p>
         <a href="https://wa.me/918926135500" target="_blank" id="waLink">Get Full Report on WhatsApp →</a>
-        <a href="{{ route('appoinment') }}">Book 1:1 Consultation</a>
+        <a href="{{ route('appointment') }}">Book 1:1 Consultation</a>
       </div>
       <small>Veda Score™ is indicative guidance based on classical Vastu Shastra and Vedic Astrology. It is not financial or legal advice. For plot purchase, please consult full report. © Veda Vastu Design - vedavastudesign.com</small>
       <button class="btn" onclick="location.reload()" style="background:#eee;color:#333">Check Another House</button>
@@ -251,6 +265,46 @@ function calculateScore(){
   document.getElementById('cardAstro').innerText=astro+'/20';
   let name=document.getElementById('name').value||'Friend';
   document.getElementById('waLink').href=`https://wa.me/918926135500?text=${encodeURIComponent('Hi Veda Vastu, I am '+name+'. My Veda Score is '+total+'/100 ('+grade+'). I want full report.')}`;
+  const getText = id => {
+    const el = document.getElementById(id);
+    return el && el.options && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : '';
+  };
+  fetch('{{ route('veda.score.save') }}', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'X-CSRF-TOKEN': '{{ csrf_token() }}'
+    },
+    body: JSON.stringify({
+      name: document.getElementById('name').value.trim() || null,
+      phone: document.getElementById('phone').value.trim() || null,
+      property_type: get('propType') || null,
+      city: document.getElementById('city').value.trim() || null,
+      total_score: total,
+      grade: grade,
+      entrance_score: entrance,
+      kitchen_score: kitchen,
+      bedroom_score: bedroom,
+      toilet_score: toilet,
+      plot_score: plot,
+      center_score: center,
+      astro_score: astro,
+      answers: {
+        entrance: getText('entrance'),
+        kitchen: getText('kitchen'),
+        bedroom: getText('bedroom'),
+        toilet: getText('toilet'),
+        shape: getText('shape'),
+        slope: getText('slope'),
+        center: getText('center'),
+        rashi: getText('rashi'),
+        facing: getText('facing'),
+        muhurat: getText('muhurat'),
+        stress: getText('stress')
+      }
+    })
+  }).catch(() => {});
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function downloadCard(){

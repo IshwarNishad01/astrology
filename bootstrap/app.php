@@ -27,5 +27,24 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (\Illuminate\Http\Exceptions\ThrottleRequestsException $e, \Illuminate\Http\Request $request) {
+            $headers = $e->getHeaders();
+            $retryAfter = (int) ($headers['Retry-After'] ?? 60);
+            $minutes = max(1, (int) ceil($retryAfter / 60));
+            $message = "Too many attempts. Please try again in {$minutes} " . ($minutes === 1 ? 'minute' : 'minutes') . '.';
+
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['message' => $message], 429, $headers);
+            }
+
+            if (!$request->isMethod('GET') && !$request->isMethod('HEAD') && $request->hasSession()) {
+                return back()
+                    ->withInput($request->except(['password', 'password_confirmation', 'current_password', '_token']))
+                    ->with('error', $message)
+                    ->withErrors(['throttle' => $message])
+                    ->withHeaders($headers);
+            }
+
+            return response()->view('errors.429', ['exception' => $e], 429, $headers);
+        });
     })->create();

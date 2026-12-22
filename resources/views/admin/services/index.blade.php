@@ -15,9 +15,6 @@
             {{-- <a href="{{ route('admin.services.slots') }}" class="btn btn-outline-warning">
                 <i class="mdi mdi-clock-outline me-1"></i> Timing &amp; Slots
             </a> --}}
-            <a href="{{ route('service') }}" target="_blank" class="btn btn-outline-secondary">
-                <i class="mdi mdi-eye-outline me-1"></i> View Live Page
-            </a>
             <a href="{{ route('admin.services.create') }}" class="btn btn-primary">
                 <i class="mdi mdi-plus me-1"></i> Add New Service
             </a>
@@ -198,11 +195,6 @@
                                 </td>
                                 <td class="text-center">
                                     <div class="d-flex justify-content-center gap-1">
-                                        {{-- Live View Button --}}
-                                        <a href="{{ route('service.details', ['slug' => $service->slug]) }}" target="_blank" class="btn btn-sm btn-soft-secondary" title="View Live Page">
-                                            <i class="mdi mdi-eye"></i>
-                                        </a>
-
                                         {{-- Edit Button --}}
                                         <a href="{{ route('admin.services.edit', $service->id) }}" class="btn btn-sm btn-soft-primary" title="Edit Service">
                                             <i class="mdi mdi-pencil"></i>

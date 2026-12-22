@@ -11,10 +11,31 @@ use Illuminate\Support\Str;
 
 class BlogController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $blogs = Blog::with('category')->latest()->get();
-        return view('admin.blogs.index', compact('blogs'));
+        $query = Blog::with('category');
+
+        if ($request->filled('search')) {
+            $search = trim((string) $request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('author', 'like', "%{$search}%")
+                    ->orWhere('short_description', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status === '1');
+        }
+
+        $blogs = $query->latest()->get();
+        $categories = BlogCategory::orderBy('name')->get(['id', 'name']);
+
+        return view('admin.blogs.index', compact('blogs', 'categories'));
     }
 
     public function create()

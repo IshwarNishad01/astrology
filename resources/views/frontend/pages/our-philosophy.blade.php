@@ -47,7 +47,7 @@
 </section>
 
 <section class="va-end">
-<div class="va-wrap va-anim"><a class="va-btn" href="{{ route('appoinment') }}">Book a Private Consultation &rarr;</a></div>
+<div class="va-wrap va-anim"><a class="va-btn" href="{{ route('appointment') }}">Book a Private Consultation &rarr;</a></div>
 </section>
 </div>
 

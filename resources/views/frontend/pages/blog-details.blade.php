@@ -47,7 +47,7 @@
         <div class="vs-box vs-cta-box">
             <h4>Personal Guidance</h4>
             <p>Every individual and every property is different. Speak with us about your home.</p>
-            <a href="{{ route('appoinment') }}">Book a Consultation</a>
+            <a href="{{ route('appointment') }}">Book a Consultation</a>
         </div>
     </aside>
 </div>

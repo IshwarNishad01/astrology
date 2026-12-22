@@ -11,27 +11,28 @@
         $appName = \App\Models\Setting::where('key', 'app_name')->value('value') ?? config('app.name');
         $seoTitle = \App\Models\Setting::where('key', 'meta_title')->value('value') ?? $appName;
         $seoDescription = \App\Models\Setting::where('key', 'meta_description')->value('value') ?? '';
-        $seoKeywords = \App\Models\Setting::where('key', 'meta_keywords')->value('value') ?? '';
         $favicon = \App\Models\Setting::where('key', 'favicon')->value('value');
         $supportMobile = \App\Models\Setting::where('key', 'support_mobile')->value('value') ?: '';
         $pageTitle = trim($__env->yieldContent('title'));
+        $fullTitle = $pageTitle
+            ? (str_contains($pageTitle, $appName) ? $pageTitle : $pageTitle . ' | ' . $appName)
+            : $seoTitle;
     @endphp
     <!-- SITE TITLE -->
-    <title>{{ $pageTitle ? $pageTitle . ' | ' . $appName : $seoTitle }}</title>
+    <title>{{ $fullTitle }}</title>
     {{--    <title>Strategic Astro-Vastu Consulting | Global Vedic Astrology & Vastu</title> --}}
     <meta name="description" content="@yield('meta_description', $seoDescription)">
-    <meta name="keywords" content="@yield('meta_keywords', $seoKeywords)">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="@yield('canonical', url()->current())">
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:site_name" content="{{ $appName }}">
-    <meta property="og:title" content="{{ $pageTitle ? $pageTitle . ' | ' . $appName : $seoTitle }}">
+    <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="@yield('meta_description', $seoDescription)">
     <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $pageTitle ? $pageTitle . ' | ' . $appName : $seoTitle }}">
+    <meta name="twitter:title" content="{{ $fullTitle }}">
     <meta name="twitter:description" content="@yield('meta_description', $seoDescription)">
 
     <script type="application/ld+json">
@@ -46,8 +47,11 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon"
-        href="{{ $favicon ? custom_asset('storage/' . $favicon) : custom_asset('frontend/assets/img/favicon.ico') }}">
+    @php
+        $faviconUrl = $favicon ? custom_asset('storage/' . $favicon) : custom_asset('assets/images/favicon.png');
+    @endphp
+    <link rel="icon" href="{{ $faviconUrl }}">
+    <link rel="shortcut icon" href="{{ $faviconUrl }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,8 +70,6 @@
     <link rel="stylesheet" href="{{ custom_asset('assets/css/premium.css') }}">
     <link rel="stylesheet" href="{{ custom_asset('assets/css/custom-app.css') }}?v={{ file_exists(public_path('assets/css/custom-app.css')) ? filemtime(public_path('assets/css/custom-app.css')) : time() }}">
     <link rel="stylesheet" href="{{ custom_asset('assets/css/veda-studio.css') }}?v={{ file_exists(public_path('assets/css/veda-studio.css')) ? filemtime(public_path('assets/css/veda-studio.css')) : time() }}">
-    <!-- favicon -->
-    <link rel="shortcut icon" href="{{ custom_asset('assets/images/favicon.png') }}" type="image/x-icon">
 </head>
 
 <body>
@@ -86,80 +88,6 @@
 
     <!-- Mobile Nav Offcanvas -->
     @include('frontend.layouts.mobile-nav')
-
-    <!-- Modal -->
-    <div id="as_login" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-
-            <!-- Modal content-->
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Login</h4>
-                </div>
-                <div class="modal-body">
-                    <div class="as_login_box active">
-                        <form action="">
-                            <div class="form-group">
-                                <input type="text" name="" placeholder="Enter email" class="form-control"
-                                    id="">
-                            </div>
-                            <div class="form-group">
-                                <input type="text" name="" placeholder="Enter password here"
-                                    class="form-control" id="">
-                            </div>
-                            <div class="form-group">
-                                <div class="as_login_data">
-                                    <label>Remember me
-                                        <input type="checkbox" name="as_remember_me" value="">
-                                        <span class="checkmark"></span>
-                                    </label>
-                                    <a href="#">Forgot password ?</a>
-                                </div>
-                            </div>
-                            <div class="text-center">
-                                <a href="javascript:;" class="as_btn">login</a>
-                            </div>
-                        </form>
-                        <p class="text-center as_margin0 as_padderTop20">Create An Account ? <a href="javascript:;"
-                                class="as_orange as_signup">SignUp</a></p>
-                    </div>
-                    <div class="as_signup_box">
-                        <form action="">
-                            <div class="form-group">
-                                <input type="text" name="" placeholder="Enter name" class="form-control"
-                                    id="">
-                            </div>
-                            <div class="form-group">
-                                <input type="text" name="" placeholder="Enter email" class="form-control"
-                                    id="">
-                            </div>
-                            <div class="form-group">
-                                <input type="text" name="" placeholder="Enter password here"
-                                    class="form-control" id="">
-                            </div>
-                            <div class="form-group">
-                                <input type="text" name="" placeholder="Enter mobile number"
-                                    class="form-control" id="">
-                            </div>
-                            <div class="form-group">
-                                <select name="" class="form-control" id="">
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
-                                </select>
-                            </div>
-                            <div class="text-center">
-                                <a href="javascript:;" class="as_btn">Sign Up</a>
-                            </div>
-                        </form>
-                        <p class="text-center as_margin0 as_padderTop20">Have An Account ? <a href="javascript:;"
-                                class="as_orange as_login">Login</a></p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
 
     @if (!isset($hideFooter) || !$hideFooter)
         @include('frontend.layouts.footer')

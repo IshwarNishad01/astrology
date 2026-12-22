@@ -4,6 +4,13 @@
     $footerAddress = \App\Models\Setting::where('key', 'address')->value('value');
     $footerCopyright = \App\Models\Setting::where('key', 'copyright')->value('value');
     $footerDigits = preg_replace('/\D/', '', $footerPhone ?? '');
+    if (strlen($footerDigits) === 10) {
+        $footerWa = '91' . $footerDigits;
+        $footerTel = '+91' . $footerDigits;
+    } else {
+        $footerWa = $footerDigits;
+        $footerTel = $footerDigits ? '+' . $footerDigits : '';
+    }
 @endphp
 
 <footer class="vf" id="contact">
@@ -48,8 +55,8 @@
                 <h4>Contact</h4>
                 <p>
                     @if($footerPhone)
-                        Phone: <a href="tel:{{ preg_replace('/[^0-9+]/', '', $footerPhone) }}">{{ $footerPhone }}</a><br>
-                        <a href="https://wa.me/{{ $footerDigits }}" target="_blank" rel="noopener">Chat on WhatsApp</a><br>
+                        Phone: <a href="tel:{{ $footerTel }}">{{ $footerPhone }}</a><br>
+                        <a href="https://wa.me/{{ $footerWa }}" target="_blank" rel="noopener">Chat on WhatsApp</a><br>
                     @endif
                     @if($footerEmail)
                         <span style="white-space:nowrap;">Email: <a href="mailto:{{ $footerEmail }}">{{ $footerEmail }}</a></span><br>

@@ -45,7 +45,7 @@
                                 <h1>Your Bookings</h1>
                                 <p>View upcoming sessions, check status and download your reports in one place.</p>
                             </div>
-                            <a class="dx-btn" href="{{ $go('appoinment') }}"><i class="fa-solid fa-calendar-plus"></i> Book New Consultation</a>
+                            <a class="dx-btn" href="{{ $go('appointment') }}"><i class="fa-solid fa-calendar-plus"></i> Book New Consultation</a>
                         </section>
 
                         @php
@@ -170,7 +170,7 @@
                             <i class="fa-regular fa-calendar"></i>
                             <h3>No consultations here</h3>
                             <p>Nothing matches this filter yet.</p>
-                            <a class="dx-btn" href="{{ $go('appoinment') }}">Book a Consultation</a>
+                            <a class="dx-btn" href="{{ $go('appointment') }}">Book a Consultation</a>
                         </div>
 
                     </div>

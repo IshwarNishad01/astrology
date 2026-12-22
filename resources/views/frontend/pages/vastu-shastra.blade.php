@@ -15,7 +15,7 @@
 <p class="va-eyebrow">Vastu Shastra</p>
 <h1>The Wisdom of Space. The Art of Balance.</h1>
 <p>Vastu Shastra is an ancient Indian knowledge system concerned with the relationship between built environments, directions, spatial organisation and the five elements. We approach Vastu through a structured assessment of the property, its orientation, layout and functional use.</p>
-<a class="va-btn" href="{{ route('appoinment') }}">Book a Private Consultation &rarr;</a>
+<a class="va-btn" href="{{ route('appointment') }}">Book a Private Consultation &rarr;</a>
 </div>
 <div class="vh-gridbox"><svg class="va-grid" viewBox="0 0 350 350" role="img" aria-label="Illustrative Vastu grid with the central Brahmasthan">
 <rect class="va-core" x="130" y="130" width="90" height="90"/><path pathLength="1" d="M40 40v270M40 40h270"/><path pathLength="1" d="M70 40v270M40 70h270"/><path pathLength="1" d="M100 40v270M40 100h270"/><path pathLength="1" d="M130 40v270M40 130h270"/><path pathLength="1" d="M160 40v270M40 160h270"/><path pathLength="1" d="M190 40v270M40 190h270"/><path pathLength="1" d="M220 40v270M40 220h270"/><path pathLength="1" d="M250 40v270M40 250h270"/><path pathLength="1" d="M280 40v270M40 280h270"/><path pathLength="1" d="M310 40v270M40 310h270"/>
@@ -56,7 +56,7 @@
 <div class="va-wrap va-anim">
 <h2>Consultation Options</h2>
 <p>Remote Vastu Consultation | On-Site Vastu Assessment</p>
-<a class="va-btn" href="{{ route('appoinment') }}">Book a Private Consultation &rarr;</a>
+<a class="va-btn" href="{{ route('appointment') }}">Book a Private Consultation &rarr;</a>
 </div>
 </section>
 </div>

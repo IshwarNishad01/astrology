@@ -64,8 +64,8 @@
         </li>
 
         <li class="ud-book">
-            <a href="{{ $go('appoinment') }}"
-                class="{{ request()->routeIs('appoinment*') ? 'active' : '' }}">
+            <a href="{{ $go('appointment') }}"
+                class="{{ request()->routeIs('appointment*') ? 'active' : '' }}">
                 <i class="fa-solid fa-calendar-plus"></i><span>Book Consultation</span>
             </a>
         </li>

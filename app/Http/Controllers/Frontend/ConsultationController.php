@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\ConsultationRequest;
+use App\Services\StudioMailer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -16,11 +17,11 @@ class ConsultationController extends Controller
             'service' => 'required|string|max:150',
             'name' => 'required|string|max:150',
             'email' => 'required|email|max:150',
-            'phone' => 'required|string|max:150',
+            'phone' => ['required', 'string', 'max:25', 'regex:/^\+?[0-9\s\-\(\)]{7,20}$/'],
             'location' => 'required|string|max:150',
-            'date' => 'required|date',
+            'date' => 'required|date|after_or_equal:today',
             'time' => 'required|string|max:50',
-            'timezone' => 'required|string|max:100',
+            'timezone' => 'required|timezone:all',
             'property_status' => 'nullable|string|max:100',
             'property_type' => 'nullable|string|max:100',
             'area_of_interest' => 'nullable|string|max:150',
@@ -28,6 +29,7 @@ class ConsultationController extends Controller
             'consent' => 'accepted',
             'g-recaptcha-response' => 'required',
         ], [
+            'phone.regex' => 'Please enter a valid phone number.',
             'g-recaptcha-response.required' => 'Please verify that you are not a robot.',
         ]);
 
@@ -41,7 +43,7 @@ class ConsultationController extends Controller
             return back()->withErrors(['g-recaptcha-response' => 'CAPTCHA verification failed. Please try again.'])->withInput();
         }
 
-        ConsultationRequest::create([
+        $consultation = ConsultationRequest::create([
             'user_id' => auth()->id(),
             'source' => $validated['source'] ?? 'book-consultation',
             'service' => $validated['service'],
@@ -57,6 +59,20 @@ class ConsultationController extends Controller
             'area_of_interest' => $validated['area_of_interest'] ?? null,
             'message' => $validated['message'],
         ]);
+
+        StudioMailer::sendToAdmin(
+            'New Consultation Booking: ' . $consultation->service . ' (' . $consultation->name . ')',
+            'emails.booking-admin',
+            ['consultation' => $consultation]
+        );
+
+        StudioMailer::send(
+            $consultation->email,
+            $consultation->name,
+            'Consultation Request Received - Veda Vastu Design Studio',
+            'emails.booking-user',
+            ['consultation' => $consultation]
+        );
 
         if ($request->expectsJson()) {
             return response()->json([

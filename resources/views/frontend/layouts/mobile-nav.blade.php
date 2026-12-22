@@ -18,66 +18,42 @@
                 <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
             </li>
             <li>
-                <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About the
-                    Advisor</a>
-            </li>
-            {{-- <li class="as_mobile_has_submenu">
-                <a class="d-flex align-items-center justify-content-between" data-bs-toggle="collapse" href="#mobilePagesCollapse" role="button" aria-expanded="false" aria-controls="mobilePagesCollapse">
-                    <span>Pages</span>
-                    <i class="fa-solid fa-chevron-down as_chevron"></i>
-                </a>
-                <div class="collapse" id="mobilePagesCollapse">
-                    <ul class="list-unstyled as_mobile_submenu">
-                        <li><a href="{{ route('service') }}">Consulting Services</a></li>
-                        <li><a href="{{ route('service.details') }}">Service Details</a></li>
-                        <li><a href="{{ route('appoinment') }}">Book Consultation</a></li>
-                        <li><a href="{{ route('error') }}">404</a></li>
-                    </ul>
-                </div>
-            </li> --}}
-            <li>
-                <a href="{{ route('service') }}"
-                    class="{{ request()->routeIs('service') ? 'active' : '' }}">Services</a>
-            </li>
-            <li class="as_mobile_has_submenu">
-                <a class="d-flex align-items-center justify-content-between" data-bs-toggle="collapse"
-                    href="#mobileShopCollapse" role="button" aria-expanded="false" aria-controls="mobileShopCollapse">
-                    <span>Shop</span>
-                    <i class="fa-solid fa-chevron-down as_chevron"></i>
-                </a>
-                <div class="collapse" id="mobileShopCollapse">
-                    <ul class="list-unstyled as_mobile_submenu">
-                        <li><a href="{{ route('shop') }}">Shop</a></li>
-                        <li><a href="{{ route('shop.details') }}">Shop Single</a></li>
-                    </ul>
-                </div>
-            </li>
-            <li class="as_mobile_has_submenu">
-                <a class="d-flex align-items-center justify-content-between" data-bs-toggle="collapse"
-                    href="#mobileInsightsCollapse" role="button" aria-expanded="false"
-                    aria-controls="mobileInsightsCollapse">
-                    <span>Insights</span>
-                    <i class="fa-solid fa-chevron-down as_chevron"></i>
-                </a>
-                <div class="collapse" id="mobileInsightsCollapse">
-                    <ul class="list-unstyled as_mobile_submenu">
-                        <li><a href="{{ route('blog') }}">Insights</a></li>
-                        <li><a href="{{ route('blog.details') }}">Blog Single</a></li>
-                    </ul>
-                </div>
+                <a href="{{ route('our.philosophy') }}" class="{{ request()->routeIs('our.philosophy') ? 'active' : '' }}">Our Philosophy</a>
             </li>
             <li>
-                <a href="{{ route('blogs') }}"
-                    class="{{ request()->routeIs('blogs*') || request()->routeIs('blog*') ? 'active' : '' }}">Blogs</a>
+                <a href="{{ route('vastu.shastra') }}" class="{{ request()->routeIs('vastu.shastra') ? 'active' : '' }}">Vastu Shastra</a>
             </li>
             <li>
-                <a href="{{ route('contact') }}"
-                    class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a>
+                <a href="{{ route('vedic.astrology') }}" class="{{ request()->routeIs('vedic.astrology') ? 'active' : '' }}">Vedic Astrology</a>
+            </li>
+            <li>
+                <a href="{{ route('astro.vastu') }}" class="{{ request()->routeIs('astro.vastu') ? 'active' : '' }}">Astro-Vastu</a>
+            </li>
+            <li>
+                <a href="{{ route('interior.design') }}" class="{{ request()->routeIs('interior.design') ? 'active' : '' }}">Interior Design</a>
+            </li>
+            <li>
+                <a href="{{ route('our.approach') }}" class="{{ request()->routeIs('our.approach') ? 'active' : '' }}">Our Approach</a>
+            </li>
+            <li>
+                <a href="{{ route('portfolio') }}" class="{{ request()->routeIs('portfolio') ? 'active' : '' }}">Portfolio</a>
+            </li>
+            <li>
+                <a href="{{ route('insights') }}" class="{{ request()->routeIs('insights') ? 'active' : '' }}">Insights</a>
+            </li>
+            <li>
+                <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a>
+            </li>
+            <li>
+                <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a>
+            </li>
+            <li>
+                <a href="{{ route('veda.score') }}" class="{{ request()->routeIs('veda.score') ? 'active' : '' }}">Check Veda Score FREE</a>
             </li>
         </ul>
 
         <div class="as_mobile_nav_footer mt-4 pt-3">
-            <a href="{{ route('appoinment') }}" class="as_btn w-100 text-center d-block py-2">Book Consultation</a>
+            <a href="{{ route('appointment') }}" class="as_btn w-100 text-center d-block py-2">Book Consultation</a>
         </div>
         <div class="as_mobile_nav_footer mt-4 pt-3">
             @auth

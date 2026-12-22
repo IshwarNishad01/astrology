@@ -25,11 +25,27 @@ class ConsultationRequest extends Model
         'fee_amount',
         'payment_link',
         'payment_status',
+        'razorpay_order_id',
+        'razorpay_payment_id',
+        'payment_currency',
+        'paid_amount',
+        'paid_at',
         'admin_notes',
+    ];
+
+    protected $casts = [
+        'paid_at' => 'datetime',
     ];
     public function messages()
     {
         return $this->hasMany(ConsultationMessage::class)->orderBy('created_at', 'asc');
+    }
+
+    public function latestClientMessage()
+    {
+        return $this->hasOne(ConsultationMessage::class)
+            ->where('sender_type', 'client')
+            ->latestOfMany();
     }
 
     public function review()

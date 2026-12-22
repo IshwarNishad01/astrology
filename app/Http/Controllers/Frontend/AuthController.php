@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\UserOtpMail;
 use App\Models\Otp;
 use App\Models\User;
+use App\Services\StudioMailer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -57,6 +58,14 @@ class AuthController extends Controller
                     'is_verified' => true,
                     'status' => true,
                 ]);
+
+                StudioMailer::send(
+                    $user->email,
+                    $user->name,
+                    'Welcome to Veda Vastu Design Studio',
+                    'emails.welcome',
+                    ['user' => $user]
+                );
             }
 
             if (!$user->status) {
@@ -208,9 +217,7 @@ class AuthController extends Controller
                 ->with('error', 'Verification session expired. Please try again.');
         }
 
-        $otpRecord = Otp::where('user_id', $userId)
-            ->where('otp', $request->otp)
-            ->first();
+        $otpRecord = Otp::where('user_id', $userId)->first();
 
         if (!$otpRecord) {
             return back()->with('error', 'Invalid OTP.');
@@ -220,6 +227,19 @@ class AuthController extends Controller
             $otpRecord->delete();
 
             return back()->with('error', 'OTP has expired. Please request a new one.');
+        }
+
+        if (!Hash::check((string) $request->otp, $otpRecord->otp)) {
+            $attempts = (int) $otpRecord->attempts + 1;
+            if ($attempts >= 5) {
+                $otpRecord->delete();
+
+                return back()->with('error', 'Too many invalid attempts. Please request a new OTP.');
+            }
+
+            $otpRecord->update(['attempts' => $attempts]);
+
+            return back()->with('error', 'Invalid OTP.');
         }
 
         $user = User::find($userId);
@@ -236,6 +256,14 @@ class AuthController extends Controller
         ]);
 
         $otpRecord->delete();
+
+        StudioMailer::send(
+            $user->email,
+            $user->name,
+            'Welcome to Veda Vastu Design Studio',
+            'emails.welcome',
+            ['user' => $user]
+        );
 
         Auth::login($user);
         $request->session()->regenerate();
@@ -274,12 +302,13 @@ class AuthController extends Controller
 
     private function sendOtpToUser(User $user): void
     {
-        $otp = rand(100000, 999999);
+        $otp = random_int(100000, 999999);
 
         Otp::updateOrCreate(
             ['user_id' => $user->id],
             [
-                'otp' => $otp,
+                'otp' => Hash::make((string) $otp),
+                'attempts' => 0,
                 'expires_at' => now()->addMinutes(10),
             ]
         );
@@ -311,12 +340,13 @@ class AuthController extends Controller
             return back()->with('error', 'User email not found.');
         }
 
-        $otp = rand(100000, 999999);
+        $otp = random_int(100000, 999999);
 
         \Illuminate\Support\Facades\DB::table('password_resets')->updateOrInsert(
             ['email' => $request->email],
             [
-                'otp' => $otp,
+                'otp' => Hash::make((string) $otp),
+                'attempts' => 0,
                 'expires_at' => now()->addMinutes(10),
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -347,9 +377,9 @@ class AuthController extends Controller
             'otp' => 'required|digits:6',
         ]);
 
+        $email = session('password_reset_email');
         $reset = \Illuminate\Support\Facades\DB::table('password_resets')
-            ->where('email', session('password_reset_email'))
-            ->where('otp', $request->otp)
+            ->where('email', $email)
             ->first();
 
         if (!$reset) {
@@ -357,7 +387,24 @@ class AuthController extends Controller
         }
 
         if (now()->gt($reset->expires_at)) {
+            \Illuminate\Support\Facades\DB::table('password_resets')->where('email', $email)->delete();
+
             return back()->with('error', 'OTP has expired.');
+        }
+
+        if (!Hash::check((string) $request->otp, $reset->otp)) {
+            $attempts = (int) ($reset->attempts ?? 0) + 1;
+            if ($attempts >= 5) {
+                \Illuminate\Support\Facades\DB::table('password_resets')->where('email', $email)->delete();
+
+                return back()->with('error', 'Too many invalid attempts. Please request a new OTP.');
+            }
+
+            \Illuminate\Support\Facades\DB::table('password_resets')
+                ->where('email', $email)
+                ->update(['attempts' => $attempts]);
+
+            return back()->with('error', 'Invalid OTP.');
         }
 
         session([

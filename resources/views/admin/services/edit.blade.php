@@ -12,9 +12,6 @@
         </div>
 
         <div class="d-flex gap-2">
-            <a href="{{ route('service.details', ['slug' => $service->slug]) }}" target="_blank" class="btn btn-outline-secondary">
-                <i class="mdi mdi-eye-outline me-1"></i> View on Website
-            </a>
             <a href="{{ route('admin.services.index') }}" class="btn btn-light">
                 <i class="mdi mdi-arrow-left me-1"></i> Back to Services
             </a>

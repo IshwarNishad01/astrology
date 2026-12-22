@@ -14,7 +14,7 @@
 <p class="va-eyebrow">Vedic Astrology</p>
 <h1>Understanding the Individual Behind the Journey.</h1>
 <p>Vedic Astrology, also known as Jyotisha, is a traditional Indian system that interprets planetary positions at the time of birth. A birth chart offers a framework for exploring an individual&rsquo;s personality, tendencies, strengths, challenges and different areas of life.</p>
-<a class="va-btn" href="{{ route('appoinment') }}">Book a Personal Astrology Consultation &rarr;</a>
+<a class="va-btn" href="{{ route('appointment') }}">Book a Personal Astrology Consultation &rarr;</a>
 </div>
 <div class="vh-gridbox"><svg class="va-grid" viewBox="0 0 350 350" role="img" aria-label="Illustrative birth chart showing twelve houses"><path class="va-core" style="fill:#B4935D;stroke:none" d="M175 25L250 100L175 175L100 100Z"/><path pathLength="1" d="M25 25H325V325H25Z"/><path pathLength="1" d="M25 25L325 325"/><path pathLength="1" d="M325 25L25 325"/><path pathLength="1" d="M175 25L325 175L175 325L25 175Z"/><text x="175" y="105">1</text><text x="100" y="65">2</text><text x="60" y="105">3</text><text x="100" y="180">4</text><text x="60" y="255">5</text><text x="100" y="295">6</text><text x="175" y="255">7</text><text x="250" y="295">8</text><text x="290" y="255">9</text><text x="250" y="180">10</text><text x="290" y="105">11</text><text x="250" y="65">12</text></svg></div>
 </div>
@@ -49,7 +49,7 @@
 <section class="va-end">
 <div class="va-wrap va-anim">
 <h2>Begin with Your Birth Chart</h2>
-<a class="va-btn" href="{{ route('appoinment') }}">Book a Personal Astrology Consultation &rarr;</a>
+<a class="va-btn" href="{{ route('appointment') }}">Book a Personal Astrology Consultation &rarr;</a>
 </div>
 </section>
 </div>

@@ -11,7 +11,23 @@ class ConsultationBookingController extends Controller
 {
     public function index(Request $request)
     {
-        $query = ConsultationRequest::latest();
+        $query = ConsultationRequest::query()
+            ->withCount([
+                'messages as unread_client_messages_count' => fn ($q) => $q
+                    ->where('sender_type', 'client')
+                    ->where('is_read', false),
+            ]);
+
+        if ($request->filled('search')) {
+            $search = trim((string) $request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('service', 'like', "%{$search}%")
+                    ->orWhere('location', 'like', "%{$search}%");
+            });
+        }
 
         if ($request->filled('source')) {
             $query->where('source', $request->source);
@@ -21,7 +37,19 @@ class ConsultationBookingController extends Controller
             $query->where('status', $request->status);
         }
 
-        $bookings = $query->paginate(20)->withQueryString();
+        if ($request->filled('booking_status')) {
+            $query->where('booking_status', $request->booking_status);
+        }
+
+        if ($request->filled('payment_status')) {
+            $query->where('payment_status', $request->payment_status);
+        }
+
+        if ($request->boolean('unread_chat')) {
+            $query->whereHas('messages', fn ($q) => $q->where('sender_type', 'client')->where('is_read', false));
+        }
+
+        $bookings = $query->latest()->get();
 
         return view('admin.consultations.index', [
             'bookings' => $bookings,
@@ -46,18 +74,37 @@ class ConsultationBookingController extends Controller
             'admin_notes'    => 'nullable|string',
         ]);
 
+        $oldStatus = $consultation->booking_status;
+        $oldDate = $consultation->preferred_date;
+        $oldTime = $consultation->preferred_time;
+
         $consultation->update(array_filter($data, fn ($v) => $v !== null));
+        $consultation->refresh();
 
         $mailSent = false;
         if (($consultation->fee_amount ?? 0) > 0 && $consultation->payment_status === 'pending' && !empty($consultation->email)) {
             $payUrl = route('dashboard.my-games');
-            $amount = number_format((float) $consultation->fee_amount, 2);
+            $isUsd = strtoupper((string) $consultation->payment_currency) === 'USD'
+                || (empty($consultation->payment_currency)
+                    && !empty($consultation->timezone)
+                    && !in_array($consultation->timezone, ['Asia/Kolkata', 'Asia/Calcutta', 'IST'], true));
+
+            $rawAmount = (float) $consultation->fee_amount;
+            if ($isUsd) {
+                $displayAmount = max(1, round($rawAmount * app(\App\Services\GeoLocationService::class)->getInrToUsdRate(), 2));
+                $currencySymbol = '$';
+            } else {
+                $displayAmount = $rawAmount;
+                $currencySymbol = '₹';
+            }
+
+            $amount = number_format($displayAmount, 2);
             $name = $consultation->name ?: 'Client';
 
             try {
-                Mail::send('emails.consultation-payment', compact('payUrl', 'amount', 'name'), function ($message) use ($consultation, $amount, $name) {
+                Mail::send('emails.consultation-payment', compact('payUrl', 'amount', 'name', 'currencySymbol'), function ($message) use ($consultation, $amount, $name, $currencySymbol) {
                     $message->to($consultation->email, $name)
-                        ->subject('Consultation Fee Updated - Complete Your Payment (₹' . $amount . ')');
+                        ->subject('Consultation Fee Updated - Complete Your Payment (' . $currencySymbol . $amount . ')');
                 });
                 $mailSent = true;
             } catch (\Throwable $e) {
@@ -65,8 +112,24 @@ class ConsultationBookingController extends Controller
             }
         }
 
+        $statusChanged = $consultation->booking_status !== $oldStatus
+            && in_array($consultation->booking_status, ['confirmed', 'rescheduled', 'cancelled'], true);
+        $scheduleChanged = ($consultation->preferred_date !== $oldDate || $consultation->preferred_time !== $oldTime)
+            && in_array($consultation->booking_status, ['confirmed', 'rescheduled'], true);
+
+        if (($statusChanged || $scheduleChanged) && !empty($consultation->email)) {
+            \App\Services\StudioMailer::send(
+                $consultation->email,
+                $consultation->name,
+                'Consultation ' . ucfirst($consultation->booking_status) . ' - Veda Vastu Design Studio',
+                'emails.booking-status-user',
+                ['consultation' => $consultation]
+            );
+            $mailSent = true;
+        }
+
         return back()->with('success', $mailSent
-            ? 'Consultation updated and payment email sent to client.'
+            ? 'Consultation updated and notification email sent to client.'
             : 'Consultation updated successfully.');
     }
 
@@ -163,5 +226,47 @@ class ConsultationBookingController extends Controller
         $message->delete();
 
         return response()->json(['deleted' => true]);
+    }
+
+    public function transactions(Request $request)
+    {
+        $query = ConsultationRequest::query()
+            ->where(function ($q) {
+                $q->where('payment_status', 'completed')
+                    ->orWhereNotNull('razorpay_payment_id')
+                    ->orWhereNotNull('razorpay_order_id');
+            });
+
+        if ($request->filled('search')) {
+            $search = trim((string) $request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('service', 'like', "%{$search}%")
+                    ->orWhere('razorpay_payment_id', 'like', "%{$search}%")
+                    ->orWhere('razorpay_order_id', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('payment_status')) {
+            $query->where('payment_status', $request->payment_status);
+        }
+
+        if ($request->filled('currency')) {
+            $currency = strtoupper((string) $request->currency);
+            if ($currency === 'USD') {
+                $query->whereRaw('UPPER(payment_currency) = ?', ['USD']);
+            } elseif ($currency === 'INR') {
+                $query->where(function ($q) {
+                    $q->whereNull('payment_currency')
+                        ->orWhereRaw('UPPER(payment_currency) = ?', ['INR']);
+                });
+            }
+        }
+
+        $transcations = $query->orderByRaw('COALESCE(paid_at, updated_at, created_at) DESC')
+            ->get();
+
+        return view('admin.transcation.index', compact('transcations'));
     }
 }

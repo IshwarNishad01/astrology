@@ -63,128 +63,13 @@ class HomeController extends Controller
 
         return view('frontend.pages.insights', compact('categories'));
     }
-    // public function home()
-    // {
-    //     $contests = Contest::with('category', 'prizes')
-    //         ->where('status', 1)
-    //         ->whereIn('quiz_status', [0, 1])
-    //         ->orderByRaw("CASE WHEN quiz_status = 1 THEN 0 ELSE 1 END")
-    //         ->orderBy('quiz_start_time')
-    //         ->take(8)
-    //         ->get();
 
-    //     $featuredContest = Contest::where('status', 1)
-    //         ->whereIn('quiz_status', [0, 1])
-    //         ->orderByRaw("CASE WHEN quiz_status = 1 THEN 0 ELSE 1 END")
-    //         ->orderBy('quiz_start_time')
-    //         ->first();
-
-    //     $liveContests = Contest::where('status', 1)
-    //         ->where('quiz_status', 1)
-    //         ->latest()
-    //         ->take(4)
-    //         ->get();
-
-    //     $totalPrizePool = $featuredContest?->prize_pool ?? 0;
-
-    //     $upcomingContests = Contest::where('status', 1)
-    //         ->where('quiz_status', 0)
-    //         ->orderBy('quiz_start_time')
-    //         ->take(6)
-    //         ->get();
-
-    //     $submittedContestIds = [];
-    //     $showResultAfterQuiz = (int) (Setting::where('key', 'show_result_after_quiz')->value('value') ?? 1) === 1;
-
-    //     if (auth()->check()) {
-    //         $submittedContestIds = QuizResult::where('user_id', auth()->id())
-    //             ->pluck('contest_id')
-    //             ->toArray();
-    //     }
-
-    //     return view('frontend.pages.home', compact(
-    //         'contests',
-    //         'submittedContestIds',
-    //         'showResultAfterQuiz',
-    //         'featuredContest',
-    //         'liveContests',
-    //         'upcomingContests',
-    //         'totalPrizePool'
-
-    //     ));
-    // }
-
-    public function show($id)
-    {
-        $contest = Contest::with([
-            'category',
-            'prizes',
-            'questions'
-        ])->withCount('questions')->findOrFail($id);
-
-        $alreadyRegistered = false;
-
-        if (auth()->check()) {
-            $alreadyRegistered = \App\Models\ContestRegistration::where('contest_id', $contest->id)
-                ->where('user_id', auth()->id())
-                ->exists();
-        }
-
-        $durationMinutes = null;
-
-        if ($contest->quiz_start_time && $contest->quiz_end_time) {
-            $durationMinutes = $contest->quiz_start_time->diffInMinutes($contest->quiz_end_time);
-        }
-
-        $quizSubmitted = false;
-        $showResultAfterQuiz = (int) (Setting::where('key', 'show_result_after_quiz')->value('value') ?? 1) === 1;
-
-        if (auth()->check()) {
-            $quizSubmitted = QuizResult::where('contest_id', $contest->id)
-                ->where('user_id', auth()->id())
-                ->exists();
-        }
-
-        return view('frontend.pages.contest-details', compact(
-            'contest',
-            'durationMinutes',
-            'alreadyRegistered',
-            'quizSubmitted',
-            'showResultAfterQuiz'
-        ));
-    }
-
-    public function leaderboard(Contest $contest)
-    {
-        $contest->loadMissing('category')->loadCount('questions');
-
-        $leaderboard = QuizResult::with([
-            'user',
-            'prizeAssignment' => function ($query) use ($contest) {
-                $query->where('contest_id', $contest->id);
-            },
-        ])
-            ->where('contest_id', $contest->id)
-            ->orderBy('rank')
-            ->orderByDesc('score')
-            ->orderBy('time_taken')
-            ->paginate(20)
-            ->withQueryString();
-
-        return view('frontend.pages.leaderboard', compact('contest', 'leaderboard'));
-    }
     public function about()
     {
         return view('frontend.pages.about');
     }
 
-    public function error404()
-    {
-        return view('frontend.pages.error');
-    }
-
-
-    public function appoinment(Request $request)
+    public function appointment(Request $request)
     {
         $allServices = self::getServicesCatalog();
         $selectedSlug = $request->query('service');
@@ -297,7 +182,7 @@ class HomeController extends Controller
             ];
         }
 
-        return view('frontend.pages.appoinment', compact(
+        return view('frontend.pages.appointment', compact(
             'allServices',
             'selectedService',
             'selectedSlug',
@@ -305,27 +190,6 @@ class HomeController extends Controller
             'workingDays',
             'holidays'
         ));
-    }
-
-    public function blog(Request $request)
-    {
-        $query = \App\Models\Blog::with('category')->where('status', true);
-
-        $selectedCategory = null;
-        if ($request->filled('category')) {
-            $selectedCategory = \App\Models\BlogCategory::where('slug', $request->category)->first();
-            if ($selectedCategory) {
-                $query->where('category_id', $selectedCategory->id);
-            }
-        }
-
-        $blogs = $query->latest()->paginate(6)->withQueryString();
-        $recentBlogs = \App\Models\Blog::where('status', true)->latest()->take(3)->get();
-        $categories = \App\Models\BlogCategory::where('status', true)
-            ->withCount(['blogs' => fn($q) => $q->where('status', true)])
-            ->get();
-
-        return view('frontend.pages.blog', compact('blogs', 'recentBlogs', 'categories', 'selectedCategory'));
     }
 
     public function blogDetails($slug = null)
@@ -674,60 +538,6 @@ class HomeController extends Controller
         return $static;
     }
 
-    public function service()
-    {
-        $allServices = self::getServicesCatalog();
-        return view('frontend.pages.services', compact('allServices'));
-    }
-
-    public function serviceDetails($slug = null)
-    {
-        $allServices = self::getServicesCatalog();
-        $slug = $slug ?? 'vastu-review';
-        if (!isset($allServices[$slug])) {
-            $slug = 'vastu-review';
-        }
-        $service = $allServices[$slug];
-
-        return view('frontend.pages.service-details', compact('service', 'allServices', 'slug'));
-    }
-
-
-    public function shop(Request $request)
-    {
-        $query = \App\Models\Product::where('status', true);
-
-        if ($request->filled('category')) {
-            $query->whereHas('category', function ($q) use ($request) {
-                $q->where('slug', $request->category);
-            });
-        }
-
-        $products = $query->latest()->paginate(9)->withQueryString();
-        $categories = \App\Models\ProductCategory::where('status', true)->withCount(['products' => fn($q) => $q->where('status', true)])->get();
-
-        return view('frontend.pages.shop', compact('products', 'categories'));
-    }
-
-    public function shopDetails($slug = null)
-    {
-        $product = $slug
-            ? \App\Models\Product::where('slug', $slug)->where('status', true)->firstOrFail()
-            : \App\Models\Product::where('status', true)->latest()->first();
-
-        $relatedProducts = \App\Models\Product::where('status', true)
-            ->when($product, fn($q) => $q->where('id', '!=', $product->id))
-            ->latest()
-            ->take(4)
-            ->get();
-
-        return view('frontend.pages.shop-details', compact('product', 'relatedProducts'));
-    }
-
-
-
-
-
     public function faq()
     {
         return view('frontend.pages.faq');
@@ -756,50 +566,107 @@ class HomeController extends Controller
     {
         return view('frontend.pages.support');
     }
-    public function games(Request $request)
-    {
-        $query = Contest::with('category', 'prizes')
-            ->where('status', 1);
-
-        if ($request->filled('category')) {
-            $query->where('category_id', $request->category);
-        }
-
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
-            });
-        }
-
-        if ($request->status != '') {
-            $query->where('quiz_status', $request->status);
-        }
-
-        if ($request->entry == 'free') {
-            $query->where('entry_fee', 0);
-        }
-
-        if ($request->entry == 'paid') {
-            $query->where('entry_fee', '>', 0);
-        }
-
-        $games = $query
-            ->latest()
-            ->paginate(9)
-            ->withQueryString();
-
-        $categories = QuizCategory::where('status', 1)->get();
-
-        return view('frontend.pages.games', compact(
-            'games',
-            'categories'
-        ));
-    }
 
     public function vedaScore()
     {
         return view('frontend.pages.veda-score');
+    }
+
+    public function card()
+    {
+        return view('frontend.pages.card');
+    }
+
+    public function saveVedaScore(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'nullable|string|max:150',
+            'phone' => 'nullable|string|max:30',
+            'property_type' => 'nullable|string|max:100',
+            'city' => 'nullable|string|max:120',
+            'total_score' => 'required|integer|min:0|max:100',
+            'grade' => 'required|string|max:60',
+            'entrance_score' => 'required|integer|min:0|max:20',
+            'kitchen_score' => 'required|integer|min:0|max:15',
+            'bedroom_score' => 'required|integer|min:0|max:15',
+            'toilet_score' => 'required|integer|min:0|max:10',
+            'plot_score' => 'required|integer|min:0|max:10',
+            'center_score' => 'required|integer|min:0|max:10',
+            'astro_score' => 'required|integer|min:0|max:20',
+            'answers' => 'nullable|array',
+        ]);
+
+        \App\Models\VedaScore::create([
+            'user_id' => auth()->id(),
+            'name' => $validated['name'] ?? null,
+            'phone' => $validated['phone'] ?? null,
+            'property_type' => $validated['property_type'] ?? null,
+            'city' => $validated['city'] ?? null,
+            'total_score' => $validated['total_score'],
+            'grade' => $validated['grade'],
+            'entrance_score' => $validated['entrance_score'],
+            'kitchen_score' => $validated['kitchen_score'],
+            'bedroom_score' => $validated['bedroom_score'],
+            'toilet_score' => $validated['toilet_score'],
+            'plot_score' => $validated['plot_score'],
+            'center_score' => $validated['center_score'],
+            'astro_score' => $validated['astro_score'],
+            'answers' => $validated['answers'] ?? null,
+            'ip_address' => $request->ip(),
+        ]);
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function sitemap()
+    {
+        $staticUrls = [
+            ['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'weekly'],
+            ['loc' => route('vastu.shastra'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('vedic.astrology'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('astro.vastu'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('interior.design'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('appointment'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('veda.score'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('our.approach'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('our.philosophy'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('portfolio'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('insights'), 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ['loc' => route('about'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['loc' => route('contact'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['loc' => route('faq'), 'priority' => '0.6', 'changefreq' => 'monthly'],
+            ['loc' => route('privacy'), 'priority' => '0.4', 'changefreq' => 'yearly'],
+            ['loc' => route('terms'), 'priority' => '0.4', 'changefreq' => 'yearly'],
+            ['loc' => route('refund.policy'), 'priority' => '0.4', 'changefreq' => 'yearly'],
+            ['loc' => route('support.policy'), 'priority' => '0.4', 'changefreq' => 'yearly'],
+        ];
+
+        $blogs = \App\Models\Blog::where('status', true)->latest('updated_at')->get(['slug', 'updated_at']);
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+        foreach ($staticUrls as $item) {
+            $xml .= "  <url>\n";
+            $xml .= '    <loc>' . e($item['loc']) . "</loc>\n";
+            $xml .= '    <changefreq>' . $item['changefreq'] . "</changefreq>\n";
+            $xml .= '    <priority>' . $item['priority'] . "</priority>\n";
+            $xml .= "  </url>\n";
+        }
+
+        foreach ($blogs as $blog) {
+            $xml .= "  <url>\n";
+            $xml .= '    <loc>' . e(route('blogs.show', $blog->slug)) . "</loc>\n";
+            if ($blog->updated_at) {
+                $xml .= '    <lastmod>' . $blog->updated_at->toAtomString() . "</lastmod>\n";
+            }
+            $xml .= "    <changefreq>monthly</changefreq>\n";
+            $xml .= "    <priority>0.7</priority>\n";
+            $xml .= "  </url>\n";
+        }
+
+        $xml .= '</urlset>';
+
+        return response($xml, 200)->header('Content-Type', 'application/xml');
     }
 }

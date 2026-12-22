@@ -12,6 +12,21 @@
             </div>
         </div>
 
+        <div class="card mb-3">
+            <div class="card-body py-3">
+                <form method="GET" action="{{ route('admin.contacts.index') }}" class="d-flex flex-wrap gap-2 align-items-center">
+                    <select name="read_status" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                        <option value="">All Inquiries</option>
+                        <option value="unread" @selected(request('read_status') === 'unread')>Unread Only</option>
+                        <option value="read" @selected(request('read_status') === 'read')>Read Only</option>
+                    </select>
+                    @if (request('read_status'))
+                        <a href="{{ route('admin.contacts.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                    @endif
+                </form>
+            </div>
+        </div>
+
         <div class="card">
             <div class="card-body">
                 <div class="table-responsive">
@@ -31,7 +46,7 @@
                             @forelse($contacts as $contact)
                                 <tr>
                                     {{-- <td>{{ $loop->iteration }}</td> --}}
-                                    <td>{{ $contacts->firstItem() + $loop->index }}</td>
+                                    <td>{{ $loop->iteration }}</td>
                                     <td>{{ $contact->name }}</td>
                                     <td>{{ $contact->email }}</td>
                                     <td>
@@ -73,9 +88,6 @@
                             @endforelse
                         </tbody>
                     </table>
-                    <div class="mt-3">
-                        {{ $contacts->links() }}
-                    </div>
                 </div>
 
 
